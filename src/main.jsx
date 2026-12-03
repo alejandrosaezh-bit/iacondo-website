@@ -33,7 +33,7 @@ const LoadingScreen = () => (
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrandSplashScreen
-      subtitle={isPanelRoute ? 'Panel Corporativo & Agentes IA' : 'Gestión Inteligente de Condominios'}
+      subtitle={isPanelRoute ? 'Panel Corporativo & Agentes IA' : 'Gestión Inteligente de Comunidades'}
     />
     <Suspense fallback={<LoadingScreen />}>
       {isPanelRoute ? <IACondoPanel /> : <App />}

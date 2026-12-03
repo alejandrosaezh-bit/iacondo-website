@@ -16,7 +16,7 @@ function shouldShowSplash() {
 }
 
 export default function BrandSplashScreen({
-  subtitle = 'Gestión Inteligente de Condominios',
+  subtitle = 'Gestión Inteligente de Comunidades',
   logoSrc = '/favicon.png',
   durationMs = 2800
 }) {
