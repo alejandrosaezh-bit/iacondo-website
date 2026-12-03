@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import './index.css';
+import InteractiveLiveAppHome from './components/InteractiveLiveAppHome.jsx';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').replace(/\/+$/, '').replace(/\/api$/, '');
+
+function resolveInitialSiteView() {
+  if (typeof window === 'undefined') return 'live_app';
+  const p = window.location.pathname.toLowerCase();
+  if (p === '/planes' || p.startsWith('/planes/')) return 'planes';
+  if (p === '/info' || p.startsWith('/info/')) return 'info';
+  return 'live_app';
+}
 
 const WEBSITE_FEATURES = [
   {
@@ -92,11 +101,46 @@ const ONBOARDING_AREAS = [
 ];
 
 function App() {
+  const [siteView, setSiteView] = useState(resolveInitialSiteView); // 'live_app' | 'info' | 'planes'
   const [scrolled, setScrolled] = useState(false);
   const [showOnboardingModal, setShowOnboardingModal] = useState(false);
   const [onboardingInitialMode, setOnboardingInitialMode] = useState('wizard'); // 'wizard' | 'ai_files'
   const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' | 'annual'
   const [calcUnits, setCalcUnits] = useState(40);
+
+  const navigateSiteView = (nextView) => {
+    setSiteView(nextView);
+    if (typeof window !== 'undefined') {
+      const targetPath = nextView === 'planes' ? '/planes' : nextView === 'info' ? '/info' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ siteView: nextView }, '', targetPath);
+      }
+      if (nextView === 'planes') {
+        setTimeout(() => {
+          const el = document.getElementById('planes');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => setSiteView(resolveInitialSiteView());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (siteView === 'planes') {
+      const t = setTimeout(() => {
+        const el = document.getElementById('planes');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+      return () => clearTimeout(t);
+    }
+  }, [siteView]);
 
   const openOnboarding = (mode = 'wizard') => {
     setOnboardingInitialMode(mode);
@@ -111,10 +155,20 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  if (siteView === 'live_app') {
+    return (
+      <InteractiveLiveAppHome
+        apiBase={API_BASE}
+        onOpenInfo={() => navigateSiteView('info')}
+        onOpenPlanes={() => navigateSiteView('planes')}
+      />
+    );
+  }
+
   const whatsappFilesUrl =
     'https://wa.me/584222537239?text=' +
     encodeURIComponent(
-      'Hola Sofía, quiero empezar a gestionar mi condominio gratis con IACondo y enviarles nuestros archivos (Excel, extractos y facturas) para que sus Agentes de IA creen toda nuestra información.'
+      'Hola Sofía, quiero empezar a gestionar mi condominio gratis con IA Condo y enviarles nuestros archivos (Excel, extractos y facturas) para que sus Agentes de IA creen toda nuestra información.'
     );
 
   return (
@@ -130,11 +184,24 @@ function App() {
           borderBottom: scrolled ? '1px solid var(--border-light)' : '1px solid transparent'
         }}
       >
-        <div className="site-brand">
+        <div
+          className="site-brand"
+          onClick={() => navigateSiteView('live_app')}
+          style={{ cursor: 'pointer' }}
+          title="Volver a la App Interactiva en Vivo"
+        >
           <img src="/logo-iacondo.png" alt="Logo IA Condo" className="site-brand-logo" />
           <span>IACONDO<span style={{ color: 'var(--accent-primary)' }}>.COM</span></span>
         </div>
         <div className="site-nav-actions">
+          <button
+            type="button"
+            onClick={() => navigateSiteView('live_app')}
+            className="btn btn-secondary site-nav-btn"
+            style={{ borderColor: 'rgba(56, 189, 248, 0.5)', color: '#7dd3fc' }}
+          >
+            ⚡ App en Vivo
+          </button>
           <a href="#migracion-ia" className="btn btn-secondary site-nav-btn hide-on-mobile">🤖 Migración IA</a>
           <a href="#planes" className="btn btn-secondary site-nav-btn hide-on-mobile">Gratis vs IA</a>
           <button

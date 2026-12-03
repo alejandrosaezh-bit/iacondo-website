@@ -53,10 +53,15 @@ export default async function handler(req, res) {
   }
 
   const smtpUser = process.env.SMTP_USER || 'hola@iacondo.com';
-  const smtpPass = process.env.SMTP_PASS || 'IACondo2026!Venezuela#99';
+  const smtpPass = process.env.SMTP_PASS || '';
   const smtpHost = process.env.SMTP_HOST || 'smtp.ionos.es';
   const smtpPort = Number(process.env.SMTP_PORT || 465);
   const odooAlias = process.env.ODOO_CRM_ALIAS || 'ventas-iacondo@soluciones-digitales-creapptivas.odoo.com';
+  const apiBaseUrl = (process.env.API_BASE_URL || 'https://api.iacondo.com').replace(/\/+$/, '');
+
+  if (!smtpPass) {
+    return res.status(500).json({ error: 'Configuración SMTP incompleta en el servidor.' });
+  }
 
   const transporter = nodemailer.createTransport({
     host: smtpHost,
@@ -132,8 +137,8 @@ export default async function handler(req, res) {
       html: fullCustomerHtml,
     });
 
-    // Registrar también en panel.iacondo.com (Render backend)
-    fetch('https://condopro-api.onrender.com/api/sofia-whatsapp/process-email', {
+    // Registrar también en panel.iacondo.com (API IA Condo)
+    fetch(`${apiBaseUrl}/api/sofia-whatsapp/process-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -142,9 +142,10 @@ function extractLeadEntities(text = '') {
 }
 
 async function analyzeAndGenerateReply({ project, senderName, senderEmail, subject, bodyText, geminiKey }) {
-  // 1. Intentar delegar primero al motor central de Sofía IA en Render (usa la API Key activa de MongoDB Atlas y registra en panel.iacondo.com)
+  // 1. Intentar delegar primero al motor central de Sofía IA (usa la API Key activa de MongoDB Atlas y registra en panel.iacondo.com)
+  const apiBaseUrl = (process.env.API_BASE_URL || 'https://api.iacondo.com').replace(/\/+$/, '');
   try {
-    const backendRes = await fetch('https://condopro-api.onrender.com/api/sofia-whatsapp/process-email', {
+    const backendRes = await fetch(`${apiBaseUrl}/api/sofia-whatsapp/process-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -163,7 +164,7 @@ async function analyzeAndGenerateReply({ project, senderName, senderEmail, subje
       }
     }
   } catch (err) {
-    console.warn('[InboxWorker] Fallback local porque Render tardó en responder:', err.message);
+    console.warn('[InboxWorker] Fallback local porque el backend tardó en responder:', err.message);
   }
 
   // 2. Fallback local con la misma regla de los 3 datos para Demo Personalizado vs Demo General
@@ -181,7 +182,7 @@ async function analyzeAndGenerateReply({ project, senderName, senderEmail, subje
     };
   }
 
-  for (const modelName of ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash']) {
+  for (const modelName of geminiKey ? ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash'] : []) {
     try {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${geminiKey}`,
@@ -437,24 +438,24 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const geminiKey = process.env.GEMINI_API_KEY || 'AIzaSyD6qTMrJN38VEaFv31JBPWI33M2U7EpP9c';
+  const geminiKey = process.env.GEMINI_API_KEY || '';
   const lookbackDays = Number(req.body?.lookbackDays || req.query?.lookbackDays || 7);
 
   const accounts = [
     {
       project: 'iacondo',
       emailUser: process.env.SMTP_USER || 'hola@iacondo.com',
-      emailPass: process.env.SMTP_PASS || 'IACondo2026!Venezuela#99',
-      odooAlias: 'ventas-iacondo@soluciones-digitales-creapptivas.odoo.com',
+      emailPass: process.env.SMTP_PASS || '',
+      odooAlias: process.env.ODOO_CRM_ALIAS || 'ventas-iacondo@soluciones-digitales-creapptivas.odoo.com',
       brandName: 'IA Condo',
       brandUrl: 'https://www.iacondo.com',
       brandColor: '#0ea5e9',
     },
     {
       project: 'profesional_cercano',
-      emailUser: 'info@profesionalcercano.com',
-      emailPass: 'ProCercano2026!Venezuela#99',
-      odooAlias: 'ventas-profesionalcercano@soluciones-digitales-creapptivas.odoo.com',
+      emailUser: process.env.PRO_CERCANO_SMTP_USER || 'info@profesionalcercano.com',
+      emailPass: process.env.PRO_CERCANO_SMTP_PASS || '',
+      odooAlias: process.env.PRO_CERCANO_ODOO_ALIAS || 'ventas-profesionalcercano@soluciones-digitales-creapptivas.odoo.com',
       brandName: 'Profesional Cercano',
       brandUrl: 'https://www.profesionalcercano.com',
       brandColor: '#EA580C',
@@ -463,6 +464,15 @@ export default async function handler(req, res) {
 
   const results = [];
   for (const acc of accounts) {
+    if (!acc.emailUser || !acc.emailPass) {
+      results.push({
+        project: acc.project,
+        emailUser: acc.emailUser,
+        skipped: true,
+        reason: 'Credenciales SMTP/IMAP no configuradas en variables de entorno.',
+      });
+      continue;
+    }
     const r = await processMailboxAccount(acc, geminiKey, lookbackDays);
     results.push(r);
   }

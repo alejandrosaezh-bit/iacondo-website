@@ -20,7 +20,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const expectedKey = process.env.INTERNAL_EMAIL_KEY || 'iacondo_internal_mail_2026';
+  const expectedKey = process.env.INTERNAL_EMAIL_KEY || '';
+  if (!expectedKey) {
+    return res.status(500).json({ error: 'INTERNAL_EMAIL_KEY no configurada en el servidor.' });
+  }
+
   const providedKey =
     req.headers['x-internal-key'] ||
     (req.headers.authorization ? req.headers.authorization.replace(/^Bearer\s+/i, '') : '') ||
@@ -50,7 +54,11 @@ export default async function handler(req, res) {
   const smtpHost = customSmtp?.host || process.env.SMTP_HOST || 'smtp.ionos.es';
   const smtpPort = Number(customSmtp?.port || process.env.SMTP_PORT || 465);
   const smtpUser = customSmtp?.user || process.env.SMTP_USER || 'hola@iacondo.com';
-  const smtpPass = customSmtp?.pass || process.env.SMTP_PASS || 'IACondo2026!Venezuela#99';
+  const smtpPass = customSmtp?.pass || process.env.SMTP_PASS || '';
+
+  if (!smtpPass) {
+    return res.status(500).json({ error: 'Credenciales SMTP no configuradas en el servidor.' });
+  }
 
   const senderName = (fromName || 'IA Condo').replace(/"/g, '');
   // Para evitar rechazos SPF/DKIM en IONOS, el remitente autenticado debe coincidir con smtpUser
