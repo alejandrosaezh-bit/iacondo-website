@@ -511,7 +511,15 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   ];
 
   // Selected AI Agent in Training Center ('agent_comercial_sofia' | 'agent_implementacion' | 'agent_servicio_amanda' | 'agent_condominios_base' | custom id | '__new__')
-  const [selectedAiAgentId, setSelectedAiAgentId] = useState('agent_condominios_base');
+  const [selectedAiAgentId, setSelectedAiAgentId] = useState(() => {
+    try {
+      return localStorage.getItem('iacondo_panel_selected_agent_id') || 'agent_condominios_base';
+    } catch {
+      return 'agent_condominios_base';
+    }
+  });
+  const selectedAiAgentIdRef = useRef(selectedAiAgentId);
+  selectedAiAgentIdRef.current = selectedAiAgentId;
 
   // New/Edit AI Agent Form State
   const [agentForm, setAgentForm] = useState({
@@ -667,6 +675,24 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         setCalls(dashData.calls || []);
         setSessions(dashData.sessions || []);
         setAiAgents(dashData.aiAgents || []);
+        const currentAgFromDb = (dashData.aiAgents || []).find(a => a && a.id === selectedAiAgentIdRef.current);
+        if (currentAgFromDb && (forceRefreshPlaybook || !playbookDirtyRef.current)) {
+          setAgentForm(prev => ({
+            ...prev,
+            id: currentAgFromDb.id,
+            name: currentAgFromDb.name || prev.name,
+            shortName: currentAgFromDb.shortName || String(currentAgFromDb.name || prev.name || '').split('—')[0].trim(),
+            role: currentAgFromDb.role || prev.role,
+            avatarUrl: currentAgFromDb.avatarUrl || '',
+            channels: Array.isArray(currentAgFromDb.channels) ? currentAgFromDb.channels.join(', ') : currentAgFromDb.channels || prev.channels,
+            description: currentAgFromDb.description || prev.description,
+            trainingInstructions: currentAgFromDb.trainingInstructions || prev.trainingInstructions,
+            skills: Array.isArray(currentAgFromDb.skills) ? currentAgFromDb.skills : prev.skills,
+            active: currentAgFromDb.active !== false,
+            isFixedCore: Boolean(currentAgFromDb.isFixedCore),
+            agentCategory: currentAgFromDb.agentCategory || prev.agentCategory
+          }));
+        }
         // Solo cargar el formulario de directrices la primera vez o cuando se pida explícitamente,
         // NUNCA durante el refresco automático en segundo plano (para no borrar lo que el usuario está escribiendo ni mover el cursor)
         if (dashData.playbook && (forceRefreshPlaybook || (!playbookLoadedRef.current && !playbookDirtyRef.current))) {
@@ -1431,6 +1457,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const handleSelectAiAgentForTraining = (agentObjOrNew) => {
     setAgentSimMessages([]);
     setAgentSimInput('');
+    setAgentSaveFeedback(null);
     if (agentObjOrNew === '__new__') {
       setSelectedAiAgentId('__new__');
       setAgentForm({
@@ -1451,6 +1478,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     }
     const ag = agentObjOrNew;
     setSelectedAiAgentId(ag.id);
+    try {
+      localStorage.setItem('iacondo_panel_selected_agent_id', ag.id);
+    } catch { /* ignore storage errors */ }
     const resolvedSofiaInstructions =
       ag.id === 'agent_comercial_sofia'
         ? playbookForm.customInstructions || ag.trainingInstructions || ''
@@ -4478,10 +4508,21 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             gap: '0.28rem'
                           }}
                         >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
-                            <strong style={{ fontSize: '0.9rem', color: isSelected ? '#38bdf8' : '#f8fafc' }}>
-                              {icon} {ag.name}
-                            </strong>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
+                              {ag.avatarUrl ? (
+                                <img
+                                  src={ag.avatarUrl}
+                                  alt={ag.shortName || ag.name}
+                                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid rgba(56, 189, 248, 0.6)', flexShrink: 0 }}
+                                />
+                              ) : (
+                                <span style={{ fontSize: '1.05rem', flexShrink: 0 }}>{icon}</span>
+                              )}
+                              <strong style={{ fontSize: '0.9rem', color: isSelected ? '#38bdf8' : '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                {ag.name}
+                              </strong>
+                            </div>
                             <span style={{ fontSize: '0.66rem', padding: '0.14rem 0.45rem', borderRadius: '999px', background: ag.active !== false ? 'rgba(74, 222, 128, 0.16)' : 'rgba(245, 158, 11, 0.16)', color: ag.active !== false ? '#4ade80' : '#fbbf24', fontWeight: '800', flexShrink: 0 }}>
                               {isSelected ? '✎ Entrenando' : ag.active !== false ? 'Activo' : 'Pausa'}
                             </span>
@@ -4773,8 +4814,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               const file = e.target.files?.[0];
                               if (!file) return;
                               const reader = new FileReader();
+                              reader.onerror = () => {
+                                showToast('⚠️ No se pudo leer el archivo de imagen');
+                                setAgentSaveFeedback({ type: 'error', text: '⚠️ No se pudo leer el archivo seleccionado. Prueba con JPG o PNG.' });
+                              };
                               reader.onload = (ev) => {
                                 const img = new Image();
+                                img.onerror = () => {
+                                  showToast('⚠️ Formato de imagen no compatible en este navegador');
+                                  setAgentSaveFeedback({ type: 'error', text: '⚠️ Formato de imagen no compatible (ej. HEIC). Usa JPG, PNG o WebP, o pega una URL https://...' });
+                                };
                                 img.onload = () => {
                                   const canvas = document.createElement('canvas');
                                   const size = 240;
@@ -4787,6 +4836,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
                                   const compressed = canvas.toDataURL('image/jpeg', 0.84);
                                   playbookDirtyRef.current = true;
+                                  setAgentSaveFeedback(null);
                                   setAgentForm(prev => ({ ...prev, avatarUrl: compressed }));
                                 };
                                 img.src = ev.target.result;
