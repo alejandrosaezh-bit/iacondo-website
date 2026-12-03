@@ -10,7 +10,8 @@ export default async function handler(req, res) {
     const senderPhone = body.senderPhone || body.sender_id || '';
     const text = body.text || body.message_text || 'Hola';
 
-    const backendRes = await fetch('https://condopro-api.onrender.com/api/sofia-whatsapp/web-chat', {
+    const apiBaseUrl = (process.env.API_BASE_URL || 'https://api.iacondo.com').replace(/\/+$/, '');
+    const backendRes = await fetch(`${apiBaseUrl}/api/sofia-whatsapp/web-chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

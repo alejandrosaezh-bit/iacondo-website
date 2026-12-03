@@ -35,7 +35,7 @@ const formatDateShort = (val) => {
   }
 };
 
-export default function PanelGaritasTab({ apiBase, onCountChange }) {
+export default function PanelGaritasTab({ apiBase, authFetch, onCountChange }) {
   const [garitas, setGaritas] = useState([]);
   const [condominiums, setCondominiums] = useState([]);
   const [onboardingRequests, setOnboardingRequests] = useState([]);
@@ -49,10 +49,28 @@ export default function PanelGaritasTab({ apiBase, onCountChange }) {
   const [saving, setSaving] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
 
+  const doFetch = useCallback(
+    async (url, opts = {}) => {
+      if (typeof authFetch === 'function') {
+        return authFetch(url, opts);
+      }
+      const token = localStorage.getItem('iacondo_panel_token') || '';
+      return fetch(url, {
+        ...opts,
+        headers: {
+          ...(opts.headers || {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        }
+      });
+    },
+    [authFetch]
+  );
+
   const loadGaritas = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${apiBase}/api/panel/garitas`);
+      const res = await doFetch(`${apiBase}/api/panel/garitas`);
+      if (res.status === 401) return;
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Error cargando Garitas');
       const list = Array.isArray(data.garitas) ? data.garitas : [];
@@ -67,7 +85,7 @@ export default function PanelGaritasTab({ apiBase, onCountChange }) {
     } finally {
       setLoading(false);
     }
-  }, [apiBase, onCountChange]);
+  }, [apiBase, doFetch, onCountChange]);
 
   useEffect(() => {
     loadGaritas();
@@ -148,11 +166,12 @@ export default function PanelGaritasTab({ apiBase, onCountChange }) {
         notes: form.notes.trim()
       };
 
-      const res = await fetch(url, {
+      const res = await doFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      if (res.status === 401) return;
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Error guardando Garita');
 
@@ -170,9 +189,10 @@ export default function PanelGaritasTab({ apiBase, onCountChange }) {
     if (!window.confirm(`¿Eliminar definitivamente la Garita "${garita.name}"? Los condominios vinculados quedarán desconectados.`)) return;
     try {
       setFeedback(null);
-      const res = await fetch(`${apiBase}/api/panel/garitas/${encodeURIComponent(garita._id)}`, {
+      const res = await doFetch(`${apiBase}/api/panel/garitas/${encodeURIComponent(garita._id)}`, {
         method: 'DELETE'
       });
+      if (res.status === 401) return;
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Error eliminando Garita');
       setFeedback({ type: 'success', text: data.message || 'Garita eliminada.' });

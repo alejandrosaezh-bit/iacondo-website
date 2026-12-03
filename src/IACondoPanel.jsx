@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import PanelGaritasTab from './PanelGaritasTab';
+import PanelCondominiumsTab from './components/PanelCondominiumsTab';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').replace(/\/+$/, '').replace(/\/api$/, '');
 const DEMO_URL = 'https://app.iacondo.com/demo';
@@ -86,10 +87,11 @@ const CRM_TUNNEL_COLUMNS = [
 ];
 
 const PREMIUM_PLAN_OPTIONS = [
-  { id: 'ia_pro_whatsapp', label: '🤖 Plan IA Pro Total (+ Agente WhatsApp 24/7 + Conciliación IA + Alertas)' },
-  { id: 'ia_comunidad', label: '⚡ Plan IA Comunidad (Conciliación IA + Alertas Garita + 5 Años)' },
-  { id: 'ia_enterprise', label: '🏢 Plan IA Corporativo / Multi-Torre (Tarifa a Medida)' },
-  { id: 'plan_gratis_base', label: '🌱 Plan Comunidad Gratis ($0 — Candidato a Upsell)' }
+  { id: 'free', label: '🌱 Plan Comunidad Gratis ($0 — Hasta 20 viviendas / Modo Manual)' },
+  { id: 'basic', label: '🏘️ Plan Residencial Básico ($19/mes — Hasta 30 viviendas + IA)' },
+  { id: 'pro', label: '⭐ Plan Condominio Pro IA ($39/mes — 31 a 100 viviendas + Agente WhatsApp 24/7)' },
+  { id: 'enterprise', label: '🏢 Plan Gran Conjunto / Admin ($79+/mes — 101 a 200+ viviendas)' },
+  { id: 'user_b2c_ia', label: '📲 Plan Usuario IA B2C (30 días gratis → Agente WhatsApp + Alertas Visita)' }
 ];
 
 const AI_ADOPTION_MILESTONES = [
@@ -223,27 +225,29 @@ const CHAIN_ACTION_LABELS = {
   activo_plan_gratis: '🚀 Reactivar Upsell → Pasar a Etapa 5 (Cierre de Plan IA Premium)'
 };
 
-const DEFAULT_CEO_USER = {
-  id: 'user_ceo_alejandro',
-  name: 'Alejandro Sáez',
-  email: 'alejandrosaezh@iacondo.com',
-  role: 'admin',
-  roleLabel: 'CEO & Fundador'
-};
-
 export default function IACondoPanel() {
-  const [currentUser, setCurrentUser] = useState(() => {
+  const [panelToken, setPanelToken] = useState(() => {
     try {
-      const saved = localStorage.getItem('iacondo_panel_user');
-      return saved ? JSON.parse(saved) : DEFAULT_CEO_USER;
+      return localStorage.getItem('iacondo_panel_token') || '';
     } catch {
-      return DEFAULT_CEO_USER;
+      return '';
     }
   });
 
-  // Login State
-  const [loginEmail, setLoginEmail] = useState('alejandrosaezh@iacondo.com');
-  const [loginPassword, setLoginPassword] = useState('IACondo2026!');
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const token = localStorage.getItem('iacondo_panel_token');
+      const saved = localStorage.getItem('iacondo_panel_user');
+      if (!token || !saved) return null;
+      return JSON.parse(saved);
+    } catch {
+      return null;
+    }
+  });
+
+  // Login State (sin credenciales prellenadas en el bundle cliente)
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
 
@@ -264,6 +268,7 @@ export default function IACondoPanel() {
   const [sessions, setSessions] = useState([]);
   const [aiAgents, setAiAgents] = useState([]);
   const [panelGaritasCount, setPanelGaritasCount] = useState(null);
+  const [panelCondosCount, setPanelCondosCount] = useState(null);
 
   const DEFAULT_CARLOS_GLOBAL_CONFIG = {
     globalPersonalityAndTone: `1. COMPRENSIÓN HUMANA E INTELIGENTE (CERO ROBOT):
@@ -388,11 +393,11 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         {
           id: 'sofia_skill_03_lead_capture',
           icon: '🚀',
-          title: 'SKILL 03: Captación de Leads, Alta Gratis en 5 Minutos y Referido de Vecino',
-          triggerWhen: 'Cuando ya resolviste las dudas principales, notas interés en el usuario o un vecino quiere referir a su Junta de Condominio.',
-          requiredData: '1) Nombre y apellido, WhatsApp, correo y rol (Junta/Admin/Vecino); 2) Nombre del condominio y total de viviendas; 3) Portón SMS (sí/no), garita (exclusiva/compartida/sin garita) y si la garita compartida ya usa IA Condo; 4) Si es vecino: nombre y WhatsApp del encargado de la Junta.',
+          title: 'SKILL 03: Conversación Cordial Sin Presión, Análisis de Dudas y Propagación Orgánica',
+          triggerWhen: 'Cuando el usuario termina el tour interactivo, abre el chat con dudas o muestra curiosidad sobre cómo funcionaría IA Condo en su edificio, calle cerrada o garita.',
+          requiredData: 'Datos obtenidos de forma orgánica y sin presión: 1) Nombre; 2) Teléfono WhatsApp; 3) Conjunto/Edificio o Calle Cerrada y Apto/Casa; 4) Teléfono WhatsApp de la Garita; 5) Si es vecino, contacto opcional de Junta para invitarlos.',
           instructions:
-            'DISPARADOR DE CIERRE / CALL TO ACTION:\n"Si quieres ver cómo funciona IA Condo en tu propia comunidad, con simples datos podemos dar de alta tu condominio gratis ahora mismo. En menos de 5 minutos podrás empezar a tener un control de acceso eficiente, rápido, seguro y ajustado a las normas de protección de datos (además de toda la gestión contable asistida por IA)."\n\nCAPTURA PROGRESIVA (nunca como formulario rígido, pregunta de forma conversacional y amable):\n1) Datos de contacto del solicitante (nombre y apellido, WhatsApp, correo y confirmación de rol).\n2) Datos básicos de la comunidad (nombre del condominio/edificio y cantidad total de viviendas/inmuebles).\n3) Diagnóstico de acceso y vigilancia (¿tienen portón eléctrico por comandos SMS?, ¿tienen garita?, ¿exclusiva o compartida con otros edificios de la calle?, y si es compartida indagar si ya usa IA Condo para sumar su edificio).\n\nCASO ESPECIAL — REFERIDO DE VECINO:\n1) Agradece su iniciativa por mejorar su comunidad.\n2) Solicítale nombre y número de WhatsApp de un miembro de la Junta o administrador.\n3) Registra el contacto indicando quién lo refiere para iniciar la presentación enfocada en Junta de Condominio.',
+            'REGLA DE ORO POST-TOUR (CORDIALIDAD CERO PRESIÓN):\n1) Nunca presiones ni exijas datos de entrada. Saluda con calidez y pregunta primero si le quedó alguna duda sobre lo que vio en el tour interactivo de la app.\n2) Escucha, indaga y analiza lo que te cuente (tipo de comunidad, si tienen garita, dolores con visitas/deliverys o cobranza) para responder con soluciones concretas.\n3) Cuando surja de forma natural en la conversación, explícale que con solo 5 datos sencillos (su nombre, teléfono WhatsApp, conjunto/edificio, apartamento/casa y teléfono de la garita) ya puede enviar y registrar sus visitas en 1 solo clic — GRATIS y con todas las funciones Premium IA por 30 días (activos de inmediato si su garita ya está registrada en IA Condo, o desde el día en que se active su garita).\n4) Propagación Orgánica: analiza si su garita es compartida con otros edificios/calles o si pertenece a una Junta, para vincular amablemente nuevos usuarios, garitas y comunidades.\n\nCASO ESPECIAL — REFERIDO DE VECINO:\n1) Agradece su iniciativa por mejorar su comunidad.\n2) Si le provoca compartir el WhatsApp de su garita o de un miembro de la Junta, regístralo para darles acceso gratuito sin compromiso.',
           active: true
         },
         {
@@ -403,6 +408,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           requiredData: 'nombre_contacto, telefono_whatsapp, rol_usuario (JUNTA|ADMINISTRADOR|VECINO_REFERENTE), nombre_condominio, total_viviendas, tiene_porton_sms (SI|NO|POR_CONFIRMAR), tipo_garita (EXCLUSIVA|COMPARTIDA|SIN_GARITA), garita_usa_iacondo (SI|NO|DESCONOCE), contacto_referido_junta, interes_principal (CONTABILIDAD_IA|CONTROL_PORTON_GARITA|GESTION_INTEGRAL).',
           instructions:
             'REGISTRO INTERNO PARA HANDOFF (SEGUIMIENTO HUMANO):\nDeja la ficha del prospecto limpia y estructurada con los 10 campos:\n• nombre_contacto | telefono_whatsapp | rol_usuario (JUNTA | ADMINISTRADOR | VECINO_REFERENTE)\n• nombre_condominio | total_viviendas\n• tiene_porton_sms (SI | NO | POR_CONFIRMAR) | tipo_garita (EXCLUSIVA | COMPARTIDA | SIN_GARITA) | garita_usa_iacondo (SI | NO | DESCONOCE)\n• contacto_referido_junta (solo si aplica) | interes_principal (CONTABILIDAD_IA | CONTROL_PORTON_GARITA | GESTION_INTEGRAL).\n\nREGLAS DE SEGURIDAD Y CALIDAD CONVERSACIONAL (GUARDRAILS):\n1) Cero Fricción: nunca presiones con precios ni planes de pago; recalca siempre la gratuidad de entrada, transparencia y facilidad de uso.\n2) Respuestas Concisas: en WhatsApp o chat móvil divide las explicaciones en bloques breves y fáciles de leer; no envíes muros de texto interminables.\n3) Enfoque en Soluciones: si el usuario expresa frustración con su contabilidad actual o listas de papel en garita, valida su problema con empatía y muestra cómo los agentes IA de IA Condo lo resuelven en minutos.\n4) Protección de Datos: recuerda siempre que toda la información vecinal, telefónica y financiera se procesa bajo estrictos estándares de privacidad y protección de datos personales.',
+          active: true
+        },
+        {
+          id: 'sofia_skill_05_plg_30d_followup',
+          icon: '📈',
+          title: 'SKILL 05: Seguimiento 30 Días Gratis (Usuarios B2C · Juntas B2B · Garitas) y Expansión',
+          triggerWhen: 'Al acompañar contactos capturados desde iacondo.com (App Viva + OTP WhatsApp) durante sus 30 días gratis o cuando preguntan qué ocurre tras la prueba.',
+          requiredData: 'tipo_actor (USUARIO_B2C | JUNTA_B2B | GARITA), telefono_whatsapp, dias_restantes_prueba, hitos_activados (pase_qr, vecinos_reales, extracto_ia, garita_vinculada).',
+          instructions:
+            'CADENCIA DE ACOMPAÑAMIENTO SIN SPAM (SOLO 8:00 AM A 8:00 PM VET):\n1) USUARIO / VECINO (B2C):\n- Día 1 y 7: incentiva crear su primer pase QR por WhatsApp y probar avisos automáticos cuando llega su visita/delivery a garita; invita a referir a su Junta o Garita.\n- Día 21 y 28: explica con transparencia que puede mantener sus funciones IA individuales (pases por WhatsApp + avisos automáticos de llegada) con el Plan Vecino IA ($1.99/mes o $19/año con 2 meses gratis), sin depender de aprobación de Asamblea.\n\n2) JUNTA DIRECTIVA (B2B):\n- Día 1 y 7: guía para cargar sus primeros vecinos reales, limpiar registros DEMO (recordando que los datos DEMO nunca se emiten en recibos reales), vincular el teléfono de su Garita y subir su primer extracto bancario para conciliación IA.\n- Día 21 y 28: acompaña un cierre contable real y orienta hacia el plan B2B acorde al tamaño del conjunto ($19 Residencial Básico hasta 30 viv. | $39 Condominio Pro IA 31-100 viv. | $79 Gran Conjunto 101-200+ viv., con 2 meses gratis en pago anual).\n\n3) GARITAS:\n- Bienvenida ultra simple: explicar que su número de teléfono es su llave de acceso en app.iacondo.com/garita (recibe código OTP de 6 dígitos por WhatsApp, sin contraseñas) para validar QR y notificar llegadas.\n- Detectar si la garita es compartida con otros edificios o calles cerradas para sumarlos a IA Condo.',
           active: true
         }
       ],
@@ -561,7 +576,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     reservableAreas: '',
     communityRole: 'junta',
     initialStatus: 'pendiente',
-    targetPlan: 'ia_pro_whatsapp',
+    targetPlan: 'pro',
     estimatedMonthlyFeeUsd: '',
     city: '',
     zone: '',
@@ -599,6 +614,36 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     setTimeout(() => setSyncMessage(''), 4500);
   };
 
+  const handleLogout = useCallback((expiredMsg = '') => {
+    try {
+      localStorage.removeItem('iacondo_panel_token');
+      localStorage.removeItem('iacondo_panel_user');
+    } catch {
+      // ignore
+    }
+    setPanelToken('');
+    setCurrentUser(null);
+    if (expiredMsg) {
+      setLoginError(expiredMsg);
+    }
+  }, []);
+
+  const panelFetch = useCallback(
+    async (url, options = {}) => {
+      const token = localStorage.getItem('iacondo_panel_token') || panelToken || '';
+      const headers = {
+        ...(options.headers || {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        handleLogout('Tu sesión ha expirado o requiere autenticación. Inicia sesión nuevamente.');
+      }
+      return res;
+    },
+    [panelToken, handleLogout]
+  );
+
   const fetchDashboard = useCallback(async (options = {}) => {
     const isBackground = Boolean(options && options.background);
     const forceRefreshPlaybook = Boolean(options && options.forceRefreshPlaybook);
@@ -607,11 +652,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     }
     try {
       const [dashRes, statusRes] = await Promise.all([
-        fetch(`${API_BASE}/api/iacondo-panel/dashboard`),
-        fetch(`${API_BASE}/api/sofia-whatsapp/status`)
+        panelFetch(`${API_BASE}/api/iacondo-panel/dashboard`),
+        panelFetch(`${API_BASE}/api/sofia-whatsapp/status`)
       ]);
-      const dashData = await dashRes.json();
-      const statusData = await statusRes.json();
+      if (dashRes.status === 401) return;
+      const dashData = await dashRes.json().catch(() => ({}));
+      const statusData = statusRes.ok ? await statusRes.json().catch(() => null) : null;
 
       if (dashData.ok) {
         setUsers(dashData.users || []);
@@ -663,10 +709,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         setLoading(false);
       }
     }
-  }, []);
+  }, [panelFetch]);
 
   useEffect(() => {
-    if (currentUser) {
+    if (currentUser && panelToken) {
       fetchDashboard({ background: false });
       const pollIfVisible = () => {
         if (typeof document === 'undefined' || document.visibilityState === 'visible') {
@@ -683,7 +729,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         document.removeEventListener('visibilitychange', onVisibility);
       };
     }
-  }, [currentUser, fetchDashboard]);
+  }, [currentUser, panelToken, fetchDashboard]);
 
   // Abrir directamente el expediente del Lead cuando el agente entra desde el link de WhatsApp (?lead=...&phone=...)
   useEffect(() => {
@@ -716,29 +762,30 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     }
   }, [calls]);
 
-  const handleLogin = async (e, quickEmail, quickPass) => {
+  const handleLogin = async (e) => {
     if (e) e.preventDefault();
     setLoginError('');
     setLoginLoading(true);
-    const emailToUse = quickEmail || loginEmail;
-    const passToUse = quickPass || loginPassword;
     try {
       const res = await fetch(`${API_BASE}/api/iacondo-panel/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailToUse, password: passToUse })
+        body: JSON.stringify({ email: loginEmail.trim(), password: loginPassword })
       });
-      const data = await res.json();
-      if (data.ok && data.user) {
-        setCurrentUser(data.user);
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok && data.user && data.token) {
+        localStorage.setItem('iacondo_panel_token', data.token);
         localStorage.setItem('iacondo_panel_user', JSON.stringify(data.user));
+        setPanelToken(data.token);
+        setCurrentUser(data.user);
+        setLoginPassword('');
         if (data.user.role === 'soporte') {
           setActiveTab('soporte');
         } else {
           setActiveTab('agenda');
         }
       } else {
-        setLoginError(data.error || 'Credenciales inválidas. Verifica tu correo y contraseña.');
+        setLoginError(data.error || data.message || 'Credenciales inválidas. Verifica tu correo y contraseña.');
       }
     } catch {
       setLoginError('Conectando con el servidor de IA Condo... Intenta de nuevo en unos segundos.');
@@ -762,18 +809,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     showToast(`👤 Vista cambiada a: ${targetUser.name} (${targetUser.roleLabel || ROLE_LABELS[targetUser.role]?.label || targetUser.role})`);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('iacondo_panel_user');
-    setCurrentUser(null);
-  };
-
   const handleUpdateCall = async (callId, updates, customToast) => {
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/update`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/update`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: callId, ...updates })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         showToast(customToast || '✅ Avance guardado y sincronizado en la cadena de IA Condo');
@@ -826,11 +869,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           ? userForm.assignedZones
           : ['gran_caracas', 'central', 'centro_occidental', 'zulia_andes', 'oriental', 'guayana', 'nacional']
       };
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/users`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         showToast('✅ Integrante, rol, funciones y zonas asignadas guardadas en el organigrama de IA Condo');
@@ -903,7 +947,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const handleCreateManualLead = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/create`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/create`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -915,6 +959,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           actorName: currentUser?.name || 'Equipo IA Condo'
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         if (data.calls) setCalls(data.calls);
@@ -927,7 +972,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           reservableAreas: '',
           communityRole: 'junta',
           initialStatus: 'pendiente',
-          targetPlan: 'ia_pro_whatsapp',
+          targetPlan: 'pro',
           estimatedMonthlyFeeUsd: '',
           city: '',
           zone: '',
@@ -1090,7 +1135,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         reader.readAsDataURL(file);
       });
 
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/transcribe-and-summarize`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/transcribe-and-summarize`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1103,6 +1148,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           clientName: activeOutcomeCall.clientName
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok && data.aiResult) {
         setOutcomeForm(prev => ({
@@ -1135,7 +1181,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     setAiTranscribing(true);
     showToast('🧠 Analizando conversación y extrayendo acuerdos con Gemini Flash...');
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/transcribe-and-summarize`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/transcribe-and-summarize`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1146,6 +1192,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           clientName: activeOutcomeCall.clientName
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok && data.aiResult) {
         setOutcomeForm(prev => ({
@@ -1178,7 +1225,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
       setIsRecordingSpeech(false);
     }
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/record-outcome`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/record-outcome`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1196,6 +1243,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           ...outcomeForm
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         if (data.calls) setCalls(data.calls);
@@ -1220,7 +1268,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const handleQuickNoAnswer = async (call) => {
     const callId = call.id || call._id;
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/record-outcome`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/record-outcome`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1234,6 +1282,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           nextContactTime: ''
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         if (data.calls) setCalls(data.calls);
@@ -1246,7 +1295,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const handleToggleUserDuty = async (u) => {
     try {
-      await fetch(`${API_BASE}/api/iacondo-panel/users`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1255,6 +1304,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           active: u.active === false ? true : false
         })
       });
+      if (res.status === 401) return;
       showToast(`✅ Estado de guardia actualizado para ${u.name}`);
       fetchDashboard();
     } catch {
@@ -1264,9 +1314,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const handleDeleteUser = async (userId) => {
     try {
-      await fetch(`${API_BASE}/api/iacondo-panel/users/${encodeURIComponent(userId)}`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/users/${encodeURIComponent(userId)}`, {
         method: 'DELETE'
       });
+      if (res.status === 401) return;
       showToast('🗑️ Usuario eliminado');
       fetchDashboard();
     } catch {
@@ -1276,9 +1327,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const handleDeleteCall = async (callId) => {
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/calls/${encodeURIComponent(callId)}`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/calls/${encodeURIComponent(callId)}`, {
         method: 'DELETE'
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         setCalls(data.calls || []);
@@ -1307,11 +1359,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     setLoading(true);
     try {
       showToast('📬 Revisando bandejas de correo (hola@iacondo.com) con Sofía IA...');
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/check-emails-now`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/check-emails-now`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lookbackDays: 7 })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         if (data.calls) setCalls(data.calls);
@@ -1382,6 +1435,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         name: '',
         shortName: '',
         role: '',
+        avatarUrl: '',
         channels: 'WhatsApp (0422-2537239), Correo',
         description: '',
         trainingInstructions: '',
@@ -1409,6 +1463,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
       name: ag.name || '',
       shortName: ag.shortName || String(ag.name || '').split('—')[0].trim(),
       role: ag.role || '',
+      avatarUrl: ag.avatarUrl || '',
       channels: Array.isArray(ag.channels) ? ag.channels.join(', ') : ag.channels || 'WhatsApp (0422-2537239)',
       description: ag.description || '',
       trainingInstructions: resolvedSofiaInstructions,
@@ -1427,11 +1482,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const handleSavePlaybook = async (e) => {
     if (e) e.preventDefault();
     try {
-      const res = await fetch(`${API_BASE}/api/sofia-whatsapp/playbook`, {
+      const res = await panelFetch(`${API_BASE}/api/sofia-whatsapp/playbook`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(playbookForm)
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         playbookDirtyRef.current = false;
@@ -1461,14 +1517,15 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         humanAgentCalendarEmail: isSofia ? playbookForm.humanAgentCalendarEmail : undefined
       };
 
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/ai-agents`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/ai-agents`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      if (res.status === 401) return;
 
       if (isSofia || isCondoMaster) {
-        await fetch(`${API_BASE}/api/sofia-whatsapp/playbook`, {
+        await panelFetch(`${API_BASE}/api/sofia-whatsapp/playbook`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1506,9 +1563,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const handleDeleteAiAgent = async (agentId, agentName) => {
     if (!agentId) return;
     try {
-      const res = await fetch(`${API_BASE}/api/iacondo-panel/ai-agents/${encodeURIComponent(agentId)}`, {
+      const res = await panelFetch(`${API_BASE}/api/iacondo-panel/ai-agents/${encodeURIComponent(agentId)}`, {
         method: 'DELETE'
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         if (data.aiAgents) setAiAgents(data.aiAgents);
@@ -1538,12 +1596,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     }
 
     try {
-      const res = await fetch(`${API_BASE}/api/sofia-whatsapp/test-ai`, {
+      const res = await panelFetch(`${API_BASE}/api/sofia-whatsapp/test-ai`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: `sim_panel_${targetId}`,
-          senderName: 'Alejandro',
+          senderName: currentUser?.name?.split(' ')[0] || 'Usuario',
           senderPhone: '+584122537239',
           text: resetChat ? 'Hola' : textToSend,
           reset: Boolean(resetChat),
@@ -1551,6 +1609,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           targetAgentId: targetId
         })
       });
+      if (res.status === 401) return;
       const data = await res.json();
       if (data.ok) {
         const allReplies = [data.reply, ...(data.extraMessages || [])].filter(Boolean);
@@ -1618,8 +1677,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const targetAgentForScope =
     users.find(u => String(u.email || '').toLowerCase() === String(activeAgentEmailForApp).toLowerCase()) ||
-    (String(activeAgentEmailForApp).toLowerCase() === DEFAULT_CEO_USER.email.toLowerCase()
-      ? DEFAULT_CEO_USER
+    (currentUser && String(activeAgentEmailForApp).toLowerCase() === String(currentUser.email || '').toLowerCase()
+      ? currentUser
       : { email: activeAgentEmailForApp, role: 'ventas' });
 
   // En modo App de Agente Comercial ve los Leads asignados a él o a sus Zonas; en modo CEO ve toda la empresa (o filtra a voluntad)
@@ -1796,14 +1855,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   // Lista consolidada de agentes disponibles para que el CEO pueda cambiar de vista desde el desplegable superior derecho
   const availableTeamAgents = (() => {
     const map = new Map();
-    const baseList = Array.isArray(users) && users.length > 0 ? users : [DEFAULT_CEO_USER];
+    const baseList = Array.isArray(users) && users.length > 0 ? users : currentUser ? [currentUser] : [];
     baseList.forEach(u => {
       if (u && u.email) {
         map.set(String(u.email).toLowerCase(), u);
       }
     });
-    if (!map.has(DEFAULT_CEO_USER.email.toLowerCase())) {
-      map.set(DEFAULT_CEO_USER.email.toLowerCase(), DEFAULT_CEO_USER);
+    if (currentUser?.email && !map.has(String(currentUser.email).toLowerCase())) {
+      map.set(String(currentUser.email).toLowerCase(), currentUser);
     }
     salesCalls.forEach(c => {
       const em = String(c.assignedAgentEmail || '').trim().toLowerCase();
@@ -1866,7 +1925,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   // ============================================================================
   // RENDER: LOGIN CORPORATIVO IA CONDO
   // ============================================================================
-  if (!currentUser) {
+  if (!currentUser || !panelToken) {
     return (
       <div style={{
         minHeight: '100vh',
@@ -1914,7 +1973,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               PANEL EJECUTIVO CEO, TAREAS Y AUTOMATIZACIÓN EN CADENA
             </div>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: '0.75rem' }}>
-              Control de Leads, Próximas Tareas, Handoff Automático a Programación / Agentes IA y Organigrama.
+              Control de Condominios, Suscripciones, Garitas, Leads y Agentes IA.
             </p>
           </div>
 
@@ -1933,6 +1992,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   name="email"
                   type="email"
                   autoComplete="email"
+                  placeholder="usuario@iacondo.com"
                   required
                   value={loginEmail}
                   onChange={e => setLoginEmail(e.target.value)}
@@ -1957,6 +2017,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   name="password"
                   type="password"
                   autoComplete="current-password"
+                  placeholder="••••••••••••"
                   required
                   value={loginPassword}
                   onChange={e => setLoginPassword(e.target.value)}
@@ -2007,23 +2068,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </fieldset>
           </form>
 
-          <div style={{ marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)' }}>
-            <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: '0.6rem', textAlign: 'center' }}>
-              Acceso directo Dirección General:
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.5rem' }}>
-              <button
-                type="button"
-                onClick={() => handleLogin(null, 'alejandrosaezh@iacondo.com', 'IACondo2026!')}
-                style={{ padding: '0.6rem', fontSize: '0.8rem', borderRadius: '8px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', cursor: 'pointer', fontWeight: '700' }}
-              >
-                👑 Ingresar como Alejandro Sáez (CEO)
-              </button>
-            </div>
-            <div style={{ marginTop: '1.25rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(148, 163, 184, 0.1)', textAlign: 'center', fontSize: '0.72rem', color: '#64748b', lineHeight: '1.45' }}>
-              © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong><br />
-              RIF: <strong style={{ color: '#94a3b8' }}>J508901061</strong> • Todos los derechos reservados.
-            </div>
+          <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)', textAlign: 'center', fontSize: '0.73rem', color: '#64748b', lineHeight: '1.5' }}>
+            © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong> — Todos los derechos reservados.<br />
+            RIF: <strong style={{ color: '#94a3b8' }}>J508901061</strong>
           </div>
         </div>
       </div>
@@ -2244,7 +2291,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             )}
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={() => handleLogout()}
               style={{
                 padding: '0.18rem 0.45rem',
                 borderRadius: '6px',
@@ -2290,12 +2337,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         }}
       >
         {/* NAVIGATION TABS:
-            - MODO CEO: Ve TODAS las áreas de la empresa (Control CEO + CRM, Equipo y Zonas, Sofía IA, Soporte, Chats en Vivo).
+            - MODO CEO: Ve TODAS las áreas de la empresa (Control CEO + CRM, Condominios y Teléfonos, Garitas, Equipo y Zonas, Agentes IA, Soporte, Chats en Vivo).
             - MODO APP AGENTE COMERCIAL: App enfocada en sus Pendientes / Recordatorios, sus Próximos Eventos Programados y su Túnel de Ventas. */}
         {!isAgentAppMode ? (
           <div className="panel-tabs-bar">
             {[
               { id: 'agenda', label: `👑 Control CEO, Agenda y CRM (${salesCalls.length})` },
+              { id: 'condominios', label: `🏢 Condominios y Teléfonos${panelCondosCount !== null ? ` (${panelCondosCount})` : ''}` },
               { id: 'garitas', label: `🛡️ Garitas${panelGaritasCount !== null ? ` (${panelGaritasCount})` : ''}` },
               { id: 'usuarios', label: `👥 Equipo y Zonas (${users.length})` },
               { id: 'ia', label: `🤖 Agentes IA (${catalogAiAgents.length})` },
@@ -2978,7 +3026,17 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         <select
                           id={`plan-${callId}`}
                           name="targetPlan"
-                          value={call.targetPlan || 'ia_pro_whatsapp'}
+                          value={
+                            ['free', 'basic', 'pro', 'enterprise', 'user_b2c_ia'].includes(call.targetPlan)
+                              ? call.targetPlan
+                              : call.targetPlan === 'plan_gratis_base'
+                              ? 'free'
+                              : call.targetPlan === 'ia_comunidad'
+                              ? 'basic'
+                              : call.targetPlan === 'ia_enterprise'
+                              ? 'enterprise'
+                              : 'pro'
+                          }
                           onChange={e => handleUpdateCall(callId, { targetPlan: e.target.value })}
                           style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#c084fc', border: '1px solid rgba(192,132,252,0.35)', fontSize: '0.75rem', fontWeight: '600' }}
                         >
@@ -3785,7 +3843,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 🛠️ Departamento Técnico y Soporte — IA Condo
               </h2>
               <p style={{ color: '#94a3b8', fontSize: '0.88rem', margin: '0.25rem 0 0 0' }}>
-                Incidencias técnicas diagnosticadas por Marcos IA / Sofía IA y asignadas a la Ing. Laura Méndez (Soporte Técnico).
+                Incidencias técnicas diagnosticadas por Amanda IA / Sofía IA y asignadas al Departamento de Soporte Técnico de IA Condo.
               </p>
             </div>
 
@@ -3810,7 +3868,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           🛠️ Ticket de Soporte Técnico
                         </span>
                         <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                          Responsable Asignado: <strong style={{ color: '#fff' }}>{ticket.assignedAgentName || 'Ing. Laura Méndez (Soporte)'}</strong>
+                          Responsable Asignado: <strong style={{ color: '#fff' }}>{ticket.assignedAgentName || 'Departamento de Soporte IA Condo'}</strong>
                         </span>
                       </div>
 
@@ -4120,7 +4178,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       <option value="ia_implementacion">🤖 Agente IA de Implementación (Solicita Censo, Alícuotas y Bancos)</option>
                       <option value="programacion">💻 Programación e Implementación (Configura Condominio en app.iacondo.com)</option>
                       <option value="soporte">🛠️ Departamento de Soporte Técnico (Atiende Tickets de Condominios)</option>
-                      <option value="administracion">💳 Administración y Facturación (Cobro % sobre Movimientos o Fijo)</option>
+                      <option value="administracion">💳 Administración y Facturación (Suscripciones B2B/B2C y Recargas IA)</option>
                       <option value="admin">👑 CEO & Dirección General (Control Total del Ecosistema)</option>
                     </select>
                   </div>
@@ -4324,10 +4382,25 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         )}
 
         {/* ===================================================================
+            TAB CONDOMINIOS: CONDOMINIOS REALES, SUSCRIPCIONES B2B Y TELÉFONOS B2C/GARITAS
+            =================================================================== */}
+        {!isAgentAppMode && activeTab === 'condominios' && (
+          <PanelCondominiumsTab
+            apiBase={API_BASE}
+            authFetch={panelFetch}
+            onCountChange={setPanelCondosCount}
+          />
+        )}
+
+        {/* ===================================================================
             TAB GARITAS: DIRECTORIO MAESTRO DE GARITAS Y VÍNCULOS N:M
             =================================================================== */}
         {!isAgentAppMode && activeTab === 'garitas' && (
-          <PanelGaritasTab apiBase={API_BASE} onCountChange={setPanelGaritasCount} />
+          <PanelGaritasTab
+            apiBase={API_BASE}
+            authFetch={panelFetch}
+            onCountChange={setPanelGaritasCount}
+          />
         )}
 
         {/* ===================================================================
@@ -4635,6 +4708,91 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         }}
                         style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#38bdf8', border: '1px solid rgba(148,163,184,0.3)' }}
                       />
+                    </div>
+                  </div>
+
+                  {/* Foto / Avatar del Agente IA (se muestra en el chat y en el botón flotante movible de la App) */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap', background: 'rgba(6, 13, 24, 0.72)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '12px', padding: '0.75rem 0.9rem' }}>
+                    <div style={{ width: '58px', height: '58px', borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(56, 189, 248, 0.6)', background: 'linear-gradient(135deg, #0284c7, #10b981)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '1.5rem' }}>
+                      {agentForm.avatarUrl ? (
+                        <img src={agentForm.avatarUrl} alt={agentForm.shortName || 'Agente'} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      ) : (
+                        '🤖'
+                      )}
+                    </div>
+                    <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '800', color: '#e2e8f0', marginBottom: '0.25rem' }}>
+                        📸 Foto del Agente (visible en el botón circular y cabecera del chat en la App)
+                      </label>
+                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                        <label
+                          style={{
+                            padding: '0.42rem 0.75rem',
+                            borderRadius: '8px',
+                            background: 'rgba(14, 165, 233, 0.2)',
+                            border: '1px solid rgba(56, 189, 248, 0.45)',
+                            color: '#7dd3fc',
+                            fontSize: '0.76rem',
+                            fontWeight: '800',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          ⬆️ Subir Foto
+                          <input
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const reader = new FileReader();
+                              reader.onload = (ev) => {
+                                const img = new Image();
+                                img.onload = () => {
+                                  const canvas = document.createElement('canvas');
+                                  const size = 240;
+                                  canvas.width = size;
+                                  canvas.height = size;
+                                  const ctx = canvas.getContext('2d');
+                                  const minSide = Math.min(img.width, img.height);
+                                  const sx = (img.width - minSide) / 2;
+                                  const sy = (img.height - minSide) / 2;
+                                  ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                                  const compressed = canvas.toDataURL('image/jpeg', 0.84);
+                                  playbookDirtyRef.current = true;
+                                  setAgentForm(prev => ({ ...prev, avatarUrl: compressed }));
+                                };
+                                img.src = ev.target.result;
+                              };
+                              reader.readAsDataURL(file);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        <input
+                          type="url"
+                          placeholder="o pega URL https://... de la foto"
+                          value={agentForm.avatarUrl && !String(agentForm.avatarUrl).startsWith('data:') ? agentForm.avatarUrl : ''}
+                          onChange={(e) => {
+                            playbookDirtyRef.current = true;
+                            const val = e.target.value;
+                            setAgentForm(prev => ({ ...prev, avatarUrl: val }));
+                          }}
+                          style={{ flex: '1 1 180px', padding: '0.42rem 0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.76rem' }}
+                        />
+                        {agentForm.avatarUrl && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playbookDirtyRef.current = true;
+                              setAgentForm(prev => ({ ...prev, avatarUrl: '' }));
+                            }}
+                            style={{ padding: '0.42rem 0.65rem', borderRadius: '8px', background: 'rgba(239, 68, 68, 0.16)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', fontSize: '0.74rem', fontWeight: '700', cursor: 'pointer' }}
+                          >
+                            Quitar
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
 
