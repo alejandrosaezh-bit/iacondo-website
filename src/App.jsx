@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import './index.css';
-import InteractiveLiveAppHome from './components/InteractiveLiveAppHome.jsx';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').replace(/\/+$/, '').replace(/\/api$/, '');
 
@@ -155,13 +154,51 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const LIVE_APP_DEMO_URL =
+    (import.meta.env.VITE_APP_DEMO_URL || 'https://app.iacondo.com/demo').replace(/\/+$/, '');
+
+  useEffect(() => {
+    if (siteView === 'live_app' && typeof window !== 'undefined') {
+      const qs = window.location.search || '';
+      window.location.replace(`${LIVE_APP_DEMO_URL}${qs}`);
+    }
+  }, [siteView, LIVE_APP_DEMO_URL]);
+
   if (siteView === 'live_app') {
     return (
-      <InteractiveLiveAppHome
-        apiBase={API_BASE}
-        onOpenInfo={() => navigateSiteView('info')}
-        onOpenPlanes={() => navigateSiteView('planes')}
-      />
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '1rem',
+          background: '#0b1120',
+          color: '#f8fafc',
+          padding: '1.5rem',
+          textAlign: 'center',
+          fontFamily: 'system-ui, -apple-system, sans-serif'
+        }}
+      >
+        <div style={{ fontSize: '1.25rem', fontWeight: '800' }}>Abriendo IA Condo...</div>
+        <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '380px', margin: 0 }}>
+          Entrando directo a la aplicación en modo demostración interactivo.
+        </p>
+        <a
+          href={LIVE_APP_DEMO_URL}
+          style={{
+            padding: '0.75rem 1.4rem',
+            borderRadius: '10px',
+            background: 'linear-gradient(135deg, #0284c7, #2563eb)',
+            color: '#fff',
+            fontWeight: '800',
+            textDecoration: 'none'
+          }}
+        >
+          Entrar ahora a IA Condo
+        </a>
+      </div>
     );
   }
 
