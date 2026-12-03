@@ -1435,6 +1435,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         name: '',
         shortName: '',
         role: '',
+        avatarUrl: '',
         channels: 'WhatsApp (0422-2537239), Correo',
         description: '',
         trainingInstructions: '',
@@ -1462,6 +1463,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
       name: ag.name || '',
       shortName: ag.shortName || String(ag.name || '').split('—')[0].trim(),
       role: ag.role || '',
+      avatarUrl: ag.avatarUrl || '',
       channels: Array.isArray(ag.channels) ? ag.channels.join(', ') : ag.channels || 'WhatsApp (0422-2537239)',
       description: ag.description || '',
       trainingInstructions: resolvedSofiaInstructions,
@@ -4706,6 +4708,91 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         }}
                         style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#38bdf8', border: '1px solid rgba(148,163,184,0.3)' }}
                       />
+                    </div>
+                  </div>
+
+                  {/* Foto / Avatar del Agente IA (se muestra en el chat y en el botón flotante movible de la App) */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap', background: 'rgba(6, 13, 24, 0.72)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '12px', padding: '0.75rem 0.9rem' }}>
+                    <div style={{ width: '58px', height: '58px', borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(56, 189, 248, 0.6)', background: 'linear-gradient(135deg, #0284c7, #10b981)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '1.5rem' }}>
+                      {agentForm.avatarUrl ? (
+                        <img src={agentForm.avatarUrl} alt={agentForm.shortName || 'Agente'} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      ) : (
+                        '🤖'
+                      )}
+                    </div>
+                    <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '800', color: '#e2e8f0', marginBottom: '0.25rem' }}>
+                        📸 Foto del Agente (visible en el botón circular y cabecera del chat en la App)
+                      </label>
+                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                        <label
+                          style={{
+                            padding: '0.42rem 0.75rem',
+                            borderRadius: '8px',
+                            background: 'rgba(14, 165, 233, 0.2)',
+                            border: '1px solid rgba(56, 189, 248, 0.45)',
+                            color: '#7dd3fc',
+                            fontSize: '0.76rem',
+                            fontWeight: '800',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          ⬆️ Subir Foto
+                          <input
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const reader = new FileReader();
+                              reader.onload = (ev) => {
+                                const img = new Image();
+                                img.onload = () => {
+                                  const canvas = document.createElement('canvas');
+                                  const size = 240;
+                                  canvas.width = size;
+                                  canvas.height = size;
+                                  const ctx = canvas.getContext('2d');
+                                  const minSide = Math.min(img.width, img.height);
+                                  const sx = (img.width - minSide) / 2;
+                                  const sy = (img.height - minSide) / 2;
+                                  ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                                  const compressed = canvas.toDataURL('image/jpeg', 0.84);
+                                  playbookDirtyRef.current = true;
+                                  setAgentForm(prev => ({ ...prev, avatarUrl: compressed }));
+                                };
+                                img.src = ev.target.result;
+                              };
+                              reader.readAsDataURL(file);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        <input
+                          type="url"
+                          placeholder="o pega URL https://... de la foto"
+                          value={agentForm.avatarUrl && !String(agentForm.avatarUrl).startsWith('data:') ? agentForm.avatarUrl : ''}
+                          onChange={(e) => {
+                            playbookDirtyRef.current = true;
+                            const val = e.target.value;
+                            setAgentForm(prev => ({ ...prev, avatarUrl: val }));
+                          }}
+                          style={{ flex: '1 1 180px', padding: '0.42rem 0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.76rem' }}
+                        />
+                        {agentForm.avatarUrl && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playbookDirtyRef.current = true;
+                              setAgentForm(prev => ({ ...prev, avatarUrl: '' }));
+                            }}
+                            style={{ padding: '0.42rem 0.65rem', borderRadius: '8px', background: 'rgba(239, 68, 68, 0.16)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', fontSize: '0.74rem', fontWeight: '700', cursor: 'pointer' }}
+                          >
+                            Quitar
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
 
