@@ -183,7 +183,7 @@ function App() {
       >
         <div style={{ fontSize: '1.25rem', fontWeight: '800' }}>Abriendo IA Condo...</div>
         <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '380px', margin: 0 }}>
-          Entrando directo a la aplicación en modo demostración interactivo.
+          Cargando tu espacio en IA Condo...
         </p>
         <a
           href={LIVE_APP_DEMO_URL}
