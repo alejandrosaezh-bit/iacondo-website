@@ -609,6 +609,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     aiSummary: ''
   });
 
+  const [savingAiAgent, setSavingAiAgent] = useState(false);
+  const [agentSaveFeedback, setAgentSaveFeedback] = useState(null);
+
   const showToast = (msg) => {
     setSyncMessage(msg);
     setTimeout(() => setSyncMessage(''), 4500);
@@ -1500,6 +1503,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const handleSaveAiAgent = async (e) => {
     if (e) e.preventDefault();
+    setSavingAiAgent(true);
+    setAgentSaveFeedback(null);
     try {
       const isSofia = selectedAiAgentId === 'agent_comercial_sofia';
       const isCondoMaster = selectedAiAgentId === 'agent_condominios_base';
@@ -1522,7 +1527,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (res.status === 401) return;
+      if (res.status === 401) {
+        setAgentSaveFeedback({ type: 'error', text: 'Tu sesión expiró. Vuelve a iniciar sesión en el panel.' });
+        return;
+      }
 
       if (isSofia || isCondoMaster) {
         await panelFetch(`${API_BASE}/api/sofia-whatsapp/playbook`, {
@@ -1535,16 +1543,21 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         }).catch(() => {});
       }
 
-      const data = await res.json();
-      if (data.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
         playbookDirtyRef.current = false;
-        showToast(
+        const okText =
           selectedAiAgentId === '__new__'
             ? `✅ Nuevo agente "${agentForm.name}" creado y listo para entrenar`
-            : `🧠 Entrenamiento de "${agentForm.name}" guardado y activado en vivo`
-        );
+            : `✅ Cambios y foto de "${agentForm.shortName || agentForm.name}" guardados en MongoDB`;
+        showToast(okText);
+        setAgentSaveFeedback({ type: 'success', text: okText });
         if (data.aiAgents) {
           setAiAgents(data.aiAgents);
+          const savedAgent = data.aiAgents.find(a => a.id === (payload.id || agentForm.id));
+          if (savedAgent) {
+            setAgentForm(prev => ({ ...prev, avatarUrl: savedAgent.avatarUrl ?? prev.avatarUrl }));
+          }
           if (selectedAiAgentId === '__new__') {
             const newest = data.aiAgents.find(a => a.name === agentForm.name.trim()) || data.aiAgents[data.aiAgents.length - 1];
             if (newest) {
@@ -1553,10 +1566,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           }
         }
       } else {
-        showToast(`⚠️ ${data.error || 'No se pudo guardar el agente'}`);
+        const errText = `⚠️ ${data.error || `No se pudo guardar el agente (HTTP ${res.status})`}`;
+        showToast(errText);
+        setAgentSaveFeedback({ type: 'error', text: errText });
       }
-    } catch {
-      showToast('⚠️ Error guardando el entrenamiento del agente de IA');
+    } catch (err) {
+      const errText = `⚠️ Error guardando el entrenamiento del agente: ${err?.message || 'Error de conexión'}`;
+      showToast(errText);
+      setAgentSaveFeedback({ type: 'error', text: errText });
+    } finally {
+      setSavingAiAgent(false);
     }
   };
 
@@ -2309,15 +2328,23 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         </div>
       </header>
 
-      {/* TOAST BANNER */}
+      {/* TOAST BANNER FLOTANTE SIEMPRE VISIBLE */}
       {syncMessage && (
         <div role="status" aria-live="polite" style={{
-          background: 'linear-gradient(90deg, #0284c7, #2563eb)',
+          position: 'fixed',
+          top: '16px',
+          right: '16px',
+          maxWidth: 'min(440px, calc(100vw - 32px))',
+          zIndex: 99999,
+          background: syncMessage.includes('⚠️') ? 'linear-gradient(135deg, #b91c1c, #dc2626)' : 'linear-gradient(135deg, #059669, #0284c7)',
           color: '#fff',
-          padding: '0.6rem 1rem',
-          textAlign: 'center',
-          fontWeight: '600',
-          fontSize: '0.82rem',
+          padding: '0.75rem 1.1rem',
+          borderRadius: '12px',
+          boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
+          border: '1px solid rgba(255,255,255,0.22)',
+          textAlign: 'left',
+          fontWeight: '700',
+          fontSize: '0.84rem',
           overflowWrap: 'anywhere'
         }}>
           {syncMessage}
@@ -5541,6 +5568,30 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     </div>
                   )}
 
+                  {agentSaveFeedback && (
+                    <div
+                      style={{
+                        marginBottom: '0.85rem',
+                        padding: '0.75rem 1rem',
+                        borderRadius: '10px',
+                        fontSize: '0.85rem',
+                        fontWeight: '700',
+                        background:
+                          agentSaveFeedback.type === 'error'
+                            ? 'rgba(239, 68, 68, 0.16)'
+                            : 'rgba(16, 185, 129, 0.16)',
+                        border: `1px solid ${
+                          agentSaveFeedback.type === 'error'
+                            ? 'rgba(248, 113, 113, 0.45)'
+                            : 'rgba(52, 211, 153, 0.45)'
+                        }`,
+                        color: agentSaveFeedback.type === 'error' ? '#fecaca' : '#a7f3d0'
+                      }}
+                    >
+                      {agentSaveFeedback.text}
+                    </div>
+                  )}
+
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                     {selectedAiAgentId === 'agent_comercial_sofia' && (
                       <button
@@ -5604,6 +5655,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                     <button
                       type="submit"
+                      disabled={savingAiAgent}
                       style={{
                         flex: 1,
                         padding: '0.85rem 1.2rem',
@@ -5618,10 +5670,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         color: '#fff',
                         fontWeight: '800',
                         fontSize: '0.9rem',
-                        cursor: 'pointer'
+                        cursor: savingAiAgent ? 'not-allowed' : 'pointer',
+                        opacity: savingAiAgent ? 0.72 : 1
                       }}
                     >
-                      {selectedAiAgentId === '__new__'
+                      {savingAiAgent
+                        ? '⏳ Guardando cambios...'
+                        : selectedAiAgentId === '__new__'
                         ? '➕ Crear y Guardar Nuevo Agente en IA Condo'
                         : `💾 Guardar Entrenamiento de ${agentForm.shortName || agentForm.name}`}
                     </button>
