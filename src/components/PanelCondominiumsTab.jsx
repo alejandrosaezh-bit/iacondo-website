@@ -248,22 +248,58 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               Supervisa los condominios creados desde el onboarding progresivo, aprueba planes B2B y sigue el estado de los 30 días gratis de IA por teléfono.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={loadData}
-            style={{
-              padding: '0.52rem 0.9rem',
-              borderRadius: '9px',
-              border: '1px solid rgba(56, 189, 248, 0.4)',
-              background: 'rgba(14, 165, 233, 0.16)',
-              color: '#7dd3fc',
-              fontWeight: '800',
-              fontSize: '0.8rem',
-              cursor: 'pointer'
-            }}
-          >
-            {loading ? '⏳ Actualizando...' : '🔄 Sincronizar'}
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={async () => {
+                setFeedback(null);
+                try {
+                  const res = await doFetch(`${apiBase}/api/panel/sofia/run-followups`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ dryRun: true, forceOutsideHours: true, maxPerRun: 25 })
+                  });
+                  if (res.status === 401) return;
+                  const data = await res.json().catch(() => ({}));
+                  if (!res.ok) throw new Error(data.error || 'Error simulando seguimiento');
+                  setFeedback({
+                    type: 'success',
+                    text: `🤖 Simulación Sofía (30d): ${data.processed || 0} contactos listos para hito (hora VET: ${data.vetHour ?? '—'}h).`
+                  });
+                } catch (err) {
+                  setFeedback({ type: 'error', text: err.message });
+                }
+              }}
+              style={{
+                padding: '0.52rem 0.85rem',
+                borderRadius: '9px',
+                border: '1px solid rgba(16, 185, 129, 0.45)',
+                background: 'rgba(16, 185, 129, 0.14)',
+                color: '#6ee7b7',
+                fontWeight: '800',
+                fontSize: '0.78rem',
+                cursor: 'pointer'
+              }}
+            >
+              🤖 Simular Seguimiento Sofía
+            </button>
+            <button
+              type="button"
+              onClick={loadData}
+              style={{
+                padding: '0.52rem 0.9rem',
+                borderRadius: '9px',
+                border: '1px solid rgba(56, 189, 248, 0.4)',
+                background: 'rgba(14, 165, 233, 0.16)',
+                color: '#7dd3fc',
+                fontWeight: '800',
+                fontSize: '0.8rem',
+                cursor: 'pointer'
+              }}
+            >
+              {loading ? '⏳ Actualizando...' : '🔄 Sincronizar'}
+            </button>
+          </div>
         </div>
 
         {/* KPIs rápidos */}

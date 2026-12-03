@@ -14,9 +14,9 @@
 3. **Nuestra Ventaja Disruptiva:Por Qué el Modelo 100% Self-Service Gratuito Destruye la Barrera de las Asambleas**
 4. **Arquitectura del Producto: Estrategia Freemium (Adquisición Viral) vs. Premium IA (Monetización de Dolor Operativo)**
 5. **Las 6 Necesidades Críticas del Mercado Venezolano que Ningún Software Importado Resuelve**
-6. **Viabilidad Comercial, Estrategia Go-To-Market (Playa de Cabeza) y Pricing de "Aprobación sin Asamblea" (\$15 – \$35/mes)**
-7. **Modelo Financiero Detallado: Costos Unitarios de Tokens IA/OCR vs. Suscripciones SaaS, Comisiones del Marketplace y Punto de Equilibrio**
-8. **Diapositivas Ejecutivas para Exposición en Ronda de Financiamiento (Pitch Deck de 12 Láminas)**
+6. **Viabilidad Comercial, Estrategia Go-To-Market (Playa de Cabeza) y Pricing Unificado Dual (B2C \$1.99/mes + B2B \$19 / \$39 / \$79)**
+7. **Modelo Financiero Detallado: Costos Unitarios de Tokens IA/OCR vs. Suscripciones B2C/B2B, Comisiones del Marketplace y Punto de Equilibrio**
+8. **Diapositivas Ejecutivas para Exposición en Ronda de Financiamiento (Pitch Deck de 9 Láminas)**
 
 ---
 
@@ -169,24 +169,28 @@ El despliegue comercial inicia concentrando la fuerza de ventas y las pautas hip
 - Una sola calle cerrada de 50 quintas que adopte el sistema de **Pases QR en su garita** genera entre **300 y 600 pases QR por semana** enviados por WhatsApp a visitantes, familiares, médicos, contratistas y repartidores.
 - La mayoría de esos visitantes **viven en calles cerradas o edificios vecinos de la misma urbanización**. Al experimentar la rapidez y elegancia de entrar mostrando un código QR desde su WhatsApp, preguntan de inmediato a su propia Junta Directiva: *"¿Por qué en nuestra calle no usamos IA Condo si además el plan base es gratis?"*.
 
-### 6.2. Estrategia de Pricing "Aprobación Directa sin Asamblea" (\$15 a \$35 USD/mes)
-En lugar de cobrar por apartamento individual (lo cual castiga a las comunidades grandes y eleva la factura a más de \$100/mes, obligando a convocar una Asamblea), estructuramos **tarifas planas escalonadas ultra-accesibles entre `$15 y $35 USD/mes` por comunidad**:
+### 6.2. Estrategia de Pricing Unificada: Doble Motor B2C (`$1.99/mes`) + B2B "Aprobación sin Asamblea" (`$19 / $39 / $79`)
+Para eliminar por completo la parálisis por Asambleas y maximizar la captura de valor en cada comunidad, unificamos nuestra oferta en **dos motores complementarios (ambos con 30 días gratis de IA)**:
 
-| Tramo del Plan Premium IA | Tarifa Plana Mensual | Costo Equivalente por Familia / Vivienda | Por Qué se Aprueba en 24 Horas sin Asamblea |
-| :--- | :--- | :--- | :--- |
-| **Plan Calle Cerrada / Edificio Pequeño** *(Hasta 40 unidades)* | **`$15 USD / mes`** | **`$0,37 USD / familia al mes`** | Equivale a lo que una Junta gasta en una resma de papel o fotocopias. La Junta Directiva lo aprueba directamente como **gasto operativo menor de administración/papelería** sin requerir Asamblea Extraordinaria. |
-| **Plan Condominio / Calle Mediana Pro IA** *(De 41 a 100 unidades)* | **`$25 USD / mes`** | **`$0,25 a $0,35 USD / familia al mes`** | Menos de **35 centavos de dólar por hogar**. Ahorra más de 12 horas mensuales al tesorero y evita pérdidas cambiarias por retrasos en la conciliación. |
-| **Plan Gran Conjunto / Macro-Urbanismo IA** *(Más de 100 unidades)* | **`$35 USD / mes`** *(+$20 por garita adicional)* | **`< $0,30 USD / familia al mes`** | Sustituye softwares contables costosos y digitaliza múltiples garitas, conciliación masiva de terceros y licitaciones con IA por una fracción mínima del presupuesto. |
+| Plan Oficial Unificado | Tarifa Mensual (Anual: 2 Meses Gratis) | Quién Paga y Costo Equivalente | Por Qué Convierte Sin Fricción |
+| :--- | :---: | :--- | :--- |
+| **🏡 Plan Vecino IA (B2C Individual)** | **`$1.99 / mes`** *(o `$19 / año`)* | **El propio propietario / inquilino** | Pide invitaciones y pases QR por WhatsApp al Agente IA y recibe avisos automáticos al llegar su visita/delivery a garita. **Cero permiso de Asamblea.** |
+| **🌱 Plan Comunidad Gratis (B2B Base)** | **`$0 / mes`** *(Gratis siempre)* | **Junta Directiva** *(hasta 20 viv. o modo manual)* | Destruye la barrera de entrada. Permite activar el condominio desde `iacondo.com` en minutos con login OTP WhatsApp sin contraseñas. |
+| **🏘️ Plan Residencial Básico (B2B)** | **`$19 / mes`** *(o `$190 / año`)* | **Junta (hasta 30 viviendas)** · `~$0.63 / casa` | Ahorra horas de administración, incluye 50 lecturas IA/mes, 300 chats WhatsApp IA, mando de portón y garita QR. |
+| **🚀 Plan Condominio Pro IA (B2B — Más Popular)** | **`$39 / mes`** *(o `$390 / año`)* | **Junta (31 a 100 viviendas)** · `~$0.39 – $0.55 / casa` | Incluye 200 lecturas OCR/conciliación bancaria IA, 1.000 chats WhatsApp IA, Cartas Consulta LPH ilimitadas y bóveda legal de 3 años. |
+| **🏢 Plan Gran Conjunto / Admin (B2B)** | **`$79 / mes`** *(o `$790 / año`)* | **Junta (101 a 200+ viv., `+$0.35` extra)** · `<$0.39 / casa` | Operaciones ilimitadas, 600 lecturas IA, 3.500 chats WhatsApp IA, múltiples garitas N:M y bóveda forense de 5 años. |
+
+*(Adicionalmente, las comunidades en Plan Gratis pueden activar recargas puntuales sin mensualidad: Cierre IA `$5`, Carta Consulta Blindada `$7`, +500 Chats IA + 2 GB `$9`.)*
 
 ---
 
-## 7. Modelo Financiero Aterrizado: Costos de Tokens IA/OCR vs. Suscripciones y Comisiones del Marketplace
+## 7. Modelo Financiero Aterrizado: Costos de Tokens IA/OCR vs. Suscripciones B2C/B2B y Marketplace
 
-A continuación aterrizamos al centavo la relación entre el **costo técnico real de cada operación de IA/OCR y servidor** frente a los **ingresos por suscripción mensual (`$15 – $35`)** y las **comisiones/suscripciones de proveedores en `Profesional Cercano`**.
+A continuación aterrizamos al centavo la relación entre el **costo técnico real de cada operación de IA/OCR y servidor** frente a los **ingresos unificados (B2C `$1.99/mes` + B2B `$19/$39/$79` + Proveedores `Profesional Cercano`)**.
 
-### 7.1. Anatomía del Costo de Tokens de IA / OCR por Condominio al Mes (`Plan Premium IA`)
+### 7.1. Anatomía del Costo de Tokens de IA / OCR por Condominio al Mes (`Plan Condominio Pro IA — $39/mes`)
 
-Tomemos como referencia un **condominio o calle cerrada promedio de 60 viviendas** que paga la tarifa plana de **`$25 USD / mes`**:
+Tomemos como referencia un **condominio o calle cerrada promedio de 60 viviendas** que paga el plan oficial **`$39 USD / mes`** (ARPU ponderado B2B: **`$34/mes`**):
 
 | Operación Mensual en un Condominio de 60 Viviendas | Volumen Mensual Estimado | Consumo de Tokens / Recursos por Unidad | Costo Unitario Real (Gemini 2.5 Flash + Cloud) | Costo Total Mensual para Nosotros (USD) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -195,20 +199,19 @@ Tomemos como referencia un **condominio o calle cerrada promedio de 60 viviendas
 | **3. Cobranza Predictiva y Atención del Agente IA en WhatsApp** *(Consultas de saldo, pases QR y avisos)* | `350 interacciones IA / mes` | `~950 tokens` por interacción | `$0,00022 USD` por mensaje | **`$0,0770 USD`** |
 | **4. Agente IA de Licitación de Averías** *(Redacción de pliego técnico + tabla comparativa de 3 presupuestos)* | `2 licitaciones / mes` | `~4.500 tokens` por licitación | `$0,0015 USD` por licitación | **`$0,0030 USD`** |
 | **5. Almacenamiento en Nube (Cloudflare R2 + MongoDB Atlas)** *(75 capturas WebP + 20 facturas + registros)* | `~25 MB nuevos / mes` (`300 MB / año`) | `$0,015 / GB` en R2 + fracción de documento BSON | `$0,0005 / MB` combinado | **`$0,0150 USD`** |
-| **6. Fracción Proporcional de Servidores Dedicados y Correos** | 1 condominio activo | MongoDB Atlas + Render + SMTP | Prorrateo sobre 250 condominios | **`$0,3200 USD`** |
+| **6. Fracción Proporcional de Servidores Dedicados y Correos** | 1 condominio activo | MongoDB Atlas + Render/VPS + SMTP | Prorrateo sobre 250 condominios | **`$0,3200 USD`** |
 | **COSTO TÉCNICO TOTAL MENSUAL DEL CONDOMINIO PREMIUM** | **Todo el mes de IA + OCR + Nube** | — | — | **`$0,4537 USD / mes`** *(45 centavos)* |
 
 > [!IMPORTANT]
-> **Rentabilidad Unitaria del Plan Premium IA (`$25/mes`):**  
-> - **Ingreso Mensual por Suscripción SaaS:** **`$25,00 USD`**  
-> - **Costo Total de Tokens IA/OCR + Almacenamiento + Servidor:** **`-$0,45 USD`**  
-> - **Margen Bruto Neto de Software:** **`+$24,55 USD / mes` (`98,2%` de Margen Bruto)**.
+> **Rentabilidad Unitaria Unificada:**  
+> - **Plan Condominio Pro IA B2B (`$39/mes`):** Costo técnico `-$0.45` → **Margen Bruto Neto `+$38.55/mes` (`98,8%`)**.  
+> - **Plan Vecino IA B2C (`$1.99/mes`):** Costo técnico `-$0.08` → **Margen Bruto Neto `+$1.91/mes` (`96,0%`)**.
 
 ---
 
-### 7.2. El Segundo Motor Financiero: Ingresos por Proveedores y Contratos (`Marketplace B2B`)
+### 7.2. El Tercer Motor Financiero: Ingresos por Proveedores y Contratos (`Marketplace B2B`)
 
-Cada comunidad activa en **IA Condo** (tanto las del **Plan Gratis de `$0`** como las del **Plan Premium de `$15–$35`**) utiliza el **Agente IA de Licitación** cuando necesita reparar una bomba hidroneumática, un portón eléctrico, un ascensor, contratar vigilancia privada o pedir un camión cisterna.
+Cada comunidad activa en **IA Condo** (tanto las del **Plan Gratis de `$0`** como las de los **Planes B2B `$19–$79`**) utiliza el **Agente IA de Licitación** cuando necesita reparar una bomba hidroneumática, un portón eléctrico, un ascensor, contratar vigilancia privada o pedir un camión cisterna.
 
 | Vía de Monetización B2B en `Profesional Cercano` | Mecánica Comercial | Tarifa / Comisión | Ingreso Promedio Generado para la Empresa |
 | :--- | :--- | :--- | :--- |
@@ -217,35 +220,34 @@ Cada comunidad activa en **IA Condo** (tanto las del **Plan Gratis de `$0`** com
 
 ---
 
-### 7.3. Punto de Equilibrio Consolidado (SaaS `$15–$35` + Marketplace + Gastos Reales de Compañía)
+### 7.3. Punto de Equilibrio Consolidado (B2B `$19–$79` + B2C `$1.99` + Proveedores + Gastos Reales de Compañía)
 
-Recordando la estructura completa de gastos mensuales de **`SOLUCIONES DIGITALES CREAPPTIVAS C.A.`** solicitada:
+Recordando la estructura completa de gastos mensuales de **`SOLUCIONES DIGITALES CREAPPTIVAS C.A.`**:
 - **Plan Personal de IA (`$100`) + Internet (`$50`) + Dominios (`$15`):** `$165 / mes`
 - **Infraestructura Cloud y Tokens de IA/OCR (para ~250 comunidades):** `$105 / mes`
 - **Equipo Humano Base de 3 Personas (`$400` Comercial + `$350` Onboarding/Soporte + `$350` Operaciones/Marketing):** `$1.100 / mes`
 - **Gastos Normales de Compañía (Contabilidad/SENIAT `$80`, Meta Ads `$200`, Movilización/Kits QR `$100`, Gastos Bancarios/Oficina `$80`):** `$460 / mes`
 - **TOTAL GASTOS FIJOS Y OPERATIVOS DE LA EMPRESA:** **`$1.830 USD / mes`**
 
-#### ¿Cómo se cubren los `$1.830 USD / mes` con la tarifa plana de `$15 a $35/mes` + Proveedores?
+#### ¿Cómo superamos los `$1.830 USD / mes` desde el Mes 4 con la Triple Monetización?
 
-| Fuente de Ingreso en el Punto de Equilibrio (Mes 5) | Cantidad Activa | Tarifa Promedio | Ingreso Mensual (USD) |
+| Fuente de Ingreso en el Punto de Equilibrio (Mes 4) | Cantidad Activa | Tarifa Promedio | Ingreso Mensual (USD) |
 | :--- | :--- | :--- | :--- |
-| **1. Calles Cerradas y Edificios Pequeños (Plan `$15/mes`)** | `30` comunidades | `$15 / mes` | **`$450 / mes`** |
-| **2. Edificios y Conjuntos Medianos (Plan `$25/mes`)** | `32` comunidades | `$25 / mes` | **`$800 / mes`** |
-| **3. Grandes Conjuntos Residenciales (Plan `$35/mes`)** | `10` comunidades | `$35 / mes` | **`$350 / mes`** |
-| **4. Proveedores Verificados Suscritos + Comisiones de Licitación IA** | `20` proveedores activos | `$15 / mes` (prom.) | **`$300 / mes`** |
-| **TOTAL EN EL PUNTO DE EQUILIBRIO (MES 5)** | **72 comunidades pagas + 20 proveedores** *(más ~180 comunidades en Plan Gratis)* | — | **`$1.900 USD / mes`** *(Supera los `$1.830` de gastos)* |
+| **1. Condominios B2B Pagos (`$19` / `$39` / `$79` · ARPU `$34`)** | `38` comunidades (`17` Básico + `17` Pro + `4` Gran Conjunto) | `$34 / mes` | **`$1.302 / mes`** |
+| **2. Vecinos Individuales B2C (Plan Vecino IA WhatsApp/Garita)** | `200` usuarios pagos | `$1.99 / mes` | **`$398 / mes`** |
+| **3. Proveedores Verificados Suscritos + Comisiones `Profesional Cercano`** | `15` proveedores activos | `$15 / mes` (prom.) | **`$225 / mes`** |
+| **TOTAL EN EL PUNTO DE EQUILIBRIO (MES 4)** | **38 comunidades B2B + 200 vecinos B2C + 15 proveedores** | — | **`$1.925 USD / mes`** *(Supera los `$1.830` de gastos)* |
 
 ---
 
-## 8. Presentación Ejecutiva de 12 Láminas (Lista para Exponer en Ronda de Financiamiento)
+## 8. Presentación Ejecutiva de 9 Láminas (Lista para Exponer en Ronda de Financiamiento)
 
 ````carousel
 ### Lámina 1 · Portada y Tesis de Inversión
 # 🏢 IA CONDO + PROFESIONAL CERCANO
-### El Sistema Operativo con Inteligencia Artificial para las 170.000 Comunidades Residenciales de Venezuela
+### El Sistema Operativo con Inteligencia Artificial y Red Telefónica para las 170.000 Comunidades Residenciales de Venezuela
 
-- **Propuesta de Valor:**La primera plataforma **100% Self-Service** en Venezuela que entrega **gratis** la contabilidad multimoneda BCV, la reserva de áreas comunes y el control de garita QR para edificios y calles cerradas, monetizando mediante **Automatización Financiera con IA (`$15 a $35/mes`)** y un **Marketplace integrado de proveedores locales (`Profesional Cercano`)**.
+- **Propuesta de Valor:** Al abrir `iacondo.com` el usuario entra directo a la App viva con datos demo y un Asistente IA que lo vincula por su **número de WhatsApp + código OTP de 6 dígitos** (Vecino, Junta o Garita). Monetizamos mediante **Triple Motor:** **Vecinos B2C (`$1.99/mes`)**, **Juntas B2B (`$19 / $39 / $79/mes`)** y **Marketplace de Proveedores (`Profesional Cercano`)**.
 - **Compañía:** **SOLUCIONES DIGITALES CREAPPTIVAS C.A.** (`RIF: J508901061`).
 
 <!-- slide -->
@@ -268,8 +270,8 @@ Recordando la estructura completa de gastos mensuales de **`SOLUCIONES DIGITALES
 
 - **El bloqueo de los competidores:** Vender un software de `$80/mes` obliga a la Junta Directiva a convocar una Asamblea de Propietarios para aprobar el gasto. Como nadie va a las asambleas, la venta muere.
 - **Nuestra jugada maestra:**
-  - **Regalamos simultáneamente la Contabilidad Multimoneda BCV, las Reservas de Áreas Comunes y el Control de Garita QR en un modelo 100% Self-Service (`$0/mes`).**
-  - Al no tener costo base, **la Junta Directiva no necesita pedir permiso en Asamblea**: activa su edificio o calle cerrada en 10 minutos online, y cuando prueba el ahorro de tiempo de la IA, el upgrade de **`$15 a $35/mes`** (`<$0.35 por familia`) se aprueba directamente como gasto menor de papelería/administración.
+  - **Al entrar a `iacondo.com` el usuario opera de inmediato en una App Viva Demo con Asistente IA y login por WhatsApp (código OTP de 6 dígitos), sin contraseñas ni barrera de entrada (`$0/mes` base + 30 días gratis de IA).**
+  - Los vecinos pueden pagar individualmente su **Plan Vecino IA B2C (`$1.99/mes`)** sin esperar a la Junta, y la Junta Directiva activa su plan **B2B (`$19 / $39 / $79/mes`, `<$0.50` por vivienda)** directamente como gasto operativo menor sin requerir Asamblea.
 
 <!-- slide -->
 
@@ -307,30 +309,31 @@ Recordando la estructura completa de gastos mensuales de **`SOLUCIONES DIGITALES
 3. **Doble Rol Propietario / Inquilino y "Casas Vacías" (Diáspora):** El inquilino gestiona sus QR de garita y áreas comunes en Venezuela, mientras el propietario en el exterior recibe estados de cuenta, vota en consultas y paga online.
 4. **Congelamiento Cambiario en Abonos Parciales y Saldos a Favor:** Congela el equivalente exacto en USD a la tasa BCV del instante en que el abono entra al banco.
 5. **Módulo de Carta Consulta Auditable:** Votación digital vinculante adaptada al 75% LPH o a mayoría simple de Asociaciones Civiles.
-6. **Monetización Dual (B2C SaaS + B2B Marketplace):** Ingresos recurrentes por suscripción de IA + comisiones y membresías de proveedores que ganan contratos en los condominios.
+6. **Triple Monetización (B2C Vecino + B2B Junta + Marketplace):** Ingresos recurrentes de vecinos individuales (`$1.99/mes`), suscripciones IA de condominios (`$19/$39/$79`) y comisiones/membresías de proveedores en `Profesional Cercano`.
 
 <!-- slide -->
 
-### Lámina 7 · Go-To-Market (Playa de Cabeza) y Viralidad en Garita
+### Lámina 7 · Go-To-Market (Playa de Cabeza) y Viralidad por Teléfono WhatsApp
 # 🚀 Estrategia de Entrada: Baruta, El Hatillo, Sucre, Lechería y Valencia
 
 - **Playa de Cabeza Inicial:** Urbanizaciones de alta densidad de calles cerradas y conjuntos residenciales en el Este/Sureste de Caracas (**Baruta, El Hatillo, Sucre**), **Lechería** y **Valencia**.
-- **El Bucle Viral del QR en Garita:**
-  - Cada calle cerrada activa genera cientos de pases QR semanales que llegan al WhatsApp de visitantes y repartidores que viven en calles vecinas, disparando el registro orgánico boca a boca.
-- **Pricing de "Caja Chica" (`$15 a $35 USD/mes` planos escalonados):**
-  - Representa **menos de `$0,35 USD por familia al mes`**, permitiendo que la Junta Directiva lo apruebe de inmediato como gasto menor administrativo sin pasar por Asamblea.
+- **El Bucle Viral del Teléfono & QR en Garita:**
+  - Un solo enlace (`iacondo.com`) capta teléfonos verificados de **Vecinos, Juntas y Garitas** vinculados en un mismo grafo. Sofía IA acompaña automáticamente sus 30 días gratis (Días 1, 7, 21 y 28) para activar edificios y calles vecinas.
+- **Pricing Dual Sin Fricción (`$1.99/mes` B2C · `$19 / $39 / $79` B2B):**
+  - Los vecinos se suscriben individualmente sin esperar Asamblea y las Juntas aprueban `<$0.50 USD por vivienda/mes` como gasto operativo menor.
 
 <!-- slide -->
 
 ### Lámina 8 · Unit Economics: Tokens IA/OCR vs. Suscripción y Punto de Equilibrio
-# 📊 Margen Bruto del 98,2% y Punto de Equilibrio en el Mes 5
+# 📊 Margen Bruto del 96–98,8% y Punto de Equilibrio en el Mes 4
 
-- **Economía Unitaria de 1 Condominio Premium (`$25/mes`):**
-  - `75` lecturas OCR de pagos + `4` extractos bancarios + `350` chats WhatsApp IA + `2` licitaciones IA + almacenamiento R2 = **`$0,45 USD/mes` de costo total** → **`$24,55 USD/mes` de margen bruto (`98,2%`)**.
+- **Economía Unitaria Unificada:**
+  - **Condominio Pro IA (`$39/mes`):** `75` lecturas OCR + `4` extractos + `350` chats IA + `2` licitaciones + R2 = **`$0,45 USD/mes` de costo** → **`98,8%` margen bruto**.
+  - **Plan Vecino IA B2C (`$1.99/mes`):** `~40` avisos/chats IA + OTP = **`$0,08 USD/mes` de costo** → **`96,0%` margen bruto**.
 - **Gastos Fijos Totales de la Compañía (`$1.830 USD/mes`):**
   - Incluye **equipo base de 3 personas (`$1.100/mes`)**, plan personal de IA (`$100`), internet fibra (`$50`), servidores Cloud + tokens IA (`$120`), contabilidad/SENIAT (`$80`), publicidad Meta Ads (`$200`) y operación comercial (`$180`).
-- **Punto de Equilibrio (`Break-Even`):**
-  - Se alcanza en el **Mes 5** con apenas **72 comunidades pagas** (`30` en Plan `$15` + `32` en Plan `$25` + `10` en Plan `$35` = `$1.600/mes`) + **20 proveedores verificados** (`$300/mes`) = **`$1.900 USD/mes`**.
+- **Punto de Equilibrio (`Break-Even` en Mes 4):**
+  - **38 comunidades B2B pagas** (ARPU `$34` = `$1.302/mes`) + **200 vecinos B2C** (`$398/mes`) + **15 proveedores verificados** (`$225/mes`) = **`$1.925 USD/mes`**.
 
 <!-- slide -->
 

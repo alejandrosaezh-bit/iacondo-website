@@ -149,22 +149,31 @@ Para conocer el **Punto de Equilibrio real de `SOLUCIONES DIGITALES CREAPPTIVAS 
 
 ---
 
-### B. ¿Con Cuántos Condominios Pagos Alcanzamos el Punto de Equilibrio?
+### B. Capa Adicional B2C: Plan Individual Vecino IA (`$1.99/mes` o `$19/año` tras 30 días gratis)
 
-Tomando los precios oficiales publicados en [`iacondo.com`](file:///Users/alejandro/.gemini/antigravity/scratch/MisProyectos/iacondo-website/src/App.jsx#L642-L793) (**`$19`** Residencial Básico, **`$39`** Condominio Pro IA y **`$79`** Gran Conjunto / Admin):
+Con el pivote **PLG App-Viva + Identidad por Teléfono + Login OTP WhatsApp**, cualquier vecino puede activar sus funciones IA personales **sin esperar aprobación de su Junta Directiva**:
+- **Qué incluye tras los 30 días gratis:** Solicitar invitaciones y pases QR de visitas/deliverys al Agente IA por WhatsApp + recibir avisos automáticos al llegar su visitante o mensajero a garita.
+- **Precio oficial unificado:** **`$1.99 USD / mes`** (o **`$19 USD / año`** con 2 meses gratis).
+- **Costo técnico unitario por usuario B2C al mes:** `~40 mensajes IA/avisos WhatsApp + 1 OTP` ≈ **`$0.06 – $0.10 USD / mes`** → **Margen Bruto > `95%` (`+$1.89/mes` netos)**.
+- **Efecto acelerador en caja:** Cada **250 vecinos individuales pagos** aportan **`+$497 USD/mes`** recurrentes adicionales que reducen el punto de equilibrio B2B de `56` a apenas **`38–42 condominios pagos`**.
 
-- **Distribución esperada de clientes pagos:**
+### C. ¿Con Cuántos Condominios Pagos Alcanzamos el Punto de Equilibrio?
+
+Tomando los precios oficiales unificados publicados en [`iacondo.com`](file:///home/antigravity/alejandrosaezh-bit/iacondo-website/src/App.jsx) (**`$1.99/mes`** Vecino IA B2C · **`$19`** Residencial Básico · **`$39`** Condominio Pro IA · **`$79`** Gran Conjunto / Admin):
+
+- **Distribución esperada de clientes pagos B2B:**
   - **45%** en Plan Residencial Básico (`$19/mes` — calles cerradas y edificios pequeños)
   - **45%** en Plan Condominio Pro IA (`$39/mes` — conjuntos de 31 a 100 viviendas)
   - **10%** en Plan Gran Conjunto (`$79/mes` — conjuntos de +100 viviendas)
-- **Ticket Promedio Ponderado por Condominio Pago (ARPU):**
+- **Ticket Promedio Ponderado por Condominio Pago (ARPU B2B):**
   $$0.45(\$19) + 0.45(\$39) + 0.10(\$79) = \mathbf{\$34.00\text{ USD / mes}}$$
 
-$$\text{Punto de Equilibrio} = \frac{\$1.830\text{ a }\$2.000\text{ USD de gastos mensuales}}{\$34.00\text{ USD por condominio pago}} = \mathbf{54\text{ a }59\text{ condominios pagos}}$$
+$$\text{Punto de Equilibrio (Solo B2B)} = \frac{\$1.830\text{ a }\$2.000\text{ USD}}{\$34.00\text{ USD}} = \mathbf{54\text{ a }59\text{ condominios pagos}}$$
 
 | Escenario de Mezcla de Planes | Cantidad Exacta para Cubrir los `$1.830 - $2.000/mes` | Ingreso Mensual Generado (MRR) |
 | :--- | :--- | :--- |
-| **Mezcla Realista Combinada (Recomendada)** | **56 comunidades pagas:**<br>• `25` en Plan Básico (`$19`) = `$475`<br>• `25` en Plan Pro IA (`$39`) = `$975`<br>• `6` en Plan Gran Conjunto (`$79`) = `$474` | **`$1.924 USD / mes`** *(Punto de equilibrio superado)* |
+| **🚀 Mezcla Dual Oficial (B2B + B2C + Proveedores — Recomendada)** | **38 comunidades pagas B2B (`$1.292`)** + **200 vecinos B2C (`$398`)** + **15 proveedores verificados (`$225`)** | **`$1.915 USD / mes`** *(Equilibrio alcanzado en Mes 4)* |
+| **Mezcla Solo Condominios B2B** | **56 comunidades pagas:** `25` Básico (`$19`) + `25` Pro IA (`$39`) + `6` Gran Conjunto (`$79`) | **`$1.924 USD / mes`** *(Punto de equilibrio superado)* |
 | **Si fueran solo Planes Condominio Pro IA (`$39`)** | **48 condominios** en Plan Pro IA | **`$1.872 USD / mes`** |
 | **Si fueran solo Calles Cerradas Pequeñas (`$19`)** | **97 calles cerradas** en Plan Básico | **`$1.843 USD / mes`** |
 | **Si fueran solo Grandes Conjuntos (`$79`)** | **24 grandes conjuntos** en Plan Gran Conjunto | **`$1.896 USD / mes`** |

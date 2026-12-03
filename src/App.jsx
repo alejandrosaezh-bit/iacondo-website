@@ -907,6 +907,55 @@ function App() {
             ))}
           </div>
 
+          {/* PLAN INDIVIDUAL VECINO IA (B2C — 30 DÍAS GRATIS + MICRO-SUSCRIPCIÓN DIRECTA SIN ASAMBLEA) */}
+          <div
+            className="glass-panel"
+            style={{
+              background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%)',
+              border: '1.5px solid rgba(56, 189, 248, 0.45)',
+              padding: 'clamp(1.2rem, 3vw, 1.75rem)',
+              marginBottom: '1.35rem'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+              <div style={{ flex: '1 1 320px' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: '900', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  🏡 PLAN INDIVIDUAL USUARIO / VECINO (B2C) · 30 DÍAS GRATIS SIN TARJETA
+                </span>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', margin: '0.25rem 0 0.45rem 0' }}>
+                  Plan Vecino IA — Actívalo tú mismo sin esperar aprobación de la Junta
+                </h3>
+                <p style={{ color: '#cbd5e1', fontSize: '0.88rem', margin: '0 0 0.75rem 0', lineHeight: 1.55 }}>
+                  Al validar tu teléfono por WhatsApp recibes <strong>30 días gratis</strong> para solicitar invitaciones y pases QR directo al Agente IA por WhatsApp y recibir avisos automáticos en el instante en que llega tu visita o delivery a la garita.
+                </p>
+                <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', fontSize: '0.82rem', color: '#e2e8f0', fontWeight: '700' }}>
+                  <span>✓ Pases QR de visitas y deliverys por WhatsApp IA</span>
+                  <span>✓ Avisos automáticos de llegada en garita</span>
+                  <span>✓ Acceso sin claves con código de 6 dígitos</span>
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', minWidth: '210px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.25rem' }}>
+                  <span style={{ fontSize: '2.1rem', fontWeight: '900', color: '#ffffff' }}>
+                    {billingCycle === 'annual' ? '$1.58' : '$1.99'}
+                  </span>
+                  <span style={{ fontSize: '0.88rem', color: '#94a3b8', fontWeight: '700' }}>/ mes</span>
+                </div>
+                <div style={{ fontSize: '0.76rem', color: '#6ee7b7', fontWeight: '800' }}>
+                  {billingCycle === 'annual' ? '$19 USD / año (2 meses gratis)' : 'o $19 USD / año (2 meses gratis)'}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openOnboarding('wizard')}
+                  className="btn btn-primary"
+                  style={{ width: '100%', padding: '0.75rem 1.1rem', borderRadius: '12px', fontWeight: '900', fontSize: '0.86rem' }}
+                >
+                  📲 Probar 30 Días Gratis Ahora
+                </button>
+              </div>
+            </div>
+          </div>
+
           {/* PAQUETES RECARGABLES POR OPERACIÓN (PAY-AS-YOU-GO / INCLUSO PARA PLAN GRATIS) */}
           <div
             className="glass-panel"
