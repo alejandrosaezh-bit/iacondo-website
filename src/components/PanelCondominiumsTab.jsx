@@ -63,6 +63,12 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
   });
   const [savingSub, setSavingSub] = useState(false);
 
+  // Auditoría y revocación de seguridad por número telefónico
+  const [auditInput, setAuditInput] = useState('');
+  const [auditModal, setAuditModal] = useState(null); // { phone, loading, error, data }
+  const [revokingPhone, setRevokingPhone] = useState(false);
+  const [purgePanelUserOpt, setPurgePanelUserOpt] = useState(false);
+
   const doFetch = useCallback(
     async (url, opts = {}) => {
       if (typeof authFetch === 'function') {
@@ -184,6 +190,69 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
       setFeedback({ type: 'error', text: err.message || 'No se pudo actualizar la suscripción.' });
     } finally {
       setSavingSub(false);
+    }
+  };
+
+  const handleAuditPhone = async (rawPhone) => {
+    const clean = String(rawPhone || '').trim();
+    if (!clean) return;
+    setPurgePanelUserOpt(false);
+    setAuditModal({ phone: clean, loading: true, error: null, data: null });
+    try {
+      const res = await doFetch(`${apiBase}/api/panel/phone-audit/${encodeURIComponent(clean)}`);
+      if (res.status === 401) {
+        setAuditModal(null);
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || data.message || 'No se pudo auditar el número telefónico.');
+      }
+      setAuditModal({ phone: data.phoneE164 || clean, loading: false, error: null, data });
+    } catch (err) {
+      setAuditModal({ phone: clean, loading: false, error: err.message || 'Error auditando el número.', data: null });
+    }
+  };
+
+  const handleRevokePhone = async (rawPhone, { purgePanelUser = false } = {}) => {
+    const clean = String(rawPhone || '').trim();
+    if (!clean) return;
+    const confirmed = window.confirm(
+      `¿Seguro que deseas REVOCAR TODAS las vinculaciones de ${clean}?\n\nEsto eliminará su teléfono de usuarios, inmuebles, juntas de condominio, garitas, accesos al portón GSM, pases activos, identidad OTP y sesiones de los Agentes IA (Sofía y Carlos)${purgePanelUser ? ', incluyendo su teléfono en usuarios del Panel Corporativo' : ''}.`
+    );
+    if (!confirmed) return;
+
+    setRevokingPhone(true);
+    setFeedback(null);
+    try {
+      const res = await doFetch(`${apiBase}/api/panel/phone-revoke`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: clean,
+          revokeGlobal: true,
+          purgePanelUser: Boolean(purgePanelUser),
+          reason: 'panel_security_revocation'
+        })
+      });
+      if (res.status === 401) return;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || data.message || 'No se pudo revocar el número telefónico.');
+      }
+      const c = data.counts || {};
+      setFeedback({
+        type: 'success',
+        text: `🚫 Revocación completada para ${data.phoneE164 || clean}: ${c.usersCleared || 0} usuario(s), ${c.apartmentsUpdated || 0} inmueble(s), ${c.condominiumsUpdated || 0} condominio(s), ${c.garitasUpdated || 0} garita(s), ${c.gateAccessesRemoved || 0} acceso(s) portón y ${c.agentSessionsCleared || 0} sesión(es) de Agentes IA purgados.`
+      });
+      await loadData();
+      if (auditModal) {
+        await handleAuditPhone(data.phoneE164 || clean);
+      }
+    } catch (err) {
+      setFeedback({ type: 'error', text: err.message || 'Error al revocar el teléfono.' });
+    } finally {
+      setRevokingPhone(false);
     }
   };
 
@@ -558,100 +627,408 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
             })}
           </div>
         )
-      ) : filteredPhones.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '14px', border: '1px dashed rgba(148, 163, 184, 0.25)' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '0.4rem' }}>📲</div>
-          <div style={{ fontWeight: '800', color: '#e2e8f0' }}>Aún no hay teléfonos verificados en este filtro.</div>
-          <div style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
-            Cada Vecino, Miembro de Junta o Garita que valide su OTP de 6 dígitos aparecerá aquí para seguimiento de Sofía IA.
-          </div>
-        </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))', gap: '0.9rem' }}>
-          {filteredPhones.map((p, idx) => {
-            const phone = p.phoneE164 || p.phone || '—';
-            const rolesJoined = Array.isArray(p.rolesDiscovered) ? p.rolesDiscovered.join(' ') : '';
-            const roleRaw = `${p.roleIntent || ''} ${p.role || ''} ${p.profileType || ''} ${rolesJoined || 'usuario'}`.toLowerCase();
-            const isGarita = roleRaw.includes('garita') || roleRaw.includes('guard') || (Array.isArray(p.garitas) && p.garitas.length > 0);
-            const isBoard = roleRaw.includes('board') || roleRaw.includes('junta') || roleRaw.includes('admin');
-            const roleBadge = isGarita
-              ? { label: '🛡️ Garita', color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.18)' }
-              : isBoard
-              ? { label: '🏛️ Junta', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)' }
-              : { label: '🏡 Usuario B2C', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)' };
-
-            const trialEnd = p.userSubscription?.trialEndsAt || p.aiTrialEndsAt || p.trialEndsAt || p.b2cSubscription?.trialEndsAt;
-            const daysLeft = getDaysLeft(trialEnd);
-            const condosCount = p.condominiumsCount ?? (Array.isArray(p.condominiums) ? p.condominiums.length : 0);
-            const garitasCount = p.garitasCount ?? (Array.isArray(p.garitas) ? p.garitas.length : 0);
-
-            return (
-              <div
-                key={p._id || p.id || `${phone}_${idx}`}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+          {/* BARRA DE AUDITORÍA Y REVOCACIÓN DE SEGURIDAD POR TELÉFONO */}
+          <div
+            style={{
+              background: 'rgba(15, 23, 42, 0.92)',
+              border: '1px solid rgba(248, 113, 113, 0.35)',
+              borderRadius: '14px',
+              padding: '0.95rem 1.1rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem'
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: '900', color: '#fff', fontSize: '0.92rem' }}>
+                🛡️ Auditoría y Revocación de Seguridad por Teléfono
+              </div>
+              <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+                Consulta en vivo todas las vinculaciones de cualquier número (condominios, juntas, garitas, portones GSM, panel y sesiones IA) o revócalo en cascada.
+              </div>
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (auditInput.trim()) handleAuditPhone(auditInput.trim());
+              }}
+              style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}
+            >
+              <input
+                type="text"
+                value={auditInput}
+                onChange={(e) => setAuditInput(e.target.value)}
+                placeholder="Ej. +34651626150 o +584122537239"
                 style={{
-                  background: 'rgba(15, 23, 42, 0.92)',
-                  border: '1px solid rgba(148, 163, 184, 0.22)',
-                  borderRadius: '14px',
-                  padding: '1rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '0.65rem'
+                  padding: '0.52rem 0.8rem',
+                  borderRadius: '9px',
+                  border: '1px solid rgba(148, 163, 184, 0.3)',
+                  background: '#0b1120',
+                  color: '#fff',
+                  fontSize: '0.8rem',
+                  minWidth: '230px'
+                }}
+              />
+              <button
+                type="submit"
+                disabled={!auditInput.trim()}
+                style={{
+                  padding: '0.52rem 0.9rem',
+                  borderRadius: '9px',
+                  border: '1px solid rgba(56, 189, 248, 0.5)',
+                  background: 'rgba(14, 165, 233, 0.2)',
+                  color: '#7dd3fc',
+                  fontWeight: '800',
+                  fontSize: '0.78rem',
+                  cursor: auditInput.trim() ? 'pointer' : 'not-allowed'
                 }}
               >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
-                    <strong style={{ color: '#fff', fontSize: '0.95rem' }}>{p.fullName || p.name || 'Teléfono Verificado'}</strong>
-                    <span style={{ fontSize: '0.68rem', fontWeight: '900', padding: '0.18rem 0.5rem', borderRadius: '999px', background: roleBadge.bg, color: roleBadge.color }}>
-                      {roleBadge.label}
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#7dd3fc', marginBottom: '0.4rem' }}>
-                    📲 {phone}
-                  </div>
-                  <div style={{ background: 'rgba(6, 13, 24, 0.72)', borderRadius: '9px', padding: '0.6rem 0.72rem', fontSize: '0.75rem', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                🔍 Auditar Vínculos
+              </button>
+            </form>
+          </div>
+
+          {filteredPhones.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '14px', border: '1px dashed rgba(148, 163, 184, 0.25)' }}>
+              <div style={{ fontSize: '2rem', marginBottom: '0.4rem' }}>📲</div>
+              <div style={{ fontWeight: '800', color: '#e2e8f0' }}>Aún no hay teléfonos verificados en este filtro.</div>
+              <div style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                Cada Vecino, Miembro de Junta o Garita que valide su OTP de 6 dígitos aparecerá aquí para seguimiento de Sofía IA.
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))', gap: '0.9rem' }}>
+              {filteredPhones.map((p, idx) => {
+                const phone = p.phoneE164 || p.phone || '—';
+                const rolesJoined = Array.isArray(p.rolesDiscovered) ? p.rolesDiscovered.join(' ') : '';
+                const roleRaw = `${p.roleIntent || ''} ${p.role || ''} ${p.profileType || ''} ${rolesJoined || 'usuario'}`.toLowerCase();
+                const isGarita = roleRaw.includes('garita') || roleRaw.includes('guard') || (Array.isArray(p.garitas) && p.garitas.length > 0);
+                const isBoard = roleRaw.includes('board') || roleRaw.includes('junta') || roleRaw.includes('admin');
+                const roleBadge = isGarita
+                  ? { label: '🛡️ Garita', color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.18)' }
+                  : isBoard
+                  ? { label: '🏛️ Junta', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)' }
+                  : { label: '🏡 Usuario B2C', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)' };
+
+                const trialEnd = p.userSubscription?.trialEndsAt || p.aiTrialEndsAt || p.trialEndsAt || p.b2cSubscription?.trialEndsAt;
+                const daysLeft = getDaysLeft(trialEnd);
+                const condosCount = p.condominiumsCount ?? (Array.isArray(p.condominiums) ? p.condominiums.length : 0);
+                const garitasCount = p.garitasCount ?? (Array.isArray(p.garitas) ? p.garitas.length : 0);
+
+                return (
+                  <div
+                    key={p._id || p.id || `${phone}_${idx}`}
+                    style={{
+                      background: 'rgba(15, 23, 42, 0.92)',
+                      border: '1px solid rgba(148, 163, 184, 0.22)',
+                      borderRadius: '14px',
+                      padding: '1rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '0.65rem'
+                    }}
+                  >
                     <div>
-                      🎁 <strong>30 Días Gratis IA:</strong>{' '}
-                      {daysLeft !== null ? (
-                        <span style={{ color: daysLeft <= 5 ? '#fca5a5' : '#6ee7b7', fontWeight: '800' }}>
-                          {daysLeft > 0 ? `${daysLeft}d restantes (vence ${formatDate(trialEnd)})` : `Vencido (${formatDate(trialEnd)})`}
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
+                        <strong style={{ color: '#fff', fontSize: '0.95rem' }}>{p.fullName || p.name || 'Teléfono Verificado'}</strong>
+                        <span style={{ fontSize: '0.68rem', fontWeight: '900', padding: '0.18rem 0.5rem', borderRadius: '999px', background: roleBadge.bg, color: roleBadge.color }}>
+                          {roleBadge.label}
                         </span>
-                      ) : (
-                        <span style={{ color: '#fde68a' }}>{p.trialStatus || p.b2cSubscription?.status || 'Activo / Verificado'}</span>
-                      )}
+                      </div>
+                      <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#7dd3fc', marginBottom: '0.4rem' }}>
+                        📲 {phone}
+                      </div>
+                      <div style={{ background: 'rgba(6, 13, 24, 0.72)', borderRadius: '9px', padding: '0.6rem 0.72rem', fontSize: '0.75rem', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                        <div>
+                          🎁 <strong>30 Días Gratis IA:</strong>{' '}
+                          {daysLeft !== null ? (
+                            <span style={{ color: daysLeft <= 5 ? '#fca5a5' : '#6ee7b7', fontWeight: '800' }}>
+                              {daysLeft > 0 ? `${daysLeft}d restantes (vence ${formatDate(trialEnd)})` : `Vencido (${formatDate(trialEnd)})`}
+                            </span>
+                          ) : (
+                            <span style={{ color: '#fde68a' }}>{p.trialStatus || p.b2cSubscription?.status || 'Activo / Verificado'}</span>
+                          )}
+                        </div>
+                        <div>
+                          🔗 <strong>Vínculos:</strong> {condosCount} condominio(s) · {garitasCount} garita(s)
+                        </div>
+                        {p.verifiedAt && <div>✅ Verificado: {formatDate(p.verifiedAt)}</div>}
+                      </div>
                     </div>
-                    <div>
-                      🔗 <strong>Vínculos:</strong> {condosCount} condominio(s) · {garitasCount} garita(s)
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                      <div style={{ display: 'flex', gap: '0.4rem' }}>
+                        <button
+                          type="button"
+                          onClick={() => handleAuditPhone(phone)}
+                          style={{
+                            flex: 1,
+                            padding: '0.46rem 0.6rem',
+                            borderRadius: '8px',
+                            border: '1px solid rgba(56, 189, 248, 0.45)',
+                            background: 'rgba(14, 165, 233, 0.16)',
+                            color: '#7dd3fc',
+                            fontWeight: '800',
+                            fontSize: '0.74rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          🔍 Auditar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={revokingPhone}
+                          onClick={() => handleRevokePhone(phone, { purgePanelUser: false })}
+                          style={{
+                            flex: 1,
+                            padding: '0.46rem 0.6rem',
+                            borderRadius: '8px',
+                            border: '1px solid rgba(239, 68, 68, 0.48)',
+                            background: 'rgba(239, 68, 68, 0.16)',
+                            color: '#fca5a5',
+                            fontWeight: '800',
+                            fontSize: '0.74rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          🚫 Revocar Todo
+                        </button>
+                      </div>
+                      <a
+                        href={buildWaUrl(
+                          phone,
+                          `¡Hola ${p.fullName || ''}! Te saluda Sofía de IA Condo 👋. Vi que verificaste tu número para disfrutar tus 30 días gratis de Agente IA (pases QR por WhatsApp y alertas de garita). ¿Cómo te ayudo hoy?`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          width: '100%',
+                          textAlign: 'center',
+                          padding: '0.48rem',
+                          borderRadius: '8px',
+                          background: 'rgba(37, 211, 102, 0.18)',
+                          border: '1px solid rgba(37, 211, 102, 0.45)',
+                          color: '#6ee7b7',
+                          fontWeight: '800',
+                          fontSize: '0.75rem',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        💬 Seguimiento Sofía por WhatsApp
+                      </a>
                     </div>
-                    {p.verifiedAt && <div>✅ Verificado: {formatDate(p.verifiedAt)}</div>}
                   </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* MODAL DE AUDITORÍA Y REVOCACIÓN DE SEGURIDAD POR TELÉFONO */}
+      {auditModal && (
+        <div
+          onClick={() => setAuditModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.86)',
+            backdropFilter: 'blur(6px)',
+            zIndex: 10000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '680px',
+              maxHeight: '88vh',
+              overflowY: 'auto',
+              background: '#0f172a',
+              border: '1.5px solid rgba(56, 189, 248, 0.45)',
+              borderRadius: '16px',
+              padding: '1.35rem',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.78)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.9rem'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: '900', color: '#fff' }}>
+                  🛡️ Auditoría en Vivo — {auditModal.phone}
+                </h3>
+                <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+                  Todas las vinculaciones activas detectadas en la base de datos y agentes IA.
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAuditModal(null)}
+                style={{ background: 'transparent', border: '1px solid rgba(148, 163, 184, 0.3)', color: '#cbd5e1', borderRadius: '8px', padding: '0.25rem 0.6rem', cursor: 'pointer', fontWeight: '800' }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {auditModal.loading ? (
+              <div style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>⏳ Auditando vínculos en MongoDB...</div>
+            ) : auditModal.error ? (
+              <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.45)', color: '#fca5a5', fontSize: '0.84rem', fontWeight: '700' }}>
+                ⚠️ {auditModal.error}
+              </div>
+            ) : auditModal.data ? (
+              <>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))', gap: '0.5rem' }}>
+                  {[
+                    { label: 'Usuarios App', value: auditModal.data.summary?.users || 0, color: '#38bdf8' },
+                    { label: 'Inmuebles', value: auditModal.data.summary?.apartments || 0, color: '#34d399' },
+                    { label: 'Condominios/Junta', value: auditModal.data.summary?.condominiums || 0, color: '#fbbf24' },
+                    { label: 'Garitas', value: auditModal.data.summary?.garitas || 0, color: '#a78bfa' },
+                    { label: 'Portón GSM', value: auditModal.data.summary?.gateAccesses || 0, color: '#f472b6' },
+                    { label: 'Panel Corp.', value: auditModal.data.summary?.panelUsers || 0, color: '#fb923c' },
+                    { label: 'Sesiones IA', value: auditModal.data.summary?.agentSessions || 0, color: '#f87171' },
+                    { label: 'PhoneIdentity', value: auditModal.data.summary?.hasPhoneIdentity ? 'Sí' : 'No', color: '#6ee7b7' }
+                  ].map((item, idx) => (
+                    <div key={idx} style={{ background: 'rgba(6, 13, 24, 0.78)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '10px', padding: '0.55rem 0.65rem' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase' }}>{item.label}</div>
+                      <div style={{ fontSize: '1.1rem', fontWeight: '900', color: item.color }}>{item.value}</div>
+                    </div>
+                  ))}
                 </div>
 
-                <a
-                  href={buildWaUrl(
-                    phone,
-                    `¡Hola ${p.fullName || ''}! Te saluda Sofía de IA Condo 👋. Vi que verificaste tu número para disfrutar tus 30 días gratis de Agente IA (pases QR por WhatsApp y alertas de garita). ¿Cómo te ayudo hoy?`
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.78rem', color: '#e2e8f0' }}>
+                  {(auditModal.data.details?.users || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#38bdf8', marginBottom: '0.3rem' }}>👤 Usuarios App vinculados:</div>
+                      {auditModal.data.details.users.map((u) => (
+                        <div key={u._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{u.name || 'Sin nombre'}</strong> ({u.role}) — {u.condominiumId?.name || 'Sin condominio'} {u.apartmentNumber ? `· Unidad ${u.apartmentNumber}` : ''}
+                        </div>
+                      ))}
+                    </div>
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    width: '100%',
-                    textAlign: 'center',
-                    padding: '0.5rem',
-                    borderRadius: '8px',
-                    background: 'rgba(37, 211, 102, 0.18)',
-                    border: '1px solid rgba(37, 211, 102, 0.45)',
-                    color: '#6ee7b7',
-                    fontWeight: '800',
-                    fontSize: '0.76rem',
-                    textDecoration: 'none'
-                  }}
-                >
-                  💬 Seguimiento Sofía por WhatsApp
-                </a>
-              </div>
-            );
-          })}
+
+                  {(auditModal.data.details?.apartments || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#34d399', marginBottom: '0.3rem' }}>🏠 Inmuebles vinculados:</div>
+                      {auditModal.data.details.apartments.map((a) => (
+                        <div key={a._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{a.number}</strong> ({a.condominiumId?.name || 'Condominio'}) {a.isBoardMember ? '· 🏛️ Junta' : ''} {a.pendingName ? `· ${a.pendingName}` : ''}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.details?.condominiums || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#fbbf24', marginBottom: '0.3rem' }}>🏢 Condominios / Junta Directiva:</div>
+                      {auditModal.data.details.condominiums.map((c) => (
+                        <div key={c._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{c.name}</strong> {c.matchedBoardMembers?.length ? `· Junta (${c.matchedBoardMembers.map((m) => m.name || m.role).join(', ')})` : ''}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.details?.garitas || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#a78bfa', marginBottom: '0.3rem' }}>🛡️ Garitas vinculadas:</div>
+                      {auditModal.data.details.garitas.map((g) => (
+                        <div key={g._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{g.name}</strong> ({g.status || 'activa'}) {g.isGuard ? '· Vigilante' : ''} {g.isLinkedNeighbor ? '· Vecino vinculado' : ''}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.details?.gateAccesses || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#f472b6', marginBottom: '0.3rem' }}>🚪 Accesos al Portón GSM:</div>
+                      {auditModal.data.details.gateAccesses.map((ga) => (
+                        <div key={ga._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{ga.alias || ga.phoneNumber}</strong> — {ga.condominiumId?.name || 'Condominio'} {ga.apartmentId?.number ? `· Unidad ${ga.apartmentId.number}` : ''} {ga.slotNumber ? `· Slot #${ga.slotNumber}` : ''}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.details?.panelUsers || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#fb923c', marginBottom: '0.3rem' }}>💼 Usuarios del Panel Corporativo:</div>
+                      {auditModal.data.details.panelUsers.map((pu) => (
+                        <div key={pu.id || pu._id} style={{ padding: '0.18rem 0' }}>
+                          • <strong>{pu.name}</strong> ({pu.email}) · Rol: {pu.role} · {pu.active ? 'Activo' : 'Inactivo'}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.details?.agentSessions || []).length > 0 && (
+                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#f87171', marginBottom: '0.3rem' }}>🤖 Sesiones activas en Agentes IA (Sofía / Carlos):</div>
+                      {auditModal.data.details.agentSessions.map((s) => (
+                        <div key={s._id} style={{ padding: '0.18rem 0' }}>
+                          • JID: <code>{s._id}</code> · Junta: {s.isBoardAdmin ? 'Sí' : 'No'} · Condominio: {s.boardMemberProfile?.condoName || s.residentContext?.condoName || 'Sin vínculo'}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(auditModal.data.summary?.users || 0) === 0 &&
+                    (auditModal.data.summary?.apartments || 0) === 0 &&
+                    (auditModal.data.summary?.condominiums || 0) === 0 &&
+                    (auditModal.data.summary?.garitas || 0) === 0 &&
+                    (auditModal.data.summary?.gateAccesses || 0) === 0 &&
+                    (auditModal.data.summary?.panelUsers || 0) === 0 &&
+                    (auditModal.data.summary?.agentSessions || 0) === 0 &&
+                    !auditModal.data.summary?.hasPhoneIdentity && (
+                      <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(16, 185, 129, 0.4)', color: '#6ee7b7', fontWeight: '800', textAlign: 'center' }}>
+                        ✅ Este número está 100% limpio: no tiene vinculaciones en condominios, garitas, portones, panel ni sesiones IA.
+                      </div>
+                    )}
+                </div>
+
+                <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.2)', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={purgePanelUserOpt}
+                      onChange={(e) => setPurgePanelUserOpt(e.target.checked)}
+                    />
+                    También desvincular este WhatsApp de los usuarios del Panel Corporativo
+                  </label>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.55rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => handleAuditPhone(auditModal.phone)}
+                      style={{ padding: '0.55rem 0.9rem', borderRadius: '8px', border: '1px solid rgba(56, 189, 248, 0.4)', background: 'rgba(14, 165, 233, 0.14)', color: '#7dd3fc', fontWeight: '800', fontSize: '0.78rem', cursor: 'pointer' }}
+                    >
+                      🔄 Re-Auditar
+                    </button>
+                    <button
+                      type="button"
+                      disabled={revokingPhone}
+                      onClick={() => handleRevokePhone(auditModal.phone, { purgePanelUser: purgePanelUserOpt })}
+                      style={{ padding: '0.55rem 1rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #ef4444, #dc2626)', color: '#fff', fontWeight: '900', fontSize: '0.78rem', cursor: 'pointer' }}
+                    >
+                      {revokingPhone ? '⏳ Revocando...' : '🚫 Revocar TODAS las Vinculaciones y Agentes IA'}
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : null}
+          </div>
         </div>
       )}
 
