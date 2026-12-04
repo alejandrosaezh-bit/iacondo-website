@@ -252,7 +252,7 @@ function App() {
           <a href="https://app.iacondo.com/demo" className="btn btn-secondary site-nav-btn" style={{ borderColor: 'rgba(56, 189, 248, 0.5)', color: '#7dd3fc' }}>
             👀 <span className="hide-on-mobile">Ver Demo</span><span className="show-on-mobile-inline">Demo</span>
           </a>
-          <a href="https://app.iacondo.com/login" className="btn btn-secondary site-nav-btn">
+          <a href="https://app.iacondo.com/demo" className="btn btn-secondary site-nav-btn">
             <span className="hide-on-mobile">Iniciar Sesión</span>
             <span className="show-on-mobile-inline">Entrar</span>
           </a>
