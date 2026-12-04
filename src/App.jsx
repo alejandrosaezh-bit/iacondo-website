@@ -249,7 +249,10 @@ function App() {
           >
             ✨ Empezar Gratis
           </button>
-          <a href="https://app.iacondo.com" className="btn btn-secondary site-nav-btn">
+          <a href="https://app.iacondo.com/demo" className="btn btn-secondary site-nav-btn" style={{ borderColor: 'rgba(56, 189, 248, 0.5)', color: '#7dd3fc' }}>
+            👀 <span className="hide-on-mobile">Ver Demo</span><span className="show-on-mobile-inline">Demo</span>
+          </a>
+          <a href="https://app.iacondo.com/login" className="btn btn-secondary site-nav-btn">
             <span className="hide-on-mobile">Iniciar Sesión</span>
             <span className="show-on-mobile-inline">Entrar</span>
           </a>
@@ -338,6 +341,25 @@ function App() {
             >
               🤖 Subir mis Archivos y que la IA cree todo en Segundos
             </button>
+            <a
+              href="https://app.iacondo.com/demo"
+              className="btn btn-secondary"
+              style={{
+                width: '100%',
+                padding: 'clamp(0.65rem, 1.6vw, 0.76rem) 1.15rem',
+                fontSize: 'clamp(0.78rem, 0.74rem + 0.22vw, 0.9rem)',
+                fontWeight: '800',
+                background: 'rgba(15, 23, 42, 0.72)',
+                borderColor: 'rgba(148, 163, 184, 0.45)',
+                color: '#f8fafc',
+                whiteSpace: 'normal',
+                textAlign: 'center',
+                borderRadius: '999px',
+                textDecoration: 'none'
+              }}
+            >
+              👀 Probar Demo Interactivo ahora (sin teléfono ni registro)
+            </a>
           </div>
         </div>
       </section>
