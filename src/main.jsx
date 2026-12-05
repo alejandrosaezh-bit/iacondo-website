@@ -9,8 +9,21 @@ const IACondoPanel = lazy(() => import('./IACondoPanel.jsx'))
 const host = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
 const path = typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '';
 
-if (typeof window !== 'undefined' && (path === '/demo' || path.startsWith('/demo/') || host.startsWith('demo.'))) {
-  window.location.replace('https://app.iacondo.com/demo' + (window.location.search || ''));
+if (
+  typeof window !== 'undefined' &&
+  (path === '/demo' ||
+    path.startsWith('/demo/') ||
+    path === '/garita' ||
+    path.startsWith('/garita/') ||
+    path === '/vigilancia' ||
+    path.startsWith('/vigilancia/') ||
+    path === '/login' ||
+    path.startsWith('/pass/') ||
+    path.startsWith('/pase/') ||
+    host.startsWith('demo.'))
+) {
+  const targetPath = host.startsWith('demo.') && (path === '/' || !path) ? '/demo' : window.location.pathname;
+  window.location.replace('https://app.iacondo.com' + targetPath + (window.location.search || ''));
 }
 
 const isPanelRoute =

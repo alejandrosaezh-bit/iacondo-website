@@ -9,6 +9,41 @@
       "source": "/demo/(.*)",
       "destination": "https://app.iacondo.com/demo/$1",
       "permanent": false
+    },
+    {
+      "source": "/garita",
+      "destination": "https://app.iacondo.com/garita",
+      "permanent": false
+    },
+    {
+      "source": "/garita/(.*)",
+      "destination": "https://app.iacondo.com/garita/$1",
+      "permanent": false
+    },
+    {
+      "source": "/vigilancia",
+      "destination": "https://app.iacondo.com/garita",
+      "permanent": false
+    },
+    {
+      "source": "/vigilancia/(.*)",
+      "destination": "https://app.iacondo.com/garita/$1",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "https://app.iacondo.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/pass/(.*)",
+      "destination": "https://app.iacondo.com/pass/$1",
+      "permanent": false
+    },
+    {
+      "source": "/pase/(.*)",
+      "destination": "https://app.iacondo.com/pase/$1",
+      "permanent": false
     }
   ],
   "rewrites": [
