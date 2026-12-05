@@ -263,6 +263,8 @@ export default function IACondoPanel() {
   const [loading, setLoading] = useState(false);
   const [syncMessage, setSyncMessage] = useState('');
   const [waStatus, setWaStatus] = useState(null);
+  const [showWaReconnectModal, setShowWaReconnectModal] = useState(false);
+  const [waResetting, setWaResetting] = useState(false);
   const [users, setUsers] = useState([]);
   const [calls, setCalls] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -654,6 +656,43 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     },
     [panelToken, handleLogout]
   );
+
+  const refreshWaStatus = useCallback(async () => {
+    try {
+      const res = await panelFetch(`${API_BASE}/api/sofia-whatsapp/status`);
+      if (res && res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data) setWaStatus(data);
+      }
+    } catch {}
+  }, [panelFetch]);
+
+  const handleResetWaSession = async () => {
+    setWaResetting(true);
+    try {
+      const res = await panelFetch(`${API_BASE}/api/sofia-whatsapp/reset`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok) {
+        showToast('🔄 Reiniciando sesión de WhatsApp... El nuevo QR aparecerá en unos segundos.');
+        setTimeout(() => { refreshWaStatus(); }, 2500);
+      } else {
+        showToast(`⚠️ ${data?.error || 'No se pudo reiniciar la sesión de WhatsApp'}`);
+      }
+    } catch (e) {
+      showToast(`⚠️ Error reiniciando WhatsApp: ${e.message}`);
+    } finally {
+      setWaResetting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!showWaReconnectModal) return undefined;
+    refreshWaStatus();
+    const timer = setInterval(() => {
+      refreshWaStatus();
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [showWaReconnectModal, refreshWaStatus]);
 
   const fetchDashboard = useCallback(async (options = {}) => {
     const isBackground = Boolean(options && options.background);
@@ -2170,17 +2209,28 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             <img src="/logo-iacondo.png" alt="Logo IA Condo" style={{ inlineSize: '26px', blockSize: '26px', objectFit: 'contain' }} />
             <span>{isAgentAppMode ? 'APP COMERCIAL' : 'PANEL CEO'}<span style={{ color: '#0ea5e9' }}>.IACONDO</span></span>
           </div>
-          <span style={{
-            padding: '0.2rem 0.55rem',
-            borderRadius: '999px',
-            fontSize: '0.7rem',
-            fontWeight: '700',
-            background: waStatus?.whatsapp_status === 'connected' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-            color: waStatus?.whatsapp_status === 'connected' ? '#4ade80' : '#f59e0b',
-            border: '1px solid rgba(74, 222, 128, 0.3)'
-          }}>
-            {waStatus?.whatsapp_status === 'connected' ? '🟢 IA Activa' : '⏳ Sincronizando'}
-          </span>
+          <button
+            type="button"
+            onClick={() => setShowWaReconnectModal(true)}
+            title="Ver estado de WhatsApp y reconectar / escanear QR"
+            style={{
+              padding: '0.24rem 0.65rem',
+              borderRadius: '999px',
+              fontSize: '0.72rem',
+              fontWeight: '700',
+              background: waStatus?.whatsapp_status === 'connected' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(245, 158, 11, 0.18)',
+              color: waStatus?.whatsapp_status === 'connected' ? '#4ade80' : '#fbbf24',
+              border: waStatus?.whatsapp_status === 'connected'
+                ? '1px solid rgba(74, 222, 128, 0.35)'
+                : '1px solid rgba(245, 158, 11, 0.45)',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem'
+            }}
+          >
+            <span>{waStatus?.whatsapp_status === 'connected' ? '🟢 IA Activa' : '⏳ Sincronizando • Reconectar'}</span>
+          </button>
 
           {/* Si es CEO / Director, puede alternar entre ver TODA LA EMPRESA o probar la APP DE SEGUIMIENTO DEL AGENTE */}
           {isExecutiveRole && (
@@ -6480,6 +6530,149 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           </div>
         )}
       </dialog>
+
+      {showWaReconnectModal && (
+        <div
+          onClick={() => setShowWaReconnectModal(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: 'rgba(2, 6, 23, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '460px',
+              background: '#0f172a',
+              border: '1px solid rgba(56, 189, 248, 0.35)',
+              borderRadius: '18px',
+              padding: '1.35rem',
+              color: '#f8fafc',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.6)'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+              <strong style={{ fontSize: '1.05rem' }}>📱 Conexión WhatsApp IA Condo</strong>
+              <button
+                type="button"
+                onClick={() => setShowWaReconnectModal(false)}
+                style={{
+                  background: 'rgba(148,163,184,0.15)',
+                  border: 'none',
+                  color: '#cbd5e1',
+                  borderRadius: '8px',
+                  padding: '0.3rem 0.6rem',
+                  cursor: 'pointer',
+                  fontWeight: 700
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: '12px',
+                background: waStatus?.whatsapp_status === 'connected' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.12)',
+                border: `1px solid ${waStatus?.whatsapp_status === 'connected' ? 'rgba(16, 185, 129, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+                marginBottom: '1rem',
+                fontSize: '0.86rem'
+              }}
+            >
+              <div style={{ fontWeight: 800, marginBottom: '0.25rem' }}>
+                Estado actual:{' '}
+                {waStatus?.whatsapp_status === 'connected'
+                  ? '🟢 Conectado 24/7'
+                  : waStatus?.whatsapp_status === 'qr_ready'
+                  ? '📸 Código QR listo para escanear'
+                  : '⏳ Sincronizando / Desconectado'}
+              </div>
+              {waStatus?.whatsapp_connected_user && waStatus?.whatsapp_status === 'connected' && (
+                <div style={{ fontSize: '0.8rem', color: '#a7f3d0' }}>
+                  Línea activa: <strong>{waStatus.whatsapp_connected_user}</strong>
+                </div>
+              )}
+              {waStatus?.error && (
+                <div style={{ fontSize: '0.78rem', color: '#fca5a5', marginTop: '0.25rem' }}>
+                  Detalle: {waStatus.error}
+                </div>
+              )}
+            </div>
+
+            {waStatus?.whatsapp_status !== 'connected' && waStatus?.whatsapp_qr_data_url ? (
+              <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginBottom: '0.6rem' }}>
+                  Abre WhatsApp en el teléfono principal → <strong>Dispositivos vinculados</strong> → <strong>Vincular un dispositivo</strong> y escanea este QR:
+                </div>
+                <img
+                  src={waStatus.whatsapp_qr_data_url}
+                  alt="Código QR WhatsApp IA Condo"
+                  style={{
+                    width: '230px',
+                    height: '230px',
+                    background: '#fff',
+                    padding: '10px',
+                    borderRadius: '14px',
+                    display: 'inline-block'
+                  }}
+                />
+              </div>
+            ) : waStatus?.whatsapp_status !== 'connected' ? (
+              <div style={{ textAlign: 'center', padding: '1rem', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.6)', border: '1px dashed rgba(148,163,184,0.3)', marginBottom: '1rem', fontSize: '0.82rem', color: '#94a3b8' }}>
+                Si el código QR no aparece automáticamente en unos segundos, presiona <strong>⚡ Generar Nuevo QR / Reconectar</strong>.
+              </div>
+            ) : null}
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', justifyContent: 'space-between' }}>
+              <button
+                type="button"
+                onClick={refreshWaStatus}
+                style={{
+                  flex: '1 1 140px',
+                  padding: '0.65rem 0.9rem',
+                  borderRadius: '10px',
+                  border: '1px solid rgba(148,163,184,0.35)',
+                  background: 'transparent',
+                  color: '#e2e8f0',
+                  fontWeight: 700,
+                  fontSize: '0.82rem',
+                  cursor: 'pointer'
+                }}
+              >
+                🔄 Actualizar Estado
+              </button>
+              <button
+                type="button"
+                onClick={handleResetWaSession}
+                disabled={waResetting}
+                style={{
+                  flex: '1 1 180px',
+                  padding: '0.65rem 0.9rem',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                  color: '#fff',
+                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  cursor: waResetting ? 'not-allowed' : 'pointer',
+                  opacity: waResetting ? 0.65 : 1
+                }}
+              >
+                {waResetting ? '⏳ Reiniciando...' : '⚡ Generar Nuevo QR / Reconectar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
