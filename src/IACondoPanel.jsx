@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import PanelGaritasTab from './PanelGaritasTab';
 import PanelCondominiumsTab from './components/PanelCondominiumsTab';
+import PanelTutorialsTab from './components/PanelTutorialsTab';
 import AgentStudioWorkspace, { getDefaultStudioConfig } from './components/AgentStudioWorkspace';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').replace(/\/+$/, '').replace(/\/api$/, '');
@@ -2483,6 +2484,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               { id: 'garitas', label: `🛡️ Garitas${panelGaritasCount !== null ? ` (${panelGaritasCount})` : ''}` },
               { id: 'usuarios', label: `👥 Equipo y Zonas (${users.length})` },
               { id: 'ia', label: `🤖 Agentes IA (${catalogAiAgents.length})` },
+              { id: 'tutoriales', label: '🎥 Tutoriales' },
               { id: 'soporte', label: `🛠️ Soporte (${supportTickets.length})` },
               { id: 'chats', label: `💬 Chats en Vivo (${sessions.length})` }
             ].map(tab => (
@@ -4536,6 +4538,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             apiBase={API_BASE}
             authFetch={panelFetch}
             onCountChange={setPanelGaritasCount}
+          />
+        )}
+
+        {!isAgentAppMode && activeTab === 'tutoriales' && (
+          <PanelTutorialsTab
+            apiBase={API_BASE}
+            authFetch={panelFetch}
+            showToast={showToast}
           />
         )}
 
