@@ -132,6 +132,49 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
     }
   }, [apiBase, doFetch, onCountChange]);
 
+  const handleImpersonateCondo = async (condo) => {
+    setFeedback(null);
+    try {
+      const res = await doFetch(`${apiBase}/api/panel/condominiums/${condo._id}/impersonate`, {
+        method: 'POST',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.appUrl) {
+        setFeedback({ type: 'error', text: data?.error || 'No se pudo generar acceso de administrador.' });
+        return;
+      }
+      window.open(data.appUrl, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      setFeedback({ type: 'error', text: err.message || 'Error abriendo sesión de administrador.' });
+    }
+  };
+
+  const handleDeleteCondo = async (condo) => {
+    const typed = window.prompt(
+      `⚠️ Vas a ELIMINAR permanentemente el condominio "${condo.name}" y todos sus inmuebles, pagos, recibos y usuarios.\n\nPara confirmar, escribe exactamente: ${condo.name}`
+    );
+    if (typed === null) return;
+    if (typed.trim().toLowerCase() !== String(condo.name || '').trim().toLowerCase()) {
+      setFeedback({ type: 'error', text: 'El nombre escrito no coincide. Eliminación cancelada.' });
+      return;
+    }
+    setFeedback(null);
+    try {
+      const res = await doFetch(`${apiBase}/api/panel/condominiums/${condo._id}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        setFeedback({ type: 'error', text: data?.error || 'No se pudo eliminar el condominio.' });
+        return;
+      }
+      setFeedback({ type: 'success', text: `🗑️ Condominio "${condo.name}" eliminado correctamente.` });
+      await loadData();
+    } catch (err) {
+      setFeedback({ type: 'error', text: err.message || 'Error eliminando condominio.' });
+    }
+  };
+
   useEffect(() => {
     loadData();
   }, [loadData]);
@@ -618,9 +661,43 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                           textDecoration: 'none'
                         }}
                       >
-                        💬 WhatsApp
+                      💬 WhatsApp
                       </a>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => handleImpersonateCondo(c)}
+                      title="Abrir app.iacondo.com como Administrador de este condominio"
+                      style={{
+                        padding: '0.52rem 0.78rem',
+                        borderRadius: '8px',
+                        background: 'rgba(56, 189, 248, 0.16)',
+                        border: '1px solid rgba(56, 189, 248, 0.45)',
+                        color: '#38bdf8',
+                        fontWeight: '800',
+                        fontSize: '0.76rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      👁️ Entrar Admin
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCondo(c)}
+                      title="Eliminar condominio de prueba"
+                      style={{
+                        padding: '0.52rem 0.72rem',
+                        borderRadius: '8px',
+                        background: 'rgba(239, 68, 68, 0.14)',
+                        border: '1px solid rgba(239, 68, 68, 0.45)',
+                        color: '#f87171',
+                        fontWeight: '800',
+                        fontSize: '0.76rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      🗑️ Eliminar
+                    </button>
                   </div>
                 </div>
               );
