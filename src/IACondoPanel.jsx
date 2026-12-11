@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import './IACondoPanel.css';
 import PanelGaritasTab from './PanelGaritasTab';
 import PanelCondominiumsTab from './components/PanelCondominiumsTab';
 import PanelTutorialsTab from './components/PanelTutorialsTab';
@@ -35,56 +36,56 @@ const CRM_TUNNEL_COLUMNS = [
     match: ['pendiente', 'nuevo'],
     title: '1. Lead / Diagnóstico IA',
     goal: 'Detectar dolor prioritario y saber si es Junta o Vecino',
-    color: '#f59e0b',
-    bg: 'rgba(245, 158, 11, 0.14)'
+    color: '#b45309',
+    bg: '#fffbeb'
   },
   {
     id: 'visita_demo',
     match: ['contactado', 'visita_demo'],
     title: '2. Demo / Puente a Junta',
     goal: 'Mostrar Demo Personalizado e invitar a Alta Gratis',
-    color: '#38bdf8',
-    bg: 'rgba(56, 189, 248, 0.14)'
+    color: '#0369a1',
+    bg: '#f0f9ff'
   },
   {
     id: 'carga_ia',
     match: ['carga_ia', 'implementacion'],
     title: '3. Carga IA / Alta Gratis',
     goal: 'Subir Excels/Extractos con IA e instalar condominio',
-    color: '#2dd4bf',
-    bg: 'rgba(45, 212, 191, 0.14)'
+    color: '#0f766e',
+    bg: '#f0fdfa'
   },
   {
     id: 'prueba_ia_30d',
     match: ['prueba_ia_30d', 'trial_activo'],
     title: '4. Instalado • 30d IA Gratis',
     goal: 'Enganchar con Conciliación IA + Agente WhatsApp 24/7',
-    color: '#c084fc',
-    bg: 'rgba(192, 132, 252, 0.14)'
+    color: '#6d28d9',
+    bg: '#f5f3ff'
   },
   {
     id: 'cierre_premium',
     match: ['cierre_premium', 'cotizacion', 'demo_realizada', 'en_espera'],
     title: '5. Cierre Plan Premium',
     goal: 'Aprobar Plan IA en Junta antes de vencer sus 30 días',
-    color: '#fbbf24',
-    bg: 'rgba(251, 191, 36, 0.14)'
+    color: '#c2410c',
+    bg: '#fff7ed'
   },
   {
     id: 'premium_pagado',
     match: ['premium_pagado', 'afiliado', 'ganado'],
     title: '6. 💎 Plan Premium Pagado',
     goal: 'Suscripción IA recurrente activa (MRR Ganado)',
-    color: '#10b981',
-    bg: 'rgba(16, 185, 129, 0.16)'
+    color: '#065f46',
+    bg: '#ecfdf5'
   },
   {
     id: 'activo_plan_gratis',
     match: ['activo_plan_gratis', 'plan_gratis'],
     title: '7. 🌱 Plan Gratis (Upsell IA)',
     goal: 'Instalado en Gratis ($0) • Re-activar a Plan IA Premium',
-    color: '#60a5fa',
-    bg: 'rgba(96, 165, 250, 0.14)'
+    color: '#1d4ed8',
+    bg: '#eff6ff'
   }
 ];
 
@@ -122,8 +123,8 @@ function getTrialStatusInfo(call) {
       daysRemaining,
       progressPct: 100,
       badge: '💎 Suscripción IA Premium Activa',
-      color: '#34d399',
-      bg: 'rgba(16, 185, 129, 0.18)'
+      color: '#065f46',
+      bg: '#ecfdf5'
     };
   }
   if (['activo_plan_gratis', 'plan_gratis'].includes(status)) {
@@ -133,8 +134,8 @@ function getTrialStatusInfo(call) {
       daysRemaining: 0,
       progressPct: 100,
       badge: '🌱 Activo en Plan Gratis ($0) • Listo para Upsell IA',
-      color: '#93c5fd',
-      bg: 'rgba(96, 165, 250, 0.18)'
+      color: '#1d4ed8',
+      bg: '#eff6ff'
     };
   }
   if (daysRemaining <= 0) {
@@ -144,8 +145,8 @@ function getTrialStatusInfo(call) {
       daysRemaining: 0,
       progressPct: 100,
       badge: '🔥 30d IA Vencidos — ¡Cerrar Pago Premium Hoy!',
-      color: '#fca5a5',
-      bg: 'rgba(239, 68, 68, 0.22)'
+      color: '#b91c1c',
+      bg: '#fef2f2'
     };
   }
   if (daysRemaining <= 7) {
@@ -155,8 +156,8 @@ function getTrialStatusInfo(call) {
       daysRemaining,
       progressPct,
       badge: `🔥 Quedan ${daysRemaining}d de IA Gratis (Día ${elapsedDays}/30)`,
-      color: '#fde68a',
-      bg: 'rgba(245, 158, 11, 0.24)'
+      color: '#b45309',
+      bg: '#fffbeb'
     };
   }
   return {
@@ -165,8 +166,8 @@ function getTrialStatusInfo(call) {
     daysRemaining,
     progressPct,
     badge: `🎁 Día ${elapsedDays}/30 (${daysRemaining}d IA Gratis)`,
-    color: '#e9d5ff',
-    bg: 'rgba(168, 85, 247, 0.22)'
+    color: '#6d28d9',
+    bg: '#f5f3ff'
   };
 }
 
@@ -176,39 +177,39 @@ function getAiAdoptionCount(call) {
 }
 
 const ROLE_LABELS = {
-  admin: { label: 'CEO & Dirección General', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
-  director: { label: 'Director de Conversión y Operaciones', color: '#818cf8', bg: 'rgba(129, 140, 248, 0.15)' },
-  ventas: { label: 'Asesor de Activación y Planes Premium', color: '#4ade80', bg: 'rgba(74, 222, 128, 0.15)' },
-  ia_implementacion: { label: 'Agente IA de Carga Masiva e Implementación', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)' },
-  programacion: { label: 'Programación e Integraciones', color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.15)' },
-  soporte: { label: 'Departamento de Soporte Técnico', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' },
-  administracion: { label: 'Suscripciones Premium y Facturación', color: '#f472b6', bg: 'rgba(244, 114, 182, 0.15)' }
+  admin: { label: 'CEO & Dirección General', color: '#065f46', bg: '#ecfdf5' },
+  director: { label: 'Director de Conversión y Operaciones', color: '#4338ca', bg: '#eef2ff' },
+  ventas: { label: 'Asesor de Activación y Planes Premium', color: '#047857', bg: '#ecfdf5' },
+  ia_implementacion: { label: 'Agente IA de Carga Masiva e Implementación', color: '#0f766e', bg: '#f0fdfa' },
+  programacion: { label: 'Programación e Integraciones', color: '#6d28d9', bg: '#f5f3ff' },
+  soporte: { label: 'Departamento de Soporte Técnico', color: '#b45309', bg: '#fffbeb' },
+  administracion: { label: 'Suscripciones Premium y Facturación', color: '#be185d', bg: '#fdf2f8' }
 };
 
 const CALL_STATUS_LABELS = {
-  pendiente: { label: '1. Lead / Diagnóstico Sofía', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' },
-  nuevo: { label: '1. Lead / Diagnóstico Sofía', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' },
-  contactado: { label: '2. Demo Personalizado / Puente Junta', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
-  visita_demo: { label: '2. Demo Personalizado / Puente Junta', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
-  carga_ia: { label: '3. Carga IA / Alta Gratis en Curso', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.16)' },
-  implementacion: { label: '3. Carga IA / Alta Gratis en Curso', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.16)' },
-  prueba_ia_30d: { label: '4. Instalado • Prueba 30d IA Activa', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.16)' },
-  trial_activo: { label: '4. Instalado • Prueba 30d IA Activa', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.16)' },
-  cierre_premium: { label: '5. Cierre Plan IA Premium (Junta)', color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.16)' },
-  demo_realizada: { label: '5. Cierre Plan IA Premium (Junta)', color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.16)' },
-  cotizacion: { label: '5. Cierre Plan IA Premium (Junta)', color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.16)' },
-  en_espera: { label: '5. Cierre Plan IA Premium (Asamblea)', color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.16)' },
-  premium_pagado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#10b981', bg: 'rgba(16, 185, 129, 0.18)' },
-  afiliado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#10b981', bg: 'rgba(16, 185, 129, 0.18)' },
-  ganado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#10b981', bg: 'rgba(16, 185, 129, 0.18)' },
-  activo_plan_gratis: { label: '7. 🌱 Instalado Plan Gratis (Upsell IA)', color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.16)' },
-  plan_gratis: { label: '7. 🌱 Instalado Plan Gratis (Upsell IA)', color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.16)' },
-  descartado: { label: '8. Descartado / Inactivo', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.15)' },
-  perdido: { label: '8. Descartado / Inactivo', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.15)' },
-  diagnostico: { label: '2. En Diagnóstico Técnico', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
-  en_revision: { label: '3. En Solución / Ajuste', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.15)' },
-  validacion: { label: '4. Validación con Condominio', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)' },
-  resuelto: { label: '5. Resuelto / Cerrado', color: '#4ade80', bg: 'rgba(74, 222, 128, 0.15)' }
+  pendiente: { label: '1. Lead / Diagnóstico Sofía', color: '#b45309', bg: '#fffbeb' },
+  nuevo: { label: '1. Lead / Diagnóstico Sofía', color: '#b45309', bg: '#fffbeb' },
+  contactado: { label: '2. Demo Personalizado / Puente Junta', color: '#0369a1', bg: '#f0f9ff' },
+  visita_demo: { label: '2. Demo Personalizado / Puente Junta', color: '#0369a1', bg: '#f0f9ff' },
+  carga_ia: { label: '3. Carga IA / Alta Gratis en Curso', color: '#0f766e', bg: '#f0fdfa' },
+  implementacion: { label: '3. Carga IA / Alta Gratis en Curso', color: '#0f766e', bg: '#f0fdfa' },
+  prueba_ia_30d: { label: '4. Instalado • Prueba 30d IA Activa', color: '#6d28d9', bg: '#f5f3ff' },
+  trial_activo: { label: '4. Instalado • Prueba 30d IA Activa', color: '#6d28d9', bg: '#f5f3ff' },
+  cierre_premium: { label: '5. Cierre Plan IA Premium (Junta)', color: '#c2410c', bg: '#fff7ed' },
+  demo_realizada: { label: '5. Cierre Plan IA Premium (Junta)', color: '#c2410c', bg: '#fff7ed' },
+  cotizacion: { label: '5. Cierre Plan IA Premium (Junta)', color: '#c2410c', bg: '#fff7ed' },
+  en_espera: { label: '5. Cierre Plan IA Premium (Asamblea)', color: '#c2410c', bg: '#fff7ed' },
+  premium_pagado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#065f46', bg: '#ecfdf5' },
+  afiliado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#065f46', bg: '#ecfdf5' },
+  ganado: { label: '6. 💎 Cliente Plan IA Premium (Pago)', color: '#065f46', bg: '#ecfdf5' },
+  activo_plan_gratis: { label: '7. 🌱 Instalado Plan Gratis (Upsell IA)', color: '#1d4ed8', bg: '#eff6ff' },
+  plan_gratis: { label: '7. 🌱 Instalado Plan Gratis (Upsell IA)', color: '#1d4ed8', bg: '#eff6ff' },
+  descartado: { label: '8. Descartado / Inactivo', color: '#475569', bg: '#f1f5f9' },
+  perdido: { label: '8. Descartado / Inactivo', color: '#475569', bg: '#f1f5f9' },
+  diagnostico: { label: '2. En Diagnóstico Técnico', color: '#0369a1', bg: '#f0f9ff' },
+  en_revision: { label: '3. En Solución / Ajuste', color: '#6d28d9', bg: '#f5f3ff' },
+  validacion: { label: '4. Validación con Condominio', color: '#0f766e', bg: '#f0fdfa' },
+  resuelto: { label: '5. Resuelto / Cerrado', color: '#065f46', bg: '#ecfdf5' }
 };
 
 const CHAIN_ACTION_LABELS = {
@@ -2041,57 +2042,34 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
   const selectedLead = salesCalls.find(c => (c.id || c._id) === selectedLeadId) || null;
 
   // ============================================================================
-  // RENDER: LOGIN CORPORATIVO IA CONDO
+  // RENDER: LOGIN CORPORATIVO IA CONDO (ESTÉTICA STUDIO CLARO / ESMERALDA)
   // ============================================================================
   if (!currentUser || !panelToken) {
     return (
-      <div style={{
-        minHeight: '100vh',
-        background: 'radial-gradient(circle at top right, #0f2942 0%, #060d18 65%)',
-        color: '#f8fafc',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '1.5rem',
-        fontFamily: "'Inter', system-ui, -apple-system, sans-serif"
-      }}>
-        <div style={{
-          width: '100%',
-          maxWidth: '500px',
-          background: 'rgba(15, 23, 42, 0.85)',
-          backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(56, 189, 248, 0.25)',
-          borderRadius: '20px',
-          padding: '2.5rem',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6)'
-        }}>
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+      <div className="ia-panel-login-page">
+        <div className="ia-panel-login-card">
+          <div style={{ textAlign: 'center', marginBottom: '1.8rem' }}>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.6rem',
-              fontSize: '1.75rem',
+              fontSize: '1.6rem',
               fontWeight: '800',
-              letterSpacing: '-0.5px',
-              marginBottom: '0.5rem'
+              letterSpacing: '-0.03em',
+              color: '#0f172a',
+              marginBottom: '0.55rem'
             }}>
-              <img src="/logo-iacondo.png" alt="Logo IA Condo" style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
-              <span>IACONDO<span style={{ color: '#0ea5e9' }}>.COM</span></span>
+              <img src="/logo-iacondo.png" alt="Logo IA Condo" style={{ width: '38px', height: '38px', objectFit: 'contain' }} />
+              <span>IA Condo <span style={{ color: '#0f766e' }}>Panel</span></span>
             </div>
-            <div style={{
-              display: 'inline-block',
-              padding: '0.25rem 0.85rem',
-              background: 'rgba(14, 165, 233, 0.15)',
-              color: '#38bdf8',
-              borderRadius: '999px',
-              fontSize: '0.78rem',
-              fontWeight: '600',
-              border: '1px solid rgba(56, 189, 248, 0.3)'
-            }}>
-              PANEL EJECUTIVO CEO, TAREAS Y AUTOMATIZACIÓN EN CADENA
+            <div>
+              <span className="ia-panel-login-pill">
+                <span className="ia-panel-status-dot" />
+                PANEL EJECUTIVO CEO · CRM Y AGENTES IA
+              </span>
             </div>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: '0.75rem' }}>
-              Control de Condominios, Suscripciones, Garitas, Leads y Agentes IA.
+            <p style={{ color: '#52616b', fontSize: '0.86rem', marginTop: '0.7rem', lineHeight: 1.45 }}>
+              Control centralizado de Condominios, Garitas, Leads, Soporte y IA Condo Studio.
             </p>
           </div>
 
@@ -2101,8 +2079,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 Credenciales de Acceso a IA Condo
               </legend>
 
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.35rem' }}>
+              <div style={{ marginBottom: '1.05rem' }}>
+                <label htmlFor="login-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.32rem' }}>
                   Correo Corporativo o Usuario
                 </label>
                 <input
@@ -2114,20 +2092,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   required
                   value={loginEmail}
                   onChange={e => setLoginEmail(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.8rem 1rem',
-                    borderRadius: '10px',
-                    border: '1px solid rgba(148, 163, 184, 0.3)',
-                    background: 'rgba(6, 13, 24, 0.8)',
-                    color: '#fff',
-                    fontSize: '0.95rem'
-                  }}
+                  className="ia-panel-login-input"
                 />
               </div>
 
-              <div style={{ marginBottom: '1.5rem' }}>
-                <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.35rem' }}>
+              <div style={{ marginBottom: '1.35rem' }}>
+                <label htmlFor="login-password" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.32rem' }}>
                   Contraseña de Acceso
                 </label>
                 <input
@@ -2139,27 +2109,20 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   required
                   value={loginPassword}
                   onChange={e => setLoginPassword(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.8rem 1rem',
-                    borderRadius: '10px',
-                    border: '1px solid rgba(148, 163, 184, 0.3)',
-                    background: 'rgba(6, 13, 24, 0.8)',
-                    color: '#fff',
-                    fontSize: '0.95rem'
-                  }}
+                  className="ia-panel-login-input"
                 />
               </div>
 
               {loginError && (
                 <div role="alert" aria-live="polite" style={{
-                  padding: '0.75rem 1rem',
-                  background: 'rgba(239, 68, 68, 0.15)',
-                  border: '1px solid rgba(239, 68, 68, 0.4)',
+                  padding: '0.72rem 0.9rem',
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
                   borderRadius: '10px',
-                  color: '#fca5a5',
-                  fontSize: '0.85rem',
-                  marginBottom: '1.25rem'
+                  color: '#b91c1c',
+                  fontSize: '0.82rem',
+                  fontWeight: '600',
+                  marginBottom: '1.15rem'
                 }}>
                   ⚠️ {loginError}
                 </div>
@@ -2168,27 +2131,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               <button
                 type="submit"
                 disabled={loginLoading}
-                style={{
-                  width: '100%',
-                  padding: '0.9rem',
-                  borderRadius: '10px',
-                  border: 'none',
-                  background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
-                  color: '#fff',
-                  fontWeight: '700',
-                  fontSize: '1rem',
-                  cursor: 'pointer',
-                  boxShadow: '0 10px 20px -5px rgba(14, 165, 233, 0.4)'
-                }}
+                className="ia-panel-login-btn"
               >
                 {loginLoading ? 'Verificando acceso...' : 'Ingresar al Panel IA Condo'}
               </button>
             </fieldset>
           </form>
 
-          <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)', textAlign: 'center', fontSize: '0.73rem', color: '#64748b', lineHeight: '1.5' }}>
-            © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong> — Todos los derechos reservados.<br />
-            RIF: <strong style={{ color: '#94a3b8' }}>J508901061</strong>
+          <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e3ebe8', textAlign: 'center', fontSize: '0.72rem', color: '#7b8a94', lineHeight: '1.55' }}>
+            © {new Date().getFullYear()} <strong style={{ color: '#52616b' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong> — Todos los derechos reservados.<br />
+            RIF: <strong style={{ color: '#52616b' }}>J508901061</strong>
           </div>
         </div>
       </div>
@@ -2197,246 +2149,264 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
   const roleBadge = ROLE_LABELS[currentUser.role] || ROLE_LABELS.ventas;
 
+  const isWaConnected = waStatus?.whatsapp_status === 'connected';
+  const ceoNavItems = [
+    { id: 'agenda', icon: '⊞', label: 'Resumen y CRM', count: salesCalls.length },
+    { id: 'condominios', icon: '🏢', label: 'Condominios', count: panelCondosCount },
+    { id: 'garitas', icon: '🛡️', label: 'Garitas', count: panelGaritasCount },
+    { id: 'ia', icon: '🤖', label: 'Agentes IA', count: catalogAiAgents.length },
+    { id: 'tutoriales', icon: '🎥', label: 'Tutoriales' },
+    { id: 'chats', icon: '💬', label: 'Chats en Vivo', count: sessions.length },
+    { id: 'soporte', icon: '🛠️', label: 'Soporte', count: supportTickets.length, alert: supportTickets.filter(t => t.status !== 'resuelto').length > 0 },
+    { id: 'usuarios', icon: '👥', label: 'Equipo y Zonas', count: users.length }
+  ];
+
+  const heroMetaByTab = {
+    agenda: {
+      title: isAgentAppMode
+        ? `App Comercial · ${activeInspectedAgent?.name || currentUser.name || 'Agente'}`
+        : 'Centro Operativo CEO · Agenda y Túnel Comercial',
+      pill: isWaConnected ? 'WhatsApp Oficial e IA Activos' : 'Sincronizando WhatsApp',
+      desc: isAgentAppMode
+        ? 'Gestiona tus pendientes del día, próximos eventos programados y seguimiento de comunidades asignadas en un solo lugar.'
+        : 'Supervisa prospectos, condominios en prueba de 30 días, garitas conectadas y el rendimiento de tus agentes comerciales e IA en tiempo real.'
+    },
+    condominios: {
+      title: 'Condominios, Suscripciones y Teléfonos Verificados',
+      pill: `${panelCondosCount ?? '—'} comunidades registradas`,
+      desc: 'Administra suscripciones B2B, periodos de prueba Premium IA, auditoría de números telefónicos y accesos de comunidades activas.'
+    },
+    garitas: {
+      title: 'Directorio Maestro de Garitas y Vínculos',
+      pill: `${panelGaritasCount ?? '—'} garitas en el sistema`,
+      desc: 'Configura garitas exclusivas o compartidas, enlaces de acceso en 1 toque y solicitudes de vinculación desde las comunidades.'
+    },
+    tutoriales: {
+      title: 'Videos Tutoriales Nativos para WhatsApp e IA',
+      pill: 'Hasta 25 MB · Formato MP4',
+      desc: 'Sube videos explicativos para garitas, vecinos y juntas, define cuándo debe enviarlos Sofía IA y prueba el envío directo por WhatsApp.'
+    },
+    usuarios: {
+      title: 'Organigrama, Equipo Comercial y Zonas Geográficas',
+      pill: `${users.length} integrantes activos`,
+      desc: 'Asigna zonas de cobertura en Venezuela, permisos por departamento y distribución automática de leads captados por Sofía IA.'
+    },
+    soporte: {
+      title: 'Departamento de Soporte Técnico y Tickets',
+      pill: `${supportTickets.length} tickets registrados`,
+      desc: 'Atiende incidencias reportadas por juntas, vecinos y garitas con trazabilidad completa y respuesta rápida por WhatsApp.'
+    },
+    chats: {
+      title: 'Conversaciones en Vivo · WhatsApp y Web',
+      pill: `${sessions.length} conversaciones`,
+      desc: 'Monitorea en directo las sesiones atendidas por Sofía IA, interviene cuando un cliente pide atención humana y revisa el historial completo.'
+    }
+  };
+
+  const currentHeroMeta = heroMetaByTab[isAgentAppMode ? 'agenda' : activeTab] || heroMetaByTab.agenda;
+
   // ============================================================================
-  // RENDER: PANEL PRINCIPAL IA CONDO (panel.iacondo.com)
+  // RENDER: PANEL PRINCIPAL IA CONDO (panel.iacondo.com — ESTÉTICA STUDIO)
   // ============================================================================
   return (
-    <div
-      className="panel-root"
-      style={{
-        minBlockSize: '100dvh',
-        maxInlineSize: '100%',
-        overflowX: 'clip',
-        boxSizing: 'border-box',
-        background: '#060d18',
-        color: '#f8fafc',
-        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-        paddingBlockEnd: '3rem'
-      }}
-    >
-      {/* TOP HEADER CON SELECTOR DE VISTA CEO (TODA LA EMPRESA) VS APP DE SEGUIMIENTO DE AGENTE */}
-      <header
-        className="panel-header"
-        style={{
-          background: 'rgba(15, 23, 42, 0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBlockEnd: '1px solid rgba(148, 163, 184, 0.15)',
-          padding: '0.65rem 1rem',
-          position: 'sticky',
-          insetBlockStart: 0,
-          zIndex: 100,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '0.6rem',
-          maxInlineSize: '100%',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', minInlineSize: 0 }}>
-          <div style={{ fontSize: '1.05rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <img src="/logo-iacondo.png" alt="Logo IA Condo" style={{ inlineSize: '26px', blockSize: '26px', objectFit: 'contain' }} />
-            <span>{isAgentAppMode ? 'APP COMERCIAL' : 'PANEL CEO'}<span style={{ color: '#0ea5e9' }}>.IACONDO</span></span>
+    <div className="panel-root ia-panel-shell">
+      {/* SIDEBAR IZQUIERDO UNIFICADO ESTILO IA CONDO STUDIO */}
+      <aside className="ia-panel-sidebar">
+        <div className="ia-panel-brand-row">
+          <div className="ia-panel-brand-left">
+            <img src="/logo-iacondo.png" alt="Logo IA Condo" style={{ width: '28px', height: '28px', objectFit: 'contain', flexShrink: 0 }} />
+            <div style={{ minWidth: 0 }}>
+              <div className="ia-panel-brand-title">IA Condo Panel</div>
+              <div className="ia-panel-brand-sub">{isAgentAppMode ? 'App Comercial' : 'Centro Operativo CEO'}</div>
+            </div>
           </div>
           <button
             type="button"
             onClick={() => setShowWaReconnectModal(true)}
             title="Ver estado de WhatsApp y reconectar / escanear QR"
-            style={{
-              padding: '0.24rem 0.65rem',
-              borderRadius: '999px',
-              fontSize: '0.72rem',
-              fontWeight: '700',
-              background: waStatus?.whatsapp_status === 'connected' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(245, 158, 11, 0.18)',
-              color: waStatus?.whatsapp_status === 'connected' ? '#4ade80' : '#fbbf24',
-              border: waStatus?.whatsapp_status === 'connected'
-                ? '1px solid rgba(74, 222, 128, 0.35)'
-                : '1px solid rgba(245, 158, 11, 0.45)',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem'
-            }}
+            className={`ia-panel-status-pill ${isWaConnected ? '' : 'is-warn'}`}
           >
-            <span>{waStatus?.whatsapp_status === 'connected' ? '🟢 IA Activa' : '⏳ Sincronizando • Reconectar'}</span>
+            <span className="ia-panel-status-dot" />
+            <span>{isWaConnected ? 'Activo' : 'QR'}</span>
           </button>
-
-          {/* Si es CEO / Director, puede alternar entre ver TODA LA EMPRESA o probar la APP DE SEGUIMIENTO DEL AGENTE */}
-          {isExecutiveRole && (
-            <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '0.15rem', background: 'rgba(6, 13, 24, 0.85)', padding: '0.18rem', borderRadius: '14px', border: '1px solid rgba(56, 189, 248, 0.3)', maxWidth: '100%' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setViewMode('ceo');
-                  setAgentFilter('todos');
-                }}
-                style={{
-                  padding: '0.26rem 0.65rem',
-                  borderRadius: '999px',
-                  border: 'none',
-                  background: !isAgentAppMode ? '#0ea5e9' : 'transparent',
-                  color: !isAgentAppMode ? '#fff' : '#94a3b8',
-                  fontSize: '0.7rem',
-                  fontWeight: '800',
-                  cursor: 'pointer'
-                }}
-              >
-                👑 Vista CEO (Toda la Empresa)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setViewMode('agent_app');
-                  setActiveTab('agenda');
-                }}
-                style={{
-                  padding: '0.26rem 0.65rem',
-                  borderRadius: '999px',
-                  border: 'none',
-                  background: isAgentAppMode ? '#10b981' : 'transparent',
-                  color: isAgentAppMode ? '#fff' : '#94a3b8',
-                  fontSize: '0.7rem',
-                  fontWeight: '800',
-                  cursor: 'pointer'
-                }}
-              >
-                📱 App Agente Comercial
-              </button>
-            </div>
-          )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', minInlineSize: 0 }}>
-          {!isAgentAppMode && (
-            <button
-              type="button"
-              onClick={handleCheckEmailsNow}
-              style={{
-                padding: '0.36rem 0.65rem',
-                borderRadius: '8px',
-                background: 'rgba(16, 185, 129, 0.16)',
-                color: '#34d399',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                cursor: 'pointer',
-                fontSize: '0.72rem',
-                fontWeight: '700'
-              }}
-            >
-              {loading ? '⏳...' : '📬 Revisar Emails'}
-            </button>
-          )}
+        {/* SELECTOR DE VISTA CEO / AGENTE Y BOTÓN NUEVO LEAD */}
+        <div className="ia-panel-switcher-card">
+          <div className="ia-panel-eyebrow">
+            <span>{isExecutiveRole ? 'MODO DE VISTA' : 'MI ESPACIO'}</span>
+            <span>{availableTeamAgents.length} AGENTES</span>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => newLeadDialogRef.current?.showModal()}
-            style={{
-              padding: '0.36rem 0.7rem',
-              borderRadius: '8px',
-              background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
-              color: '#fff',
-              border: '1px solid rgba(56, 189, 248, 0.5)',
-              cursor: 'pointer',
-              fontSize: '0.74rem',
-              fontWeight: '800'
-            }}
-          >
-            ➕ Nuevo Lead
-          </button>
+          {isExecutiveRole && (
+            <>
+              <div className="ia-panel-mode-tabs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewMode('ceo');
+                    setAgentFilter('todos');
+                  }}
+                  className={`ia-panel-mode-btn ${!isAgentAppMode ? 'is-active' : ''}`}
+                >
+                  👑 Vista CEO
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewMode('agent_app');
+                    setActiveTab('agenda');
+                  }}
+                  className={`ia-panel-mode-btn ${isAgentAppMode ? 'is-active' : ''}`}
+                >
+                  📱 Agente
+                </button>
+              </div>
 
-          <button
-            type="button"
-            onClick={fetchDashboard}
-            title="Sincronizar"
-            style={{
-              padding: '0.36rem 0.6rem',
-              borderRadius: '8px',
-              background: 'rgba(56, 189, 248, 0.1)',
-              color: '#38bdf8',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              cursor: 'pointer',
-              fontSize: '0.74rem',
-              fontWeight: '700'
-            }}
-          >
-            {loading ? '⏳' : '🔄'}
-          </button>
-
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.35rem',
-            background: isExecutiveRole && isAgentAppMode ? 'rgba(16, 185, 129, 0.16)' : 'rgba(30, 41, 59, 0.9)',
-            padding: '0.22rem 0.45rem',
-            borderRadius: '8px',
-            border: isExecutiveRole && isAgentAppMode ? '1px solid rgba(16, 185, 129, 0.55)' : '1px solid rgba(56, 189, 248, 0.35)',
-            maxInlineSize: '100%'
-          }}>
-            {isExecutiveRole ? (
               <select
                 id="ceo-agent-view-switcher"
                 name="ceoAgentViewSwitcher"
                 aria-label="Cambiar vista entre CEO y Agentes"
                 value={!isAgentAppMode ? 'ceo_all' : `agent:${activeAgentEmailForApp}`}
                 onChange={e => handleCeoSwitcherChange(e.target.value)}
-                style={{
-                  background: 'transparent',
-                  color: isAgentAppMode ? '#34d399' : '#e2e8f0',
-                  border: 'none',
-                  fontSize: '0.75rem',
-                  fontWeight: '800',
-                  cursor: 'pointer',
-                  paddingBlock: '0.15rem',
-                  paddingInline: '0.2rem',
-                  maxInlineSize: '215px',
-                  textOverflow: 'ellipsis',
-                  outline: 'none'
-                }}
+                className="ia-panel-select"
               >
-                <option value="ceo_all" style={{ background: '#0f172a', color: '#38bdf8', fontWeight: '800' }}>
-                  👑 {currentUser.name?.split(' ')[0] || 'Alejandro'} (Vista CEO Empresa)
+                <option value="ceo_all">
+                  👑 {currentUser.name?.split(' ')[0] || 'CEO'} (Toda la Empresa)
                 </option>
-                <optgroup label="📱 Ver como Agente Comercial (Sus Leads y Tareas):" style={{ background: '#0f172a', color: '#94a3b8' }}>
+                <optgroup label="📱 Ver como Agente Comercial:">
                   {availableTeamAgents.map(agent => (
                     <option
                       key={agent.id || agent._id || agent.email}
                       value={`agent:${agent.email}`}
-                      style={{ background: '#0f172a', color: '#f8fafc' }}
                     >
-                      📱 {agent.name?.split(' ')[0] || agent.name} — {agent.name} ({agent.urgentCount} pend. · {agent.totalLeadsCount} leads)
+                      📱 {agent.name?.split(' ')[0] || agent.name} ({agent.urgentCount} pend. · {agent.totalLeadsCount} leads)
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="⚙️ Equipo Comercial:" style={{ background: '#0f172a', color: '#94a3b8' }}>
-                  <option value="manage_agents" style={{ background: '#0f172a', color: '#fbbf24' }}>
-                    ➕ Agregar / Configurar Agentes...
+                <optgroup label="⚙️ Equipo Comercial:">
+                  <option value="manage_agents">
+                    ➕ Configurar Agentes...
                   </option>
                 </optgroup>
               </select>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={() => newLeadDialogRef.current?.showModal()}
+            className="ia-panel-new-lead-btn"
+          >
+            + Nuevo Lead
+          </button>
+        </div>
+
+        {/* NAVEGACIÓN PRINCIPAL VERTICAL */}
+        <nav className="ia-panel-nav" aria-label="Secciones del Panel">
+          {!isAgentAppMode ? (
+            ceoNavItems.map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`ia-panel-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
+              >
+                <span className="ia-panel-nav-left">
+                  <span className="ia-panel-nav-icon">{tab.icon}</span>
+                  <span className="ia-panel-nav-label">{tab.label}</span>
+                </span>
+                {tab.count !== null && tab.count !== undefined && (
+                  <span className={`ia-panel-nav-badge ${tab.alert ? 'is-alert' : ''}`}>
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            ))
+          ) : (
+            [
+              {
+                id: 'pendientes',
+                icon: '⏰',
+                label: 'Pendientes y Eventos',
+                count: urgentPendingLeads.length + upcomingScheduledLeads.length,
+                alert: urgentPendingLeads.length > 0
+              },
+              {
+                id: 'tunel',
+                icon: '📊',
+                label: 'Túnel y Leads',
+                count: filteredSalesCalls.length
+              }
+            ].map(sub => (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab('agenda');
+                  setAgentAppTab(sub.id);
+                }}
+                className={`ia-panel-nav-item ${agentAppTab === sub.id ? 'is-active' : ''}`}
+              >
+                <span className="ia-panel-nav-left">
+                  <span className="ia-panel-nav-icon">{sub.icon}</span>
+                  <span className="ia-panel-nav-label">{sub.label}</span>
+                </span>
+                <span className={`ia-panel-nav-badge ${sub.alert ? 'is-alert' : ''}`}>
+                  {sub.count}
+                </span>
+              </button>
+            ))
+          )}
+        </nav>
+
+        {/* ACCIONES RÁPIDAS Y PERFIL EN PIE DEL SIDEBAR */}
+        <div className="ia-panel-sidebar-footer">
+          <div className="ia-panel-util-row">
+            {!isAgentAppMode ? (
+              <button
+                type="button"
+                onClick={handleCheckEmailsNow}
+                className="ia-panel-util-btn"
+              >
+                {loading ? '⏳...' : '📬 Revisar Emails'}
+              </button>
             ) : (
-              <span style={{ fontSize: '0.74rem', fontWeight: '700', color: '#e2e8f0' }}>
-                {currentUser.name?.split(' ')[0] || 'Agente'}
-              </span>
+              <button
+                type="button"
+                onClick={() => handleCeoSwitcherChange('ceo_all')}
+                className="ia-panel-util-btn"
+                style={{ display: isExecutiveRole ? 'inline-flex' : 'none' }}
+              >
+                👑 Vista CEO
+              </button>
             )}
             <button
               type="button"
+              onClick={fetchDashboard}
+              title="Sincronizar datos"
+              className="ia-panel-util-btn"
+              style={{ padding: '0.42rem 0.65rem' }}
+            >
+              {loading ? '⏳' : '🔄'}
+            </button>
+          </div>
+
+          <div className="ia-panel-user-card">
+            <div style={{ minWidth: 0 }}>
+              <div className="ia-panel-user-name">{currentUser.name || 'Equipo IA Condo'}</div>
+              <div className="ia-panel-user-role">{roleBadge.label}</div>
+            </div>
+            <button
+              type="button"
               onClick={() => handleLogout()}
-              style={{
-                padding: '0.18rem 0.45rem',
-                borderRadius: '6px',
-                background: 'rgba(239, 68, 68, 0.15)',
-                color: '#fca5a5',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                cursor: 'pointer',
-                fontSize: '0.68rem',
-                fontWeight: '700'
-              }}
+              className="ia-panel-logout-btn"
             >
               Salir
             </button>
           </div>
         </div>
-      </header>
+      </aside>
 
       {/* TOAST BANNER FLOTANTE SIEMPRE VISIBLE */}
       {syncMessage && (
@@ -2446,11 +2416,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           right: '16px',
           maxWidth: 'min(440px, calc(100vw - 32px))',
           zIndex: 99999,
-          background: syncMessage.includes('⚠️') ? 'linear-gradient(135deg, #b91c1c, #dc2626)' : 'linear-gradient(135deg, #059669, #0284c7)',
-          color: '#fff',
+          background: syncMessage.includes('⚠️')
+            ? 'linear-gradient(135deg, #b91c1c, #dc2626)'
+            : 'linear-gradient(135deg, #0b5d40, #0f766e)',
+          color: '#ffffff',
           padding: '0.75rem 1.1rem',
           borderRadius: '12px',
-          boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
+          boxShadow: '0 12px 30px rgba(15, 23, 42, 0.25)',
           border: '1px solid rgba(255,255,255,0.22)',
           textAlign: 'left',
           fontWeight: '700',
@@ -2461,165 +2433,178 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         </div>
       )}
 
-      {/* MAIN CONTAINER */}
-      <div
-        className="panel-main"
-        style={{
-          maxInlineSize: '1380px',
-          inlineSize: '100%',
-          margin: '0 auto',
-          padding: '0.85rem',
-          boxSizing: 'border-box',
-          overflowX: 'clip'
-        }}
-      >
-        {/* NAVIGATION TABS:
-            - MODO CEO: Ve TODAS las áreas de la empresa (Control CEO + CRM, Condominios y Teléfonos, Garitas, Equipo y Zonas, Agentes IA, Soporte, Chats en Vivo).
-            - MODO APP AGENTE COMERCIAL: App enfocada en sus Pendientes / Recordatorios, sus Próximos Eventos Programados y su Túnel de Ventas. */}
-        {!isAgentAppMode ? (
-          <div className="panel-tabs-bar">
-            {[
-              { id: 'agenda', label: `👑 Control CEO, Agenda y CRM (${salesCalls.length})` },
-              { id: 'condominios', label: `🏢 Condominios y Teléfonos${panelCondosCount !== null ? ` (${panelCondosCount})` : ''}` },
-              { id: 'garitas', label: `🛡️ Garitas${panelGaritasCount !== null ? ` (${panelGaritasCount})` : ''}` },
-              { id: 'usuarios', label: `👥 Equipo y Zonas (${users.length})` },
-              { id: 'ia', label: `🤖 Agentes IA (${catalogAiAgents.length})` },
-              { id: 'tutoriales', label: '🎥 Tutoriales' },
-              { id: 'soporte', label: `🛠️ Soporte (${supportTickets.length})` },
-              { id: 'chats', label: `💬 Chats en Vivo (${sessions.length})` }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                style={{
-                  padding: '0.5rem 0.85rem',
-                  borderRadius: '8px',
-                  border: activeTab === tab.id ? '1px solid #0ea5e9' : '1px solid rgba(148, 163, 184, 0.2)',
-                  background: activeTab === tab.id ? 'linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(37, 99, 235, 0.25))' : 'rgba(15, 23, 42, 0.7)',
-                  color: activeTab === tab.id ? '#fff' : '#94a3b8',
-                  fontWeight: activeTab === tab.id ? '800' : '600',
-                  fontSize: '0.78rem',
-                  cursor: 'pointer'
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.55rem',
-            marginBlockEnd: '1rem',
-            borderBlockEnd: '1px solid rgba(148, 163, 184, 0.15)',
-            paddingBlockEnd: '0.65rem'
-          }}>
-            {/* Barra de inspección cuando el CEO está viendo la pantalla de un Agente */}
-            {isExecutiveRole && (
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '0.5rem',
-                padding: '0.5rem 0.75rem',
-                borderRadius: '10px',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.35)'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.78rem', color: '#e2e8f0' }}>
-                  <span>👁️ <strong>Viendo App de Seguimiento como:</strong></span>
-                  <span style={{ color: '#34d399', fontWeight: '800' }}>
-                    {activeInspectedAgent?.name || activeAgentEmailForApp}
-                  </span>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
-                    ({urgentPendingLeads.length} pendientes · {upcomingScheduledLeads.length} eventos · {filteredSalesCalls.length} leads)
-                  </span>
+      {/* WORKSPACE PRINCIPAL DERECHO */}
+      <div className="ia-panel-main-wrap">
+        <main className="panel-main ia-panel-content">
+          {/* HERO BANNER VERDE BOSQUE / ESMERALDA (COHERENTE CON IA CONDO STUDIO) */}
+          {(isAgentAppMode || activeTab !== 'ia') && (
+            <section className="ia-panel-hero">
+              <div className="ia-panel-hero-top">
+                <div style={{ minWidth: 0, flex: '1 1 320px' }}>
+                  <h1 className="ia-panel-hero-title">{currentHeroMeta.title}</h1>
+                  <div className="ia-panel-hero-pill">
+                    <span className="ia-panel-status-dot" />
+                    <span>{currentHeroMeta.pill}</span>
+                  </div>
+                  <p className="ia-panel-hero-desc">{currentHeroMeta.desc}</p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  {availableTeamAgents.map(u => {
-                    const active = String(activeAgentEmailForApp).toLowerCase() === String(u.email).toLowerCase();
-                    return (
-                      <button
-                        key={u.id || u._id || u.email}
-                        type="button"
-                        onClick={() => handleCeoSwitcherChange(`agent:${u.email}`)}
-                        style={{
-                          padding: '0.24rem 0.6rem',
-                          borderRadius: '999px',
-                          border: active ? '1px solid #10b981' : '1px solid rgba(148,163,184,0.25)',
-                          background: active ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.8)',
-                          color: active ? '#fff' : '#cbd5e1',
-                          fontSize: '0.72rem',
-                          fontWeight: '700',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        📱 {u.name.split(' ')[0]} ({u.urgentCount})
-                      </button>
-                    );
-                  })}
+                <div className="ia-panel-hero-actions">
                   <button
                     type="button"
-                    onClick={() => handleCeoSwitcherChange('ceo_all')}
-                    style={{
-                      padding: '0.24rem 0.65rem',
-                      borderRadius: '999px',
-                      border: '1px solid rgba(56, 189, 248, 0.45)',
-                      background: 'rgba(14, 165, 233, 0.2)',
-                      color: '#38bdf8',
-                      fontSize: '0.72rem',
-                      fontWeight: '800',
-                      cursor: 'pointer'
-                    }}
+                    onClick={() => newLeadDialogRef.current?.showModal()}
+                    className="ia-panel-btn-white"
                   >
-                    👑 Volver a Vista CEO
+                    ➕ Nuevo Lead
+                  </button>
+                  {!isAgentAppMode && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('ia')}
+                      className="ia-panel-btn-glass"
+                    >
+                      🤖 Abrir IA Studio
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowWaReconnectModal(true)}
+                    className="ia-panel-btn-glass"
+                  >
+                    📲 {isWaConnected ? 'WhatsApp Conectado' : 'Reconectar WhatsApp'}
                   </button>
                 </div>
               </div>
-            )}
+            </section>
+          )}
 
-            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-              {[
-                {
-                  id: 'pendientes',
-                  label: `⏰ Mis Pendientes y Eventos (${urgentPendingLeads.length + upcomingScheduledLeads.length})`
-                },
-                {
-                  id: 'tunel',
-                  label: `📊 Mi Túnel de Ventas y Leads (${filteredSalesCalls.length})`
-                }
-              ].map(sub => (
+          {/* BARRA DE INSPECCIÓN CUANDO EL CEO REVISA LA APP DE UN AGENTE */}
+          {isAgentAppMode && isExecutiveRole && (
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.55rem',
+              padding: '0.72rem 0.95rem',
+              borderRadius: '14px',
+              background: '#ffffff',
+              border: '1px solid #bbf7d0',
+              boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.8rem', color: '#0f172a' }}>
+                <span>👁️ <strong>Viendo App de Seguimiento como:</strong></span>
+                <span style={{ color: '#065f46', fontWeight: '800', background: '#ecfdf5', padding: '0.12rem 0.5rem', borderRadius: '999px' }}>
+                  {activeInspectedAgent?.name || activeAgentEmailForApp}
+                </span>
+                <span style={{ fontSize: '0.74rem', color: '#52616b' }}>
+                  ({urgentPendingLeads.length} pendientes · {upcomingScheduledLeads.length} eventos · {filteredSalesCalls.length} leads)
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                {availableTeamAgents.map(u => {
+                  const active = String(activeAgentEmailForApp).toLowerCase() === String(u.email).toLowerCase();
+                  return (
+                    <button
+                      key={u.id || u._id || u.email}
+                      type="button"
+                      onClick={() => handleCeoSwitcherChange(`agent:${u.email}`)}
+                      style={{
+                        padding: '0.28rem 0.65rem',
+                        borderRadius: '999px',
+                        border: active ? '1px solid #0f766e' : '1px solid #d5e2dd',
+                        background: active ? '#ecfdf5' : '#f8faf9',
+                        color: active ? '#065f46' : '#52616b',
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      📱 {u.name.split(' ')[0]} ({u.urgentCount})
+                    </button>
+                  );
+                })}
                 <button
-                  key={sub.id}
                   type="button"
-                  onClick={() => {
-                    setActiveTab('agenda');
-                    setAgentAppTab(sub.id);
-                  }}
+                  onClick={() => handleCeoSwitcherChange('ceo_all')}
                   style={{
-                    padding: '0.52rem 0.9rem',
-                    borderRadius: '10px',
-                    border: agentAppTab === sub.id ? '1px solid #10b981' : '1px solid rgba(148, 163, 184, 0.2)',
-                    background:
-                      agentAppTab === sub.id
-                        ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(14, 165, 233, 0.25))'
-                        : 'rgba(15, 23, 42, 0.75)',
-                    color: agentAppTab === sub.id ? '#fff' : '#94a3b8',
+                    padding: '0.28rem 0.7rem',
+                    borderRadius: '999px',
+                    border: '1px solid #0f766e',
+                    background: '#0f766e',
+                    color: '#ffffff',
+                    fontSize: '0.72rem',
                     fontWeight: '800',
-                    fontSize: '0.79rem',
                     cursor: 'pointer'
                   }}
                 >
-                  {sub.label}
+                  👑 Volver a Vista CEO
                 </button>
-              ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {/* 4 TARJETAS KPI ESTILO IA CONDO STUDIO EN VISTA CEO PRINCIPAL */}
+          {!isAgentAppMode && activeTab === 'agenda' && (
+            <div className="ia-panel-kpi-grid">
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">CONVERSACIONES</span>
+                  <span>💬</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{sessions.length}</span>
+                  <span className="ia-panel-kpi-unit">en WhatsApp</span>
+                </div>
+                <button type="button" onClick={() => setActiveTab('chats')} className="ia-panel-kpi-link">
+                  Abrir bandeja →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">LEADS Y AGENDA CRM</span>
+                  <span>📅</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{salesCalls.length}</span>
+                  <span className="ia-panel-kpi-unit">prospectos activos</span>
+                </div>
+                <button type="button" onClick={() => newLeadDialogRef.current?.showModal()} className="ia-panel-kpi-link">
+                  Registrar lead →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">PENDIENTES Y SOPORTE</span>
+                  <span>⚠️</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{urgentPendingLeads.length + supportTickets.filter(t => t.status !== 'resuelto').length}</span>
+                  <span className="ia-panel-kpi-unit">por atender</span>
+                </div>
+                <button type="button" onClick={() => setActiveTab('soporte')} className="ia-panel-kpi-link is-amber">
+                  Atender ahora →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">CONDOMINIOS Y GARITAS</span>
+                  <span>🏢</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{panelCondosCount ?? '—'}</span>
+                  <span className="ia-panel-kpi-unit">{panelGaritasCount !== null ? `· ${panelGaritasCount} garitas` : 'comunidades'}</span>
+                </div>
+                <button type="button" onClick={() => setActiveTab('condominios')} className="ia-panel-kpi-link">
+                  Gestionar comunidades →
+                </button>
+              </div>
+            </div>
+          )}
 
         {/* ===================================================================
             TAB 1: PANEL CEO (TODA LA EMPRESA) O APP DE SEGUIMIENTO DE AGENTE COMERCIAL
@@ -2666,7 +2651,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                 return (
                   <div key={callId} style={{
-                    background: 'rgba(15, 23, 42, 0.96)',
+                    background: '#ffffff',
                     border: '2px solid #0ea5e9',
                     borderRadius: '14px',
                     padding: '1rem',
@@ -2702,8 +2687,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             borderRadius: '999px',
                             fontSize: '0.7rem',
                             fontWeight: '800',
-                            background: isNeighborBridge ? 'rgba(56, 189, 248, 0.18)' : 'rgba(16, 185, 129, 0.18)',
-                            color: isNeighborBridge ? '#7dd3fc' : '#34d399'
+                            background: isNeighborBridge ? '#f0f9ff' : '#ecfdf5',
+                            color: isNeighborBridge ? '#0369a1' : '#065f46'
                           }}>
                             {isNeighborBridge ? '🏡 Vecino • Puente a Junta' : '🏛️ Junta Directiva / Admin'}
                           </span>
@@ -2712,24 +2697,24 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               {trialInfo.badge}
                             </span>
                           )}
-                          <span style={{ padding: '0.18rem 0.55rem', borderRadius: '999px', fontSize: '0.7rem', fontWeight: '700', background: 'rgba(56, 189, 248, 0.14)', color: '#38bdf8' }}>
+                          <span style={{ padding: '0.18rem 0.55rem', borderRadius: '999px', fontSize: '0.7rem', fontWeight: '700', background: '#ecfdf5', color: '#0f766e' }}>
                             {zoneBadgeLabel}
                           </span>
                         </div>
-                        <h3 style={{ fontSize: '1.08rem', fontWeight: '800', margin: 0, color: '#fff', overflowWrap: 'anywhere' }}>
+                        <h3 style={{ fontSize: '1.08rem', fontWeight: '800', margin: 0, color: '#0f172a', overflowWrap: 'anywhere' }}>
                           🏢 {call.condoName || 'Condominio'} — {formattedUnitsHeader}
                         </h3>
-                        <div style={{ fontSize: '0.82rem', color: '#38bdf8', fontWeight: '600', marginBlockStart: '0.2rem', overflowWrap: 'anywhere' }}>
+                        <div style={{ fontSize: '0.82rem', color: '#0f766e', fontWeight: '600', marginBlockStart: '0.2rem', overflowWrap: 'anywhere' }}>
                           👤 {clientName} • 📞 {cleanPhone ? `+${cleanPhone}` : 'Sin teléfono'} {call.email ? `• ✉️ ${call.email}` : ''} • 📍 {call.city || 'Venezuela'}
                         </div>
                         {(call.priorityPillar || reservableAreas) && (
-                          <div style={{ fontSize: '0.76rem', color: '#cbd5e1', marginBlockStart: '0.18rem', overflowWrap: 'anywhere' }}>
+                          <div style={{ fontSize: '0.76rem', color: '#334155', marginBlockStart: '0.18rem', overflowWrap: 'anywhere' }}>
                             {call.priorityPillar ? `🎯 Dolor/Prioridad IA: ${call.priorityPillar}` : ''}
                             {call.priorityPillar && reservableAreas ? ' • ' : ''}
                             {reservableAreas ? `🏊 Áreas reservables: ${reservableAreas}` : ''}
                           </div>
                         )}
-                        <div style={{ fontSize: '0.78rem', color: '#fbbf24', marginBlockStart: '0.2rem', fontWeight: '700', overflowWrap: 'anywhere' }}>
+                        <div style={{ fontSize: '0.78rem', color: '#b45309', marginBlockStart: '0.2rem', fontWeight: '700', overflowWrap: 'anywhere' }}>
                           ⏰ Programado: {timeLabel} {call.nextTask ? `• 📌 ${call.nextTask.replace(/\(https?:\/\/[^)]+\)/g, '')}` : ''}
                         </div>
                       </div>
@@ -2740,9 +2725,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         style={{
                           padding: '0.35rem 0.7rem',
                           borderRadius: '8px',
-                          background: 'rgba(239, 68, 68, 0.16)',
-                          color: '#fca5a5',
-                          border: '1px solid rgba(239, 68, 68, 0.35)',
+                          background: '#fef2f2',
+                          color: '#b91c1c',
+                          border: '1px solid #fecaca',
                           fontSize: '0.74rem',
                           fontWeight: '800',
                           cursor: 'pointer'
@@ -2761,8 +2746,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           inlineSize: '100%',
                           padding: '0.68rem 0.9rem',
                           borderRadius: '10px',
-                          border: '1px solid rgba(16, 185, 129, 0.55)',
-                          background: 'linear-gradient(90deg, rgba(16, 185, 129, 0.25) 0%, rgba(14, 165, 233, 0.28) 100%)',
+                          border: '1px solid #a7f3d0',
+                          background: 'linear-gradient(90deg, #ecfdf5 0%, #f0fdfa 100%)',
                           color: '#ecfdf5',
                           fontWeight: '800',
                           fontSize: '0.8rem',
@@ -2788,8 +2773,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         style={{
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          border: '1px solid rgba(56, 189, 248, 0.5)',
-                          background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
+                          border: '1px solid #a7f3d0',
+                          background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)',
                           color: '#fff',
                           fontWeight: '800',
                           fontSize: '0.76rem',
@@ -2838,8 +2823,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           textAlign: 'center',
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          background: 'rgba(192, 132, 252, 0.22)',
-                          color: '#e9d5ff',
+                          background: '#f5f3ff',
+                          color: '#6d28d9',
                           border: '1px solid rgba(192, 132, 252, 0.5)',
                           textDecoration: 'none',
                           fontWeight: '800',
@@ -2872,7 +2857,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           textAlign: 'center',
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          background: 'rgba(45, 212, 191, 0.18)',
+                          background: '#f0fdfa',
                           color: '#5eead4',
                           border: '1px solid rgba(45, 212, 191, 0.48)',
                           textDecoration: 'none',
@@ -2903,9 +2888,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           textAlign: 'center',
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          background: 'rgba(16, 185, 129, 0.2)',
-                          color: '#6ee7b7',
-                          border: '1px solid rgba(16, 185, 129, 0.5)',
+                          background: '#ecfdf5',
+                          color: '#065f46',
+                          border: '1px solid #a7f3d0',
                           textDecoration: 'none',
                           fontWeight: '800',
                           fontSize: '0.75rem'
@@ -2920,9 +2905,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         style={{
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          border: '1px solid rgba(239, 68, 68, 0.5)',
-                          background: 'rgba(239, 68, 68, 0.16)',
-                          color: '#fca5a5',
+                          border: '1px solid #fecaca',
+                          background: '#fef2f2',
+                          color: '#b91c1c',
                           fontWeight: '800',
                           fontSize: '0.75rem',
                           cursor: 'pointer',
@@ -2938,9 +2923,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         style={{
                           padding: '0.65rem 0.55rem',
                           borderRadius: '10px',
-                          border: '1px solid rgba(245, 158, 11, 0.55)',
-                          background: 'rgba(245, 158, 11, 0.2)',
-                          color: '#fde68a',
+                          border: '1px solid #fde68a',
+                          background: '#fffbeb',
+                          color: '#b45309',
                           fontWeight: '800',
                           fontSize: '0.76rem',
                           cursor: 'pointer',
@@ -2955,13 +2940,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     <div style={{
                       padding: '0.8rem',
                       borderRadius: '12px',
-                      background: 'rgba(6, 13, 24, 0.85)',
+                      background: '#f8faf9',
                       border: '1px solid rgba(192, 132, 252, 0.3)',
                       display: 'grid',
                       gap: '0.65rem'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                        <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#e9d5ff' }}>
+                        <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#6d28d9' }}>
                           🚀 Termómetro de Instalación y Conversión a Plan IA Premium ({adoptionCount}/4 Anclas IA activadas)
                         </div>
                         {!trialInfo ? (
@@ -2987,7 +2972,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               padding: '0.32rem 0.7rem',
                               borderRadius: '8px',
                               border: '1px solid rgba(192, 132, 252, 0.55)',
-                              background: 'rgba(168, 85, 247, 0.22)',
+                              background: '#f5f3ff',
                               color: '#f3e8ff',
                               fontSize: '0.72rem',
                               fontWeight: '800',
@@ -3014,7 +2999,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             inlineSize: '100%',
                             blockSize: '8px',
                             borderRadius: '999px',
-                            background: 'rgba(30, 41, 59, 0.9)',
+                            background: '#f1f5f3',
                             overflow: 'hidden'
                           }}
                         >
@@ -3067,9 +3052,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               style={{
                                 padding: '0.42rem 0.55rem',
                                 borderRadius: '8px',
-                                border: checked ? '1px solid rgba(16, 185, 129, 0.55)' : '1px solid rgba(148, 163, 184, 0.22)',
-                                background: checked ? 'rgba(16, 185, 129, 0.16)' : 'rgba(15, 23, 42, 0.8)',
-                                color: checked ? '#6ee7b7' : '#94a3b8',
+                                border: checked ? '1px solid rgba(16, 185, 129, 0.55)' : '1px solid #d5e2dd',
+                                background: checked ? '#ecfdf5' : '#f8faf9',
+                                color: checked ? '#065f46' : '#52616b',
                                 fontSize: '0.72rem',
                                 fontWeight: '700',
                                 cursor: 'pointer',
@@ -3090,15 +3075,15 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     {/* Resumen puntual del caso */}
                     <div style={{
                       padding: '0.7rem 0.85rem',
-                      background: 'rgba(6, 13, 24, 0.75)',
+                      background: '#f8faf9',
                       borderRadius: '10px',
                       borderInlineStart: '3px solid #0ea5e9',
                       fontSize: '0.8rem',
-                      color: '#e2e8f0',
+                      color: '#0f172a',
                       lineHeight: 1.45,
                       overflowWrap: 'anywhere'
                     }}>
-                      <strong style={{ color: '#38bdf8' }}>📋 Resumen Consultivo:</strong> {summary}
+                      <strong style={{ color: '#0f766e' }}>📋 Resumen Consultivo:</strong> {summary}
                     </div>
 
                     {/* Selectores rápidos: Etapa del Túnel, Rol Comunidad, Plan Objetivo, MRR, Agente y Acceso */}
@@ -3108,7 +3093,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       gap: '0.55rem'
                     }}>
                       <div>
-                        <label htmlFor={`status-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                        <label htmlFor={`status-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                           Etapa en el Túnel de Conversión
                         </label>
                         <select
@@ -3123,7 +3108,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               text: `Cambio de etapa a: ${CALL_STATUS_LABELS[e.target.value]?.label || e.target.value}`
                             }
                           })}
-                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.76rem' }}
+                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#ffffff', color: '#0f172a', border: '1px solid #d5e2dd', fontSize: '0.76rem' }}
                         >
                           <option value="pendiente">1. Lead / Diagnóstico Sofía</option>
                           <option value="visita_demo">2. Demo Personalizado / Puente Junta</option>
@@ -3137,7 +3122,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       </div>
 
                       <div>
-                        <label htmlFor={`role-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                        <label htmlFor={`role-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                           Rol en la Comunidad
                         </label>
                         <select
@@ -3150,7 +3135,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               wantsBoardReferral: e.target.value === 'vecino'
                             })
                           }
-                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#7dd3fc', border: '1px solid rgba(56,189,248,0.3)', fontSize: '0.76rem', fontWeight: '600' }}
+                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#ffffff', color: '#0f766e', border: '1px solid #a7f3d0', fontSize: '0.76rem', fontWeight: '600' }}
                         >
                           <option value="junta">🏛️ Junta Directiva / Admin</option>
                           <option value="vecino">🏡 Vecino (Puente a Junta)</option>
@@ -3158,7 +3143,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       </div>
 
                       <div>
-                        <label htmlFor={`plan-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                        <label htmlFor={`plan-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                           Plan Premium Objetivo
                         </label>
                         <select
@@ -3176,7 +3161,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               : 'pro'
                           }
                           onChange={e => handleUpdateCall(callId, { targetPlan: e.target.value })}
-                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#c084fc', border: '1px solid rgba(192,132,252,0.35)', fontSize: '0.75rem', fontWeight: '600' }}
+                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#ffffff', color: '#6d28d9', border: '1px solid rgba(192,132,252,0.35)', fontSize: '0.75rem', fontWeight: '600' }}
                         >
                           {PREMIUM_PLAN_OPTIONS.map(p => (
                             <option key={p.id} value={p.id}>{p.label}</option>
@@ -3185,7 +3170,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       </div>
 
                       <div>
-                        <label htmlFor={`mrr-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                        <label htmlFor={`mrr-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                           MRR Plan ($ USD/mes)
                         </label>
                         <div style={{ display: 'flex', gap: '0.3rem' }}>
@@ -3197,7 +3182,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             placeholder="Ej. 45"
                             value={currentMrrDraft}
                             onChange={e => setMrrDraftByLead({ ...mrrDraftByLead, [callId]: e.target.value })}
-                            style={{ flex: 1, minInlineSize: 0, padding: '0.43rem 0.5rem', borderRadius: '8px', background: '#0f172a', color: '#34d399', border: '1px solid rgba(16,185,129,0.35)', fontSize: '0.78rem', fontWeight: '700' }}
+                            style={{ flex: 1, minInlineSize: 0, padding: '0.43rem 0.5rem', borderRadius: '8px', background: '#ffffff', color: '#065f46', border: '1px solid #a7f3d0', fontSize: '0.78rem', fontWeight: '700' }}
                           />
                           <button
                             type="button"
@@ -3208,7 +3193,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                 `💰 MRR actualizado a $${Number(currentMrrDraft) || 0} USD/mes`
                               )
                             }
-                            style={{ padding: '0.42rem 0.6rem', borderRadius: '8px', background: 'rgba(16,185,129,0.2)', color: '#34d399', border: '1px solid rgba(16,185,129,0.4)', fontSize: '0.74rem', fontWeight: '800', cursor: 'pointer' }}
+                            style={{ padding: '0.42rem 0.6rem', borderRadius: '8px', background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontSize: '0.74rem', fontWeight: '800', cursor: 'pointer' }}
                           >
                             💾
                           </button>
@@ -3217,7 +3202,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                       {isExecutiveRole && (
                         <div>
-                          <label htmlFor={`agent-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                          <label htmlFor={`agent-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                             Agente Asignado
                           </label>
                           <select
@@ -3238,7 +3223,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                 }
                               });
                             }}
-                            style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.76rem' }}
+                            style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#ffffff', color: '#0f172a', border: '1px solid #d5e2dd', fontSize: '0.76rem' }}
                           >
                             {users.map(u => (
                               <option key={u.id || u._id || u.email} value={u.email}>
@@ -3250,7 +3235,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       )}
 
                       <div>
-                        <label htmlFor={`access-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#94a3b8', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
+                        <label htmlFor={`access-${callId}`} style={{ display: 'block', fontSize: '0.7rem', color: '#52616b', marginBlockEnd: '0.2rem', fontWeight: '600' }}>
                           Control de Acceso (Demo)
                         </label>
                         <select
@@ -3258,7 +3243,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           name="hasAccessControl"
                           value={call.hasAccessControl || 'Sí (Portón / Garita)'}
                           onChange={e => handleUpdateCall(callId, { hasAccessControl: e.target.value })}
-                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#0f172a', color: '#4ade80', border: '1px solid rgba(74, 222, 128, 0.35)', fontSize: '0.76rem', fontWeight: '600' }}
+                          style={{ inlineSize: '100%', padding: '0.45rem', borderRadius: '8px', background: '#ffffff', color: '#065f46', border: '1px solid rgba(74, 222, 128, 0.35)', fontSize: '0.76rem', fontWeight: '600' }}
                         >
                           <option value="Sí (Portón / Garita)">✅ Con Portón / Garita</option>
                           <option value="No">❌ Sin Control de Acceso</option>
@@ -3268,22 +3253,22 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                     {/* Historial y Transcripciones desplegable para no saturar la pantalla */}
                     <details style={{
-                      background: 'rgba(6, 13, 24, 0.75)',
+                      background: '#f8faf9',
                       borderRadius: '10px',
-                      border: '1px solid rgba(148, 163, 184, 0.18)',
+                      border: '1px solid #d5e2dd',
                       padding: '0.6rem 0.8rem'
                     }}>
-                      <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8' }}>
+                      <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: '700', color: '#52616b' }}>
                         🕒 Ver Bitácora, Transcripciones IA y Opciones ({logs.length + transcripts.length})
                       </summary>
                       <div style={{ marginBlockStart: '0.65rem', display: 'grid', gap: '0.6rem' }}>
                         {transcripts.length > 0 && (
-                          <div style={{ display: 'grid', gap: '0.4rem', padding: '0.6rem', background: 'rgba(88, 28, 135, 0.18)', borderRadius: '8px' }}>
-                            <div style={{ fontSize: '0.72rem', fontWeight: '800', color: '#e9d5ff' }}>
+                          <div style={{ display: 'grid', gap: '0.4rem', padding: '0.6rem', background: '#f5f3ff', borderRadius: '8px' }}>
+                            <div style={{ fontSize: '0.72rem', fontWeight: '800', color: '#6d28d9' }}>
                               🎙️ Resúmenes de Llamadas ({transcripts.length}):
                             </div>
                             {transcripts.slice().reverse().map((tr, idx) => (
-                              <div key={tr.id || idx} style={{ fontSize: '0.74rem', color: '#f8fafc', overflowWrap: 'anywhere' }}>
+                              <div key={tr.id || idx} style={{ fontSize: '0.74rem', color: '#0f172a', overflowWrap: 'anywhere' }}>
                                 <strong>{tr.agentName || tr.actor || 'Agente'}:</strong> {tr.aiSummary || tr.summary || tr.transcript}
                               </div>
                             ))}
@@ -3292,9 +3277,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                         <div style={{ maxBlockSize: '150px', overflowY: 'auto', display: 'grid', gap: '0.35rem' }}>
                           {logs.slice().reverse().map((entry, idx) => (
-                            <div key={idx} style={{ fontSize: '0.73rem', paddingBlockEnd: '0.3rem', borderBlockEnd: '1px dashed rgba(148,163,184,0.12)', overflowWrap: 'anywhere' }}>
-                              <span style={{ color: '#38bdf8', fontWeight: '700' }}>{entry.author || entry.actor || 'IA Condo'}: </span>
-                              <span style={{ color: '#cbd5e1' }}>{entry.text}</span>
+                            <div key={idx} style={{ fontSize: '0.73rem', paddingBlockEnd: '0.3rem', borderBlockEnd: '1px dashed #d5e2dd', overflowWrap: 'anywhere' }}>
+                              <span style={{ color: '#0f766e', fontWeight: '700' }}>{entry.author || entry.actor || 'IA Condo'}: </span>
+                              <span style={{ color: '#334155' }}>{entry.text}</span>
                             </div>
                           ))}
                         </div>
@@ -3304,7 +3289,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             href={personalizedDemoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            style={{ color: '#c084fc', fontSize: '0.74rem', fontWeight: '700', textDecoration: 'underline' }}
+                            style={{ color: '#6d28d9', fontSize: '0.74rem', fontWeight: '700', textDecoration: 'underline' }}
                           >
                             🎮 Probar Demo de {call.condoName || 'este Condominio'} ↗
                           </a>
@@ -3315,9 +3300,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               style={{
                                 padding: '0.35rem 0.7rem',
                                 borderRadius: '6px',
-                                background: 'rgba(239, 68, 68, 0.12)',
-                                color: '#fca5a5',
-                                border: '1px solid rgba(239, 68, 68, 0.3)',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                border: '1px solid #fecaca',
                                 fontWeight: '700',
                                 fontSize: '0.72rem',
                                 cursor: 'pointer'
@@ -3352,8 +3337,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
               return (
                 <div style={{
-                  background: 'rgba(15, 23, 42, 0.88)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: '#ffffff',
+                  border: '1px solid #a7f3d0',
                   borderRadius: '14px',
                   padding: '0.85rem',
                   display: 'flex',
@@ -3368,59 +3353,59 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))',
                     gap: '0.5rem'
                   }}>
-                    <div style={{ background: 'rgba(6, 13, 24, 0.85)', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(245, 158, 11, 0.28)' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#fbbf24', fontWeight: '800' }}>📥 CAPTACIÓN Y DEMOS</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff' }}>{captacionCount}</div>
-                      <div style={{ fontSize: '0.67rem', color: '#94a3b8' }}>de {salesCalls.length} leads totales</div>
+                    <div style={{ background: '#f8faf9', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#b45309', fontWeight: '800' }}>📥 CAPTACIÓN Y DEMOS</div>
+                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#0f172a' }}>{captacionCount}</div>
+                      <div style={{ fontSize: '0.67rem', color: '#52616b' }}>de {salesCalls.length} leads totales</div>
                     </div>
 
-                    <div style={{ background: 'rgba(45, 212, 191, 0.1)', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(45, 212, 191, 0.35)' }}>
+                    <div style={{ background: '#f0fdfa', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(45, 212, 191, 0.35)' }}>
                       <div style={{ fontSize: '0.66rem', color: '#5eead4', fontWeight: '800' }}>🤖 POR INSTALAR (CARGA IA)</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#2dd4bf' }}>{porInstalarCount}</div>
-                      <div style={{ fontSize: '0.67rem', color: '#94a3b8' }}>Subiendo Excels / Alta Gratis</div>
+                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#0f766e' }}>{porInstalarCount}</div>
+                      <div style={{ fontSize: '0.67rem', color: '#52616b' }}>Subiendo Excels / Alta Gratis</div>
                     </div>
 
-                    <div style={{ background: 'rgba(192, 132, 252, 0.12)', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(192, 132, 252, 0.35)' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#e9d5ff', fontWeight: '800' }}>🎁 EN PRUEBA 30D IA</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#c084fc' }}>{enPruebaLeads.length}</div>
-                      <div style={{ fontSize: '0.67rem', color: expiringSoonCount > 0 ? '#fca5a5' : '#94a3b8', fontWeight: expiringSoonCount > 0 ? '700' : '500' }}>
+                    <div style={{ background: '#f5f3ff', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(192, 132, 252, 0.35)' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#6d28d9', fontWeight: '800' }}>🎁 EN PRUEBA 30D IA</div>
+                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#6d28d9' }}>{enPruebaLeads.length}</div>
+                      <div style={{ fontSize: '0.67rem', color: expiringSoonCount > 0 ? '#b91c1c' : '#52616b', fontWeight: expiringSoonCount > 0 ? '700' : '500' }}>
                         {expiringSoonCount > 0 ? `🔥 ${expiringSoonCount} por cerrar (<=7d)` : 'Reloj 30 días activo'}
                       </div>
                     </div>
 
-                    <div style={{ background: 'rgba(96, 165, 250, 0.12)', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(96, 165, 250, 0.32)' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#93c5fd', fontWeight: '800' }}>🌱 PLAN GRATIS (UPSELL)</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#60a5fa' }}>{planGratisCount}</div>
-                      <div style={{ fontSize: '0.67rem', color: '#94a3b8' }}>Instalados $0 • Reactivar IA</div>
+                    <div style={{ background: '#eff6ff', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(96, 165, 250, 0.32)' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#1d4ed8', fontWeight: '800' }}>🌱 PLAN GRATIS (UPSELL)</div>
+                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#1d4ed8' }}>{planGratisCount}</div>
+                      <div style={{ fontSize: '0.67rem', color: '#52616b' }}>Instalados $0 • Reactivar IA</div>
                     </div>
 
-                    <div style={{ background: 'rgba(16, 185, 129, 0.14)', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.4)' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#6ee7b7', fontWeight: '800' }}>💎 PREMIUM PAGADOS</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#34d399' }}>{premiumPagadosLeads.length}</div>
+                    <div style={{ background: '#ecfdf5', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#065f46', fontWeight: '800' }}>💎 PREMIUM PAGADOS</div>
+                      <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#065f46' }}>{premiumPagadosLeads.length}</div>
                       <div style={{ fontSize: '0.67rem', color: '#a7f3d0' }}>
                         {totalInstalledCount > 0 ? `${paidConvPct}% de ${totalInstalledCount} instalados` : 'Meta: convertir pruebas 30d'}
                       </div>
                     </div>
 
-                    <div style={{ background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16))', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(56, 189, 248, 0.4)' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#38bdf8', fontWeight: '800' }}>💰 MRR SUSCRIPCIONES IA</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#4ade80' }}>${activeMrrUsd}/mes</div>
+                    <div style={{ background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16))', padding: '0.6rem 0.75rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#0f766e', fontWeight: '800' }}>💰 MRR SUSCRIPCIONES IA</div>
+                      <div style={{ fontSize: '1.15rem', fontWeight: '800', color: '#065f46' }}>${activeMrrUsd}/mes</div>
                       <div style={{ fontSize: '0.67rem', color: '#bae6fd' }}>+${trialPipelineMrrUsd}/mes en prueba/cierre</div>
                     </div>
                   </div>
 
                   {/* Filtros de Agente, Zona y Búsqueda para el CEO */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: '700' }}>Filtrar por Agente:</span>
+                    <span style={{ fontSize: '0.74rem', color: '#52616b', fontWeight: '700' }}>Filtrar por Agente:</span>
                     <button
                       type="button"
                       onClick={() => setAgentFilter('todos')}
                       style={{
                         padding: '0.3rem 0.65rem',
                         borderRadius: '999px',
-                        border: agentFilter === 'todos' ? '1px solid #0ea5e9' : '1px solid rgba(148,163,184,0.25)',
-                        background: agentFilter === 'todos' ? 'rgba(14, 165, 233, 0.22)' : 'rgba(6, 13, 24, 0.7)',
-                        color: agentFilter === 'todos' ? '#fff' : '#cbd5e1',
+                        border: agentFilter === 'todos' ? '1px solid #0ea5e9' : '1px solid #d5e2dd',
+                        background: agentFilter === 'todos' ? '#ecfdf5' : '#ffffff',
+                        color: agentFilter === 'todos' ? '#065f46' : '#52616b',
                         fontSize: '0.73rem',
                         fontWeight: '700',
                         cursor: 'pointer'
@@ -3439,9 +3424,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           style={{
                             padding: '0.3rem 0.65rem',
                             borderRadius: '999px',
-                            border: isFiltered ? '1px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.2)',
-                            background: isFiltered ? 'rgba(56, 189, 248, 0.2)' : 'rgba(6, 13, 24, 0.7)',
-                            color: isFiltered ? '#fff' : '#cbd5e1',
+                            border: isFiltered ? '1px solid #38bdf8' : '1px solid #d5e2dd',
+                            background: isFiltered ? '#ecfdf5' : '#ffffff',
+                            color: isFiltered ? '#065f46' : '#52616b',
                             fontSize: '0.73rem',
                             fontWeight: '700',
                             cursor: 'pointer'
@@ -3465,9 +3450,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         minInlineSize: 0,
                         padding: '0.42rem 0.7rem',
                         borderRadius: '8px',
-                        background: '#0f172a',
-                        color: '#fff',
-                        border: '1px solid rgba(148, 163, 184, 0.3)',
+                        background: '#ffffff',
+                        color: '#0f172a',
+                        border: '1px solid #d5e2dd',
                         fontSize: '0.78rem'
                       }}
                     />
@@ -3481,9 +3466,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         minInlineSize: 0,
                         padding: '0.42rem 0.65rem',
                         borderRadius: '8px',
-                        background: '#0f172a',
-                        color: '#38bdf8',
-                        border: '1px solid rgba(56, 189, 248, 0.35)',
+                        background: '#ffffff',
+                        color: '#0f766e',
+                        border: '1px solid #a7f3d0',
                         fontSize: '0.76rem',
                         fontWeight: '700'
                       }}
@@ -3508,8 +3493,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               }}>
                 {/* COLUMNA A: URGENCIAS DE CONVERSIÓN (PRUEBAS 30D POR VENCER, CARGA IA PENDIENTE, PUENTE A JUNTA Y NO CONTESTADOS) */}
                 <div style={{
-                  background: 'rgba(15, 23, 42, 0.92)',
-                  border: urgentPendingLeads.length > 0 ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid rgba(148, 163, 184, 0.2)',
+                  background: '#ffffff',
+                  border: urgentPendingLeads.length > 0 ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid #d5e2dd',
                   borderRadius: '14px',
                   padding: '0.9rem',
                   display: 'flex',
@@ -3519,18 +3504,18 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', borderBlockEnd: '1px solid rgba(245, 158, 11, 0.25)', paddingBlockEnd: '0.45rem' }}>
                     <div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#fbbf24' }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#b45309' }}>
                         🔥 Prioridades Hoy: Instalar Gratis y Cerrar Planes Premium
                       </div>
-                      <div style={{ fontSize: '0.71rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '0.71rem', color: '#52616b' }}>
                         Prioriza pruebas de 30 días por vencer (&lt;=7d), cargas con IA pendientes, puentes a Junta y reintentos.
                       </div>
                     </div>
                     <span style={{
                       padding: '0.2rem 0.6rem',
                       borderRadius: '999px',
-                      background: urgentPendingLeads.length > 0 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(74, 222, 128, 0.18)',
-                      color: urgentPendingLeads.length > 0 ? '#fca5a5' : '#4ade80',
+                      background: urgentPendingLeads.length > 0 ? '#fef2f2' : '#ecfdf5',
+                      color: urgentPendingLeads.length > 0 ? '#b91c1c' : '#065f46',
                       fontSize: '0.78rem',
                       fontWeight: '800'
                     }}>
@@ -3539,7 +3524,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   </div>
 
                   {urgentPendingLeads.length === 0 ? (
-                    <div style={{ padding: '1rem', textAlign: 'center', color: '#4ade80', fontSize: '0.78rem', fontWeight: '600', background: 'rgba(74, 222, 128, 0.06)', borderRadius: '10px' }}>
+                    <div style={{ padding: '1rem', textAlign: 'center', color: '#065f46', fontSize: '0.78rem', fontWeight: '600', background: 'rgba(74, 222, 128, 0.06)', borderRadius: '10px' }}>
                       ✅ ¡Al día! No tienes pruebas de 30 días venciendo sin atender ni leads pendientes en este momento.
                     </div>
                   ) : (
@@ -3558,7 +3543,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             key={cid}
                             onClick={() => handleSelectLeadFromTunnel(cid)}
                             style={{
-                              background: 'rgba(6, 13, 24, 0.92)',
+                              background: '#f8faf9',
                               border: `1px solid ${meta.borderColor}`,
                               borderRadius: '10px',
                               padding: '0.75rem',
@@ -3577,16 +3562,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               </span>
                             </div>
 
-                            <div style={{ fontSize: '0.9rem', fontWeight: '800', color: '#fff', overflowWrap: 'anywhere' }}>
+                            <div style={{ fontSize: '0.9rem', fontWeight: '800', color: '#0f172a', overflowWrap: 'anywhere' }}>
                               🏢 {item.condoName || 'Condominio'} ({compactUnitsLabel} • {item.city || 'Venezuela'})
                             </div>
 
-                            <div style={{ fontSize: '0.76rem', color: '#cbd5e1', overflowWrap: 'anywhere' }}>
+                            <div style={{ fontSize: '0.76rem', color: '#334155', overflowWrap: 'anywhere' }}>
                               👤 {item.clientName || 'Interesado'} {cPhone ? `• 📞 +${cPhone}` : ''}
                               {!isAgentAppMode && item.assignedAgentName ? ` • 👨‍💼 ${item.assignedAgentName}` : ''}
                             </div>
 
-                            <div style={{ fontSize: '0.73rem', color: '#fde68a', background: 'rgba(245, 158, 11, 0.1)', padding: '0.3rem 0.5rem', borderRadius: '6px', overflowWrap: 'anywhere' }}>
+                            <div style={{ fontSize: '0.73rem', color: '#b45309', background: '#fffbeb', padding: '0.3rem 0.5rem', borderRadius: '6px', overflowWrap: 'anywhere' }}>
                               📌 <strong>Siguiente acción:</strong> {(item.nextTask || item.callTimeLabel || 'Mostrar Demo e invitar a Alta Gratis + 30d IA').replace(/\(https?:\/\/[^)]+\)/g, '')}
                             </div>
 
@@ -3597,7 +3582,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'llamada', true);
                                 }}
-                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.45)', background: 'rgba(2, 132, 199, 0.25)', color: '#38bdf8', fontSize: '0.72rem', fontWeight: '800', cursor: 'pointer' }}
+                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid #a7f3d0', background: 'rgba(2, 132, 199, 0.25)', color: '#0f766e', fontSize: '0.72rem', fontWeight: '800', cursor: 'pointer' }}
                               >
                                 📞 Llamar
                               </button>
@@ -3607,7 +3592,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'whatsapp', true);
                                 }}
-                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.45)', background: 'rgba(22, 163, 74, 0.22)', color: '#4ade80', fontSize: '0.72rem', fontWeight: '800', cursor: 'pointer' }}
+                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.45)', background: 'rgba(22, 163, 74, 0.22)', color: '#065f46', fontSize: '0.72rem', fontWeight: '800', cursor: 'pointer' }}
                               >
                                 💬 WhatsApp
                               </button>
@@ -3617,7 +3602,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   handleQuickNoAnswer(item);
                                 }}
-                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid #fecaca', background: '#fef2f2', color: '#b91c1c', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                               >
                                 📵 No contestó
                               </button>
@@ -3627,7 +3612,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'llamada', false);
                                 }}
-                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid rgba(245,158,11,0.45)', background: 'rgba(245, 158, 11, 0.18)', color: '#fde68a', fontSize: '0.71rem', fontWeight: '800', cursor: 'pointer' }}
+                                style={{ padding: '0.42rem', borderRadius: '6px', border: '1px solid #fde68a', background: '#fffbeb', color: '#b45309', fontSize: '0.71rem', fontWeight: '800', cursor: 'pointer' }}
                               >
                                 ✅ Resultado
                               </button>
@@ -3641,8 +3626,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
                 {/* COLUMNA B: PRÓXIMOS SEGUIMIENTOS DE PRUEBA 30D Y CIERRES PROGRAMADOS */}
                 <div style={{
-                  background: 'rgba(15, 23, 42, 0.92)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                  background: '#ffffff',
+                  border: '1px solid #a7f3d0',
                   borderRadius: '14px',
                   padding: '0.9rem',
                   display: 'flex',
@@ -3652,18 +3637,18 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', borderBlockEnd: '1px solid rgba(56, 189, 248, 0.2)', paddingBlockEnd: '0.45rem' }}>
                     <div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#38bdf8' }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#0f766e' }}>
                         📅 Agenda de Demos, Onboarding IA y Cierres con Juntas
                       </div>
-                      <div style={{ fontSize: '0.71rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '0.71rem', color: '#52616b' }}>
                         Acompañamiento durante los 30 días de IA gratis y reuniones de aprobación del Plan Premium.
                       </div>
                     </div>
                     <span style={{
                       padding: '0.2rem 0.6rem',
                       borderRadius: '999px',
-                      background: 'rgba(56, 189, 248, 0.18)',
-                      color: '#38bdf8',
+                      background: '#ecfdf5',
+                      color: '#0f766e',
                       fontSize: '0.78rem',
                       fontWeight: '800'
                     }}>
@@ -3672,7 +3657,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   </div>
 
                   {upcomingScheduledLeads.length === 0 ? (
-                    <div style={{ padding: '1rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.76rem', background: 'rgba(6, 13, 24, 0.5)', borderRadius: '10px' }}>
+                    <div style={{ padding: '1rem', textAlign: 'center', color: '#52616b', fontSize: '0.76rem', background: '#f8faf9', borderRadius: '10px' }}>
                       📅 No hay eventos futuros programados. Cuando agendes un seguimiento de prueba 30d o reunión con Junta, aparecerá aquí ordenado por fecha.
                     </div>
                   ) : (
@@ -3687,8 +3672,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             key={cid}
                             onClick={() => handleSelectLeadFromTunnel(cid)}
                             style={{
-                              background: 'rgba(6, 13, 24, 0.88)',
-                              border: '1px solid rgba(56, 189, 248, 0.28)',
+                              background: '#f8faf9',
+                              border: '1px solid #a7f3d0',
                               borderRadius: '10px',
                               padding: '0.72rem',
                               display: 'grid',
@@ -3698,7 +3683,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             }}
                           >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.3rem' }}>
-                              <span style={{ fontSize: '0.7rem', fontWeight: '800', color: '#38bdf8' }}>
+                              <span style={{ fontSize: '0.7rem', fontWeight: '800', color: '#0f766e' }}>
                                 🗓️ {item.callTimeLabel || 'Próximo seguimiento'}
                               </span>
                               <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
@@ -3713,17 +3698,17 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               </div>
                             </div>
 
-                            <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#fff', overflowWrap: 'anywhere' }}>
+                            <div style={{ fontSize: '0.86rem', fontWeight: '800', color: '#0f172a', overflowWrap: 'anywhere' }}>
                               🏢 {item.condoName || 'Condominio'} ({item.city || 'Venezuela'})
                             </div>
 
-                            <div style={{ fontSize: '0.74rem', color: '#cbd5e1', overflowWrap: 'anywhere' }}>
+                            <div style={{ fontSize: '0.74rem', color: '#334155', overflowWrap: 'anywhere' }}>
                               👤 {item.clientName || 'Interesado'} {cPhone ? `(+${cPhone})` : ''}
                               {!isAgentAppMode && item.assignedAgentName ? ` • 👨‍💼 ${item.assignedAgentName}` : ''}
                             </div>
 
                             {item.nextTask && (
-                              <div style={{ fontSize: '0.72rem', color: '#94a3b8', overflowWrap: 'anywhere' }}>
+                              <div style={{ fontSize: '0.72rem', color: '#52616b', overflowWrap: 'anywhere' }}>
                                 📌 {item.nextTask.replace(/\(https?:\/\/[^)]+\)/g, '')}
                               </div>
                             )}
@@ -3735,7 +3720,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'llamada', true);
                                 }}
-                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.16)', color: '#38bdf8', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid #a7f3d0', background: '#ecfdf5', color: '#0f766e', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                               >
                                 📞 Llamar
                               </button>
@@ -3745,7 +3730,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'whatsapp', true);
                                 }}
-                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.4)', background: 'rgba(74,222,128,0.16)', color: '#4ade80', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.4)', background: '#ecfdf5', color: '#065f46', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                               >
                                 💬 WhatsApp
                               </button>
@@ -3755,7 +3740,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                   e.stopPropagation();
                                   openOutcomeAndCallModal(item, 'llamada', false);
                                 }}
-                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(245,158,11,0.4)', background: 'rgba(245,158,11,0.16)', color: '#fde68a', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid #fde68a', background: '#fffbeb', color: '#b45309', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                               >
                                 ✅ Resultado
                               </button>
@@ -3773,10 +3758,10 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBlockEnd: '0.6rem' }}>
                 <div>
-                  <h2 style={{ fontSize: '0.98rem', fontWeight: '800', margin: 0, color: '#e2e8f0' }}>
+                  <h2 style={{ fontSize: '0.98rem', fontWeight: '800', margin: 0, color: '#0f172a' }}>
                     🚀 {isAgentAppMode ? 'Mi Túnel de Conversión: Instalar Gratis y Cerrar Planes Premium' : 'Túnel de Conversión IA Condo: De Lead a Instalación Gratis → Plan Premium Pagado'} ({filteredSalesCalls.length})
                   </h2>
-                  <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginBlockStart: '0.15rem' }}>
+                  <div style={{ fontSize: '0.73rem', color: '#52616b', marginBlockStart: '0.15rem' }}>
                     Meta 1: Que cada comunidad se instale gratis (con Carga IA en segundos). Meta 2: Que viva los 30 días IA y pague su Plan Premium.
                   </div>
                 </div>
@@ -3792,9 +3777,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       maxInlineSize: '220px',
                       padding: '0.36rem 0.65rem',
                       borderRadius: '8px',
-                      background: '#0f172a',
-                      color: '#fff',
-                      border: '1px solid rgba(148, 163, 184, 0.3)',
+                      background: '#ffffff',
+                      color: '#0f172a',
+                      border: '1px solid #d5e2dd',
                       fontSize: '0.75rem'
                     }}
                   />
@@ -3812,7 +3797,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   const colMrr = colLeads.reduce((sum, c) => sum + (Number(c.estimatedMonthlyFeeUsd) || 0), 0);
                   return (
                     <div key={col.id} style={{
-                      background: 'rgba(15, 23, 42, 0.88)',
+                      background: '#ffffff',
                       border: `1px solid ${col.color}44`,
                       borderRadius: '12px',
                       padding: '0.72rem',
@@ -3830,11 +3815,11 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             {colLeads.length}
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.65rem', color: '#94a3b8', lineHeight: 1.3 }}>
+                        <div style={{ fontSize: '0.65rem', color: '#52616b', lineHeight: 1.3 }}>
                           {col.goal}
                         </div>
                         {colMrr > 0 && (
-                          <div style={{ fontSize: '0.66rem', fontWeight: '800', color: '#34d399' }}>
+                          <div style={{ fontSize: '0.66rem', fontWeight: '800', color: '#065f46' }}>
                             💵 ${colMrr}/mes en esta etapa
                           </div>
                         )}
@@ -3864,14 +3849,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               key={cid}
                               onClick={() => handleSelectLeadFromTunnel(cid)}
                               style={{
-                                background: isLeadSelected ? 'rgba(14, 165, 233, 0.18)' : 'rgba(6, 13, 24, 0.88)',
+                                background: isLeadSelected ? '#ecfdf5' : '#ffffff',
                                 border: isLeadSelected
                                   ? '2px solid #0ea5e9'
                                   : isNoAnswer
                                   ? '1px solid rgba(239, 68, 68, 0.5)'
                                   : trialInfo?.isClosingWindow || trialInfo?.isExpiredTrial
                                   ? '1px solid rgba(245, 158, 11, 0.55)'
-                                  : '1px solid rgba(148, 163, 184, 0.25)',
+                                  : '1px solid #d5e2dd',
                                 borderRadius: '10px',
                                 padding: '0.65rem',
                                 display: 'grid',
@@ -3882,22 +3867,22 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             >
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem' }}>
                                 {isNoAnswer && (
-                                  <span style={{ fontSize: '0.62rem', fontWeight: '800', color: '#fca5a5', background: 'rgba(239, 68, 68, 0.18)', padding: '0.1rem 0.36rem', borderRadius: '4px' }}>
+                                  <span style={{ fontSize: '0.62rem', fontWeight: '800', color: '#b91c1c', background: '#fef2f2', padding: '0.1rem 0.36rem', borderRadius: '4px' }}>
                                     🚨 Reintentar
                                   </span>
                                 )}
                                 <span style={{
                                   fontSize: '0.62rem',
                                   fontWeight: '700',
-                                  color: isNeighbor ? '#7dd3fc' : '#6ee7b7',
-                                  background: isNeighbor ? 'rgba(56, 189, 248, 0.15)' : 'rgba(16, 185, 129, 0.14)',
+                                  color: isNeighbor ? '#0369a1' : '#065f46',
+                                  background: isNeighbor ? '#f0f9ff' : '#ecfdf5',
                                   padding: '0.1rem 0.36rem',
                                   borderRadius: '4px'
                                 }}>
                                   {isNeighbor ? '🏡 Vecino → Junta' : '🏛️ Junta'}
                                 </span>
                                 {mrrVal > 0 && (
-                                  <span style={{ fontSize: '0.62rem', fontWeight: '800', color: '#34d399', background: 'rgba(16, 185, 129, 0.16)', padding: '0.1rem 0.36rem', borderRadius: '4px' }}>
+                                  <span style={{ fontSize: '0.62rem', fontWeight: '800', color: '#065f46', background: '#ecfdf5', padding: '0.1rem 0.36rem', borderRadius: '4px' }}>
                                     ${mrrVal}/mes
                                   </span>
                                 )}
@@ -3917,23 +3902,23 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                 </div>
                               )}
 
-                              <div style={{ fontSize: '0.83rem', fontWeight: '800', color: '#fff', overflowWrap: 'anywhere' }}>
+                              <div style={{ fontSize: '0.83rem', fontWeight: '800', color: '#0f172a', overflowWrap: 'anywhere' }}>
                                 🏢 {item.condoName || 'Condominio'}
                               </div>
-                              <div style={{ fontSize: '0.71rem', color: '#38bdf8', fontWeight: '600', overflowWrap: 'anywhere' }}>
+                              <div style={{ fontSize: '0.71rem', color: '#0f766e', fontWeight: '600', overflowWrap: 'anywhere' }}>
                                 🏘️ {compactUnitsLabel} • 📍 {item.city || 'Venezuela'}
                               </div>
-                              <div style={{ fontSize: '0.71rem', color: '#cbd5e1', overflowWrap: 'anywhere' }}>
+                              <div style={{ fontSize: '0.71rem', color: '#334155', overflowWrap: 'anywhere' }}>
                                 👤 {item.clientName || 'Interesado'} {cPhone ? `(+${cPhone})` : ''}
                               </div>
 
                               {(adoptionScore > 0 || trialInfo) && (
-                                <div style={{ fontSize: '0.66rem', color: adoptionScore >= 3 ? '#6ee7b7' : '#cbd5e1', fontWeight: '700' }}>
+                                <div style={{ fontSize: '0.66rem', color: adoptionScore >= 3 ? '#065f46' : '#52616b', fontWeight: '700' }}>
                                   ⚡ Adopción IA: {adoptionScore}/4 anclas probadas
                                 </div>
                               )}
 
-                              <div style={{ fontSize: '0.68rem', color: '#fbbf24', background: 'rgba(245, 158, 11, 0.1)', padding: '0.18rem 0.42rem', borderRadius: '6px', overflowWrap: 'anywhere' }}>
+                              <div style={{ fontSize: '0.68rem', color: '#b45309', background: '#fffbeb', padding: '0.18rem 0.42rem', borderRadius: '6px', overflowWrap: 'anywhere' }}>
                                 🕒 {item.callTimeLabel || 'Seguimiento activo'}
                               </div>
 
@@ -3944,7 +3929,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                     e.stopPropagation();
                                     openOutcomeAndCallModal(item, 'llamada', true);
                                   }}
-                                  style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.18)', color: '#38bdf8', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                  style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid #a7f3d0', background: '#ecfdf5', color: '#0f766e', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                                 >
                                   📞 Llamar
                                 </button>
@@ -3954,7 +3939,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                     e.stopPropagation();
                                     openOutcomeAndCallModal(item, 'whatsapp', true);
                                   }}
-                                  style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.4)', background: 'rgba(74,222,128,0.18)', color: '#4ade80', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                                  style={{ padding: '0.36rem', borderRadius: '6px', border: '1px solid rgba(74,222,128,0.4)', background: '#ecfdf5', color: '#065f46', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                                 >
                                   💬 WhatsApp
                                 </button>
@@ -3980,13 +3965,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               <h2 style={{ fontSize: '1.35rem', fontWeight: '800', margin: 0 }}>
                 🛠️ Departamento Técnico y Soporte — IA Condo
               </h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', margin: '0.25rem 0 0 0' }}>
+              <p style={{ color: '#52616b', fontSize: '0.88rem', margin: '0.25rem 0 0 0' }}>
                 Incidencias técnicas diagnosticadas por Amanda IA / Sofía IA y asignadas al Departamento de Soporte Técnico de IA Condo.
               </p>
             </div>
 
             {supportTickets.length === 0 ? (
-              <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px dashed rgba(245, 158, 11, 0.3)', borderRadius: '16px', padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ background: '#ffffff', border: '1px dashed rgba(245, 158, 11, 0.3)', borderRadius: '16px', padding: '3rem', textAlign: 'center', color: '#52616b' }}>
                 ✅ No hay tickets técnicos pendientes. Cuando un condominio reporte una incidencia técnica por WhatsApp o Web, se asignará automáticamente aquí al Departamento Técnico.
               </div>
             ) : (
@@ -3996,17 +3981,17 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   const cleanPhone = String(ticket.clientPhone || ticket.phone || '').replace(/[^0-9]/g, '');
                   return (
                     <div key={ticketId} style={{
-                      background: 'rgba(15, 23, 42, 0.9)',
-                      border: '1px solid rgba(245, 158, 11, 0.3)',
+                      background: '#ffffff',
+                      border: '1px solid #fde68a',
                       borderRadius: '16px',
                       padding: '1.5rem'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                        <span style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.76rem', fontWeight: '700', background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b' }}>
+                        <span style={{ padding: '0.3rem 0.75rem', borderRadius: '999px', fontSize: '0.76rem', fontWeight: '700', background: '#fffbeb', color: '#f59e0b' }}>
                           🛠️ Ticket de Soporte Técnico
                         </span>
-                        <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                          Responsable Asignado: <strong style={{ color: '#fff' }}>{ticket.assignedAgentName || 'Departamento de Soporte IA Condo'}</strong>
+                        <span style={{ fontSize: '0.8rem', color: '#52616b' }}>
+                          Responsable Asignado: <strong style={{ color: '#0f172a' }}>{ticket.assignedAgentName || 'Departamento de Soporte IA Condo'}</strong>
                         </span>
                       </div>
 
@@ -4014,7 +3999,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         {ticket.condoName || 'Condominio'} — {ticket.clientName || ticket.contactName || 'Usuario'} (+{cleanPhone})
                       </h3>
 
-                      <div style={{ padding: '0.9rem', background: 'rgba(6, 13, 24, 0.75)', borderRadius: '10px', borderLeft: '3px solid #f59e0b', marginBottom: '1rem', fontSize: '0.86rem', whiteSpace: 'pre-line' }}>
+                      <div style={{ padding: '0.9rem', background: '#f8faf9', borderRadius: '10px', borderLeft: '3px solid #f59e0b', marginBottom: '1rem', fontSize: '0.86rem', whiteSpace: 'pre-line' }}>
                         {ticket.executiveSummary || ticket.executiveBriefing}
                       </div>
 
@@ -4023,7 +4008,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           aria-label="Estado del Ticket"
                           value={ticket.status || 'pendiente'}
                           onChange={e => handleUpdateCall(ticketId, { status: e.target.value })}
-                          style={{ padding: '0.55rem', borderRadius: '8px', background: '#0f172a', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                          style={{ padding: '0.55rem', borderRadius: '8px', background: '#ffffff', color: '#0f172a', border: '1px solid #d5e2dd' }}
                         >
                           <option value="pendiente">1. Ticket / Reporte Recibido</option>
                           <option value="diagnostico">2. En Diagnóstico Técnico</option>
@@ -4035,7 +4020,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           href={`https://wa.me/${cleanPhone}`}
                           target="_blank"
                           rel="noreferrer"
-                          style={{ padding: '0.55rem 1rem', borderRadius: '8px', background: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', textDecoration: 'none', fontWeight: '700', fontSize: '0.83rem' }}
+                          style={{ padding: '0.55rem 1rem', borderRadius: '8px', background: 'rgba(34, 197, 94, 0.2)', color: '#065f46', textDecoration: 'none', fontWeight: '700', fontSize: '0.83rem' }}
                         >
                           💬 Responder por WhatsApp
                         </a>
@@ -4053,7 +4038,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             =================================================================== */}
         {!isAgentAppMode && activeTab === 'chats' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
-            <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '16px', padding: '1.25rem', maxHeight: '72vh', overflowY: 'auto' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #d5e2dd', borderRadius: '16px', padding: '1.25rem', maxHeight: '72vh', overflowY: 'auto' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginTop: 0, marginBottom: '1rem' }}>
                 💬 Conversaciones WhatsApp (0422-2537239) y Web (iacondo.com)
               </h3>
@@ -4071,20 +4056,20 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         textAlign: 'left',
                         padding: '0.9rem',
                         borderRadius: '12px',
-                        border: isSelected ? '1px solid #0ea5e9' : '1px solid rgba(148, 163, 184, 0.15)',
-                        background: isSelected ? 'rgba(14, 165, 233, 0.15)' : 'rgba(6, 13, 24, 0.65)',
-                        color: '#fff',
+                        border: isSelected ? '1px solid #0f766e' : '1px solid #e3ebe8',
+                        background: isSelected ? '#ecfdf5' : '#ffffff',
+                        color: '#0f172a',
                         cursor: 'pointer'
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: '700' }}>
                         <span>{s.senderName || p.name || s.pushName || s.senderPhone || s._id}</span>
-                        <span style={{ color: '#38bdf8', fontSize: '0.75rem' }}>{p.condoName || (s.channel === 'web' ? '🌐 Web Chat' : '📱 WhatsApp')}</span>
+                        <span style={{ color: '#0f766e', fontSize: '0.75rem' }}>{p.condoName || (s.channel === 'web' ? '🌐 Web Chat' : '📱 WhatsApp')}</span>
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                      <div style={{ fontSize: '0.76rem', color: '#52616b', marginTop: '0.25rem' }}>
                         📱 {s.senderPhone || s._id} {p.city ? `• 📍 ${p.city}` : ''} {p.units ? `• 🏘️ ${p.units} unid.` : ''}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: '0.4rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: '0.78rem', color: '#334155', marginTop: '0.4rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {lastHist?.text || ''}
                       </div>
                     </button>
@@ -4093,18 +4078,18 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               </div>
             </div>
 
-            <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '16px', padding: '1.25rem', maxHeight: '72vh', overflowY: 'auto' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #d5e2dd', borderRadius: '16px', padding: '1.25rem', maxHeight: '72vh', overflowY: 'auto' }}>
               {!selectedSession ? (
-                <div style={{ color: '#94a3b8', textAlign: 'center', padding: '3rem 1rem' }}>
+                <div style={{ color: '#52616b', textAlign: 'center', padding: '3rem 1rem' }}>
                   Selecciona una conversación a la izquierda para ver los datos recabados por Sofía IA y el historial completo de mensajes.
                 </div>
               ) : (
                 <div>
-                  <div style={{ borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '0.85rem', marginBottom: '1rem' }}>
+                  <div style={{ borderBottom: '1px solid #d5e2dd', paddingBottom: '0.85rem', marginBottom: '1rem' }}>
                     <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '800' }}>
                       {selectedSession.senderName || selectedSession.profile?.name || selectedSession.senderPhone || selectedSession._id}
                     </h3>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', fontSize: '0.8rem', color: '#cbd5e1', marginTop: '0.6rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', fontSize: '0.8rem', color: '#334155', marginTop: '0.6rem' }}>
                       <div>🏢 <strong>Condominio:</strong> {selectedSession.profile?.condoName || 'Pendiente'}</div>
                       <div>📍 <strong>Ubicación:</strong> {selectedSession.profile?.city || 'Pendiente'}</div>
                       <div>🏘️ <strong>Unidades:</strong> {selectedSession.profile?.units || 'Pendiente'}</div>
@@ -4118,14 +4103,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     {(selectedSession.history || []).map((msg, idx) => (
                       <div key={idx} style={{
                         alignSelf: msg.role === 'assistant' ? 'flex-end' : 'flex-start',
-                        background: msg.role === 'assistant' ? 'rgba(14, 165, 233, 0.18)' : 'rgba(30, 41, 59, 0.9)',
-                        border: msg.role === 'assistant' ? '1px solid rgba(14, 165, 233, 0.35)' : '1px solid rgba(148, 163, 184, 0.2)',
+                        background: msg.role === 'assistant' ? '#ecfdf5' : '#f1f5f3',
+                        border: msg.role === 'assistant' ? '1px solid rgba(14, 165, 233, 0.35)' : '1px solid #d5e2dd',
                         padding: '0.75rem 1rem',
                         borderRadius: '12px',
                         fontSize: '0.85rem',
                         lineHeight: '1.45'
                       }}>
-                        <div style={{ fontSize: '0.72rem', fontWeight: '700', color: msg.role === 'assistant' ? '#38bdf8' : '#94a3b8', marginBottom: '0.25rem' }}>
+                        <div style={{ fontSize: '0.72rem', fontWeight: '700', color: msg.role === 'assistant' ? '#0f766e' : '#52616b', marginBottom: '0.25rem' }}>
                           {msg.role === 'assistant' ? '🤖 Sofía IA (IA Condo)' : `👤 Cliente (${selectedSession.senderPhone || selectedSession._id})`}
                         </div>
                         <div style={{ whiteSpace: 'pre-line' }}>{msg.text}</div>
@@ -4148,7 +4133,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               <h2 style={{ fontSize: '1.3rem', fontWeight: '800', marginTop: 0 }}>
                 👥 Equipo Real de IA Condo y Asignación de Zonas Geográficas (Paso 3)
               </h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+              <p style={{ color: '#52616b', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
                 Aquí el CEO selecciona qué zonas del país atiende cada Agente Comercial y define las funciones de cada miembro del equipo.
               </p>
 
@@ -4162,8 +4147,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     : ['gran_caracas', 'central', 'centro_occidental', 'zulia_andes', 'oriental', 'guayana', 'nacional'];
                   return (
                     <div key={userId} style={{
-                      background: 'rgba(15, 23, 42, 0.9)',
-                      border: '1px solid rgba(148, 163, 184, 0.22)',
+                      background: '#ffffff',
+                      border: '1px solid #d5e2dd',
                       borderRadius: '14px',
                       padding: '1.2rem'
                     }}>
@@ -4177,11 +4162,11 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             <div style={{
                               margin: '0.4rem 0 0.6rem 0',
                               padding: '0.55rem 0.75rem',
-                              background: 'rgba(6, 13, 24, 0.7)',
+                              background: '#f8faf9',
                               borderRadius: '8px',
                               borderLeft: `3px solid ${rb.color}`,
                               fontSize: '0.79rem',
-                              color: '#e2e8f0',
+                              color: '#0f172a',
                               lineHeight: '1.4'
                             }}>
                               <strong>🎯 Funciones en la Cadena:</strong> {u.functions}
@@ -4194,9 +4179,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               <span key={z.id} style={{
                                 padding: '0.18rem 0.55rem',
                                 borderRadius: '6px',
-                                background: 'rgba(56, 189, 248, 0.14)',
-                                border: '1px solid rgba(56, 189, 248, 0.3)',
-                                color: '#38bdf8',
+                                background: '#ecfdf5',
+                                border: '1px solid #a7f3d0',
+                                color: '#0f766e',
                                 fontSize: '0.71rem',
                                 fontWeight: '700'
                               }}>
@@ -4205,8 +4190,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             ))}
                           </div>
 
-                          <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '0.35rem' }}>🔑 Acceso: <code>{u.email}</code></div>
-                          <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>📅 Agenda (.ics): <code>{u.calendarEmail || u.email}</code> • 📱 Alertas Móvil: <code>{u.whatsappPhone || u.phone || 'Por configurar'}</code></div>
+                          <div style={{ fontSize: '0.8rem', color: '#334155', marginTop: '0.35rem' }}>🔑 Acceso: <code>{u.email}</code></div>
+                          <div style={{ fontSize: '0.8rem', color: '#52616b' }}>📅 Agenda (.ics): <code>{u.calendarEmail || u.email}</code> • 📱 Alertas Móvil: <code>{u.whatsappPhone || u.phone || 'Por configurar'}</code></div>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', alignItems: 'flex-end' }}>
@@ -4217,8 +4202,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               padding: '0.38rem 0.75rem',
                               borderRadius: '999px',
                               border: 'none',
-                              background: isActive ? 'rgba(74, 222, 128, 0.2)' : 'rgba(148, 163, 184, 0.2)',
-                              color: isActive ? '#4ade80' : '#94a3b8',
+                              background: isActive ? '#ecfdf5' : '#f1f5f3',
+                              color: isActive ? '#065f46' : '#52616b',
                               fontWeight: '700',
                               fontSize: '0.74rem',
                               cursor: 'pointer'
@@ -4231,7 +4216,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                             <button
                               type="button"
                               onClick={() => handleCeoSwitcherChange(`agent:${u.email}`)}
-                              style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: 'rgba(16, 185, 129, 0.2)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.4)', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer' }}
+                              style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer' }}
                             >
                               📱 Ver como {u.name?.split(' ')[0] || 'Agente'}
                             </button>
@@ -4250,7 +4235,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                                 assignedZones: uZones,
                                 active: isActive
                               })}
-                              style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}
+                              style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: '#ecfdf5', color: '#0f766e', border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}
                             >
                               ✏️ Editar Zonas / Datos
                             </button>
@@ -4258,7 +4243,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                               <button
                                 type="button"
                                 onClick={() => handleDeleteUser(userId)}
-                                style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}
+                                style={{ padding: '0.3rem 0.65rem', borderRadius: '6px', background: '#fef2f2', color: '#b91c1c', border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}
                               >
                                 🗑️
                               </button>
@@ -4273,7 +4258,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
 
             {/* Formulario para Registrar / Editar Integrante, Zonas y Definir Funciones */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '16px', padding: '1.5rem', alignSelf: 'start' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #a7f3d0', borderRadius: '16px', padding: '1.5rem', alignSelf: 'start' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: '800', marginTop: 0 }}>
                 {userForm.id ? '✏️ Editar Integrante y Zonas Asignadas' : '➕ Agregar Nuevo Miembro (Comercial por Zona, Director, Técnico o IA)'}
               </h3>
@@ -4285,7 +4270,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   </legend>
 
                   <div>
-                    <label htmlFor="user-name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                    <label htmlFor="user-name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                       Nombre y Apellido (o Nombre del Agente IA) *
                     </label>
                     <input
@@ -4296,12 +4281,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       placeholder="Ej. Carlos Mendoza"
                       value={userForm.name}
                       onChange={e => setUserForm({ ...userForm, name: e.target.value })}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="user-role" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                    <label htmlFor="user-role" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                       Departamento / Eslabón en la Cadena *
                     </label>
                     <select
@@ -4309,7 +4294,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       name="role"
                       value={userForm.role}
                       onChange={e => setUserForm({ ...userForm, role: e.target.value, roleLabel: ROLE_LABELS[e.target.value]?.label || '' })}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                     >
                       <option value="ventas">📈 Agente Comercial (Recibe Leads según sus Zonas Asignadas)</option>
                       <option value="director">📊 Director del Equipo Comercial y Operaciones (Supervisa Conversión y SLA)</option>
@@ -4325,25 +4310,25 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   <div style={{
                     padding: '0.85rem',
                     borderRadius: '10px',
-                    background: 'rgba(6, 13, 24, 0.85)',
-                    border: '1px solid rgba(56, 189, 248, 0.35)'
+                    background: '#f8faf9',
+                    border: '1px solid #a7f3d0'
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem', flexWrap: 'wrap', gap: '0.35rem' }}>
-                      <span style={{ fontSize: '0.82rem', fontWeight: '800', color: '#38bdf8' }}>
+                      <span style={{ fontSize: '0.82rem', fontWeight: '800', color: '#0f766e' }}>
                         🗺️ Selector de Zonas del País Asignadas (Paso 3):
                       </span>
                       <div style={{ display: 'flex', gap: '0.35rem' }}>
                         <button
                           type="button"
                           onClick={() => setUserForm({ ...userForm, assignedZones: VENEZUELA_ZONES.map(z => z.id) })}
-                          style={{ padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(56,189,248,0.18)', color: '#38bdf8', border: 'none', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
+                          style={{ padding: '0.2rem 0.5rem', borderRadius: '6px', background: '#ecfdf5', color: '#0f766e', border: 'none', fontSize: '0.7rem', fontWeight: '700', cursor: 'pointer' }}
                         >
                           Seleccionar Todas
                         </button>
                         <button
                           type="button"
                           onClick={() => setUserForm({ ...userForm, assignedZones: ['gran_caracas'] })}
-                          style={{ padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(148,163,184,0.18)', color: '#cbd5e1', border: 'none', fontSize: '0.7rem', cursor: 'pointer' }}
+                          style={{ padding: '0.2rem 0.5rem', borderRadius: '6px', background: '#f1f5f3', color: '#334155', border: 'none', fontSize: '0.7rem', cursor: 'pointer' }}
                         >
                           Solo Gran Caracas
                         </button>
@@ -4353,7 +4338,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       {VENEZUELA_ZONES.map(zone => {
                         const checked = (userForm.assignedZones || []).includes(zone.id);
                         return (
-                          <label key={zone.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: checked ? '#fff' : '#94a3b8', cursor: 'pointer' }}>
+                          <label key={zone.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: checked ? '#065f46' : '#52616b', cursor: 'pointer' }}>
                             <input
                               type="checkbox"
                               checked={checked}
@@ -4373,7 +4358,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   </div>
 
                   <div>
-                    <label htmlFor="user-functions" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                    <label htmlFor="user-functions" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                       Funciones y Responsabilidades en la Cadena *
                     </label>
                     <textarea
@@ -4384,26 +4369,26 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       placeholder="Describe qué hace exactamente este rol cuando recibe un condominio y qué activa su paso al siguiente eslabón..."
                       value={userForm.functions}
                       onChange={e => setUserForm({ ...userForm, functions: e.target.value })}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.83rem' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd', fontSize: '0.83rem' }}
                     />
                   </div>
 
                   <div style={{
                     padding: '0.65rem 0.8rem',
                     borderRadius: '8px',
-                    background: 'rgba(16, 185, 129, 0.1)',
-                    border: '1px solid rgba(16, 185, 129, 0.35)',
+                    background: '#ecfdf5',
+                    border: '1px solid #a7f3d0',
                     fontSize: '0.75rem',
-                    color: '#cbd5e1',
+                    color: '#334155',
                     lineHeight: '1.4'
                   }}>
-                    💡 <strong style={{ color: '#34d399' }}>Usuarios Ilimitados sin gastar buzones en IONOS:</strong> El <strong>Correo de Login</strong> es un usuario interno de <code>panel.iacondo.com</code> (puedes autogenerarle <code>nombre@iacondo.com</code> aquí mismo sin crearlo en IONOS, o usar su Gmail). En <strong>Correo Agenda (.ics)</strong> coloca su <code>@gmail.com</code> o <code>@icloud.com</code> personal para que le suenen las alarmas en su celular.
+                    💡 <strong style={{ color: '#065f46' }}>Usuarios Ilimitados sin gastar buzones en IONOS:</strong> El <strong>Correo de Login</strong> es un usuario interno de <code>panel.iacondo.com</code> (puedes autogenerarle <code>nombre@iacondo.com</code> aquí mismo sin crearlo en IONOS, o usar su Gmail). En <strong>Correo Agenda (.ics)</strong> coloca su <code>@gmail.com</code> o <code>@icloud.com</code> personal para que le suenen las alarmas en su celular.
                   </div>
 
                   <div className="panel-2col-grid">
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3rem', gap: '0.3rem' }}>
-                        <label htmlFor="user-email" style={{ fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1' }}>
+                        <label htmlFor="user-email" style={{ fontSize: '0.82rem', fontWeight: '600', color: '#334155' }}>
                           Usuario / Correo de Login *
                         </label>
                         <button
@@ -4423,9 +4408,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                           style={{
                             padding: '0.15rem 0.45rem',
                             borderRadius: '5px',
-                            background: 'rgba(56, 189, 248, 0.18)',
-                            color: '#38bdf8',
-                            border: '1px solid rgba(56, 189, 248, 0.35)',
+                            background: '#ecfdf5',
+                            color: '#0f766e',
+                            border: '1px solid #a7f3d0',
                             fontSize: '0.68rem',
                             fontWeight: '700',
                             cursor: 'pointer'
@@ -4443,12 +4428,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         placeholder="andres.hofle@iacondo.com o su Gmail"
                         value={userForm.email}
                         onChange={e => setUserForm({ ...userForm, email: e.target.value })}
-                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="user-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                      <label htmlFor="user-password" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                         Contraseña {userForm.id ? '(Opcional)' : '*'}
                       </label>
                       <input
@@ -4459,14 +4444,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         placeholder="Clave de acceso al panel"
                         value={userForm.password}
                         onChange={e => setUserForm({ ...userForm, password: e.target.value })}
-                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                       />
                     </div>
                   </div>
 
                   <div className="panel-2col-grid">
                     <div>
-                      <label htmlFor="user-calendar" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                      <label htmlFor="user-calendar" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                         Correo Personal en Celular (Agenda .ics) *
                       </label>
                       <input
@@ -4477,12 +4462,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         placeholder="Ej. sucorreo@gmail.com o @icloud.com"
                         value={userForm.calendarEmail}
                         onChange={e => setUserForm({ ...userForm, calendarEmail: e.target.value })}
-                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="user-phone" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.3rem' }}>
+                      <label htmlFor="user-phone" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: '#334155', marginBottom: '0.3rem' }}>
                         WhatsApp Celular para Alertas (Paso 4) *
                       </label>
                       <input
@@ -4494,7 +4479,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                         placeholder="Ej. +584141234567"
                         value={userForm.whatsappPhone}
                         onChange={e => setUserForm({ ...userForm, whatsappPhone: e.target.value })}
-                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                       />
                     </div>
                   </div>
@@ -4505,7 +4490,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       padding: '0.8rem',
                       borderRadius: '10px',
                       border: 'none',
-                      background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
+                      background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)',
                       color: '#fff',
                       fontWeight: '700',
                       cursor: 'pointer'
@@ -4587,43 +4572,36 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             />
           </div>
         )}
-      </div>
+        </main>
 
-      {/* PIE DE PÁGINA FISCAL DEL PANEL DE IA CONDO */}
-      <footer style={{
-        marginTop: '2.5rem',
-        padding: '1.25rem 1rem',
-        borderTop: '1px solid rgba(148, 163, 184, 0.12)',
-        textAlign: 'center',
-        color: '#64748b',
-        fontSize: '0.78rem',
-        lineHeight: '1.5'
-      }}>
-        <div>
-          © {new Date().getFullYear()} <strong style={{ color: '#94a3b8' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong> — RIF: <strong style={{ color: '#94a3b8' }}>J508901061</strong>
-        </div>
-        <div style={{ fontSize: '0.72rem', marginTop: '0.15rem' }}>
-          IACONDO.COM • Todos los derechos reservados.
-        </div>
-      </footer>
+        {/* PIE DE PÁGINA FISCAL DEL PANEL DE IA CONDO */}
+        <footer className="ia-panel-footer">
+          <div>
+            © {new Date().getFullYear()} <strong style={{ color: '#52616b' }}>SOLUCIONES DIGITALES CREAPPTIVAS C.A.</strong> — Todos los derechos reservados.
+          </div>
+          <div style={{ fontSize: '0.72rem', marginTop: '0.15rem' }}>
+            RIF: <strong style={{ color: '#52616b' }}>J508901061</strong>
+          </div>
+        </footer>
+      </div>
 
       {/* =====================================================================
           MODAL 1 (PASO 1): REGISTRAR NUEVO LEAD MANUALMENTE DESDE EL PANEL
           ===================================================================== */}
       <dialog ref={newLeadDialogRef} aria-labelledby="new-lead-dialog-title">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '0.75rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #d5e2dd', paddingBottom: '0.75rem' }}>
           <div>
-            <h2 id="new-lead-dialog-title" style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800', color: '#38bdf8' }}>
+            <h2 id="new-lead-dialog-title" style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800', color: '#0f766e' }}>
               ➕ Registrar Comunidad en el Túnel de Instalación y Planes Premium
             </h2>
-            <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#52616b' }}>
               Asigna por zona geográfica, clasifica si es Junta o Vecino (Puente) y prepara su Demo, Carga IA Gratis o Reloj de 30 días Premium.
             </p>
           </div>
           <button
             type="button"
             onClick={() => newLeadDialogRef.current?.close()}
-            style={{ background: 'rgba(239,68,68,0.15)', color: '#fca5a5', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '8px', padding: '0.35rem 0.7rem', cursor: 'pointer', fontWeight: '700' }}
+            style={{ background: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.35rem 0.7rem', cursor: 'pointer', fontWeight: '700' }}
           >
             ✕ Cerrar
           </button>
@@ -4632,7 +4610,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
         <form onSubmit={handleCreateManualLead} style={{ display: 'grid', gap: '0.9rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.75rem' }}>
             <div>
-              <label htmlFor="nl-condo" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-condo" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 1. Nombre del Condominio o Conjunto *
               </label>
               <input
@@ -4642,12 +4620,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="Ej. Residencias Altamira Suites"
                 value={newLeadForm.condoName}
                 onChange={e => setNewLeadForm({ ...newLeadForm, condoName: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-units" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-units" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 2. Cantidad de Viviendas (Apto/Casas) *
               </label>
               <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -4658,13 +4636,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   placeholder="Ej. 64"
                   value={newLeadForm.units}
                   onChange={e => setNewLeadForm({ ...newLeadForm, units: e.target.value })}
-                  style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                  style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                 />
                 <select
                   aria-label="Tipo de vivienda"
                   value={newLeadForm.unitType}
                   onChange={e => setNewLeadForm({ ...newLeadForm, unitType: e.target.value })}
-                  style={{ padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                  style={{ padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                 >
                   <option value="Apartamentos">Apartamentos</option>
                   <option value="Casas">Casas / Townhouses</option>
@@ -4675,14 +4653,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
             <div>
-              <label htmlFor="nl-access" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-access" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 3. ¿Tiene Control de Acceso? *
               </label>
               <select
                 id="nl-access"
                 value={newLeadForm.hasAccessControl}
                 onChange={e => setNewLeadForm({ ...newLeadForm, hasAccessControl: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#4ade80', border: '1px solid rgba(74,222,128,0.35)', fontWeight: '600' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#065f46', border: '1px solid rgba(74,222,128,0.35)', fontWeight: '600' }}
               >
                 <option value="Sí (Portón / Garita)">✅ Sí tiene Portón / Garita</option>
                 <option value="No">❌ Sin Control de Acceso</option>
@@ -4690,7 +4668,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
 
             <div>
-              <label htmlFor="nl-areas" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-areas" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 4. Áreas Comunes Reservables (Demo)
               </label>
               <input
@@ -4699,12 +4677,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="Ej. Salón de fiesta, Cancha, Parrillera"
                 value={newLeadForm.reservableAreas}
                 onChange={e => setNewLeadForm({ ...newLeadForm, reservableAreas: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-zone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-zone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 Ciudad y Zona Geográfica *
               </label>
               <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -4715,13 +4693,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   placeholder="Ej. Caracas, Valencia..."
                   value={newLeadForm.city}
                   onChange={e => setNewLeadForm({ ...newLeadForm, city: e.target.value })}
-                  style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                  style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                 />
                 <select
                   aria-label="Zona de Venezuela"
                   value={newLeadForm.zone}
                   onChange={e => setNewLeadForm({ ...newLeadForm, zone: e.target.value })}
-                  style={{ maxWidth: '155px', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#38bdf8', border: '1px solid rgba(56,189,248,0.35)', fontSize: '0.76rem' }}
+                  style={{ maxWidth: '155px', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f766e', border: '1px solid #a7f3d0', fontSize: '0.76rem' }}
                 >
                   <option value="">Auto-detectar</option>
                   {VENEZUELA_ZONES.map(z => (
@@ -4732,16 +4710,16 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '0.75rem', padding: '0.7rem', borderRadius: '10px', background: 'rgba(168, 85, 247, 0.1)', border: '1px solid rgba(192, 132, 252, 0.3)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '0.75rem', padding: '0.7rem', borderRadius: '10px', background: '#f5f3ff', border: '1px solid rgba(192, 132, 252, 0.3)' }}>
             <div>
-              <label htmlFor="nl-comm-role" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#e9d5ff', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-comm-role" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#6d28d9', marginBottom: '0.25rem' }}>
                 🏛️ Rol en la Comunidad
               </label>
               <select
                 id="nl-comm-role"
                 value={newLeadForm.communityRole}
                 onChange={e => setNewLeadForm({ ...newLeadForm, communityRole: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               >
                 <option value="junta">🏛️ Junta Directiva / Administrador</option>
                 <option value="vecino">🏡 Vecino (Hacer Puente con su Junta)</option>
@@ -4749,14 +4727,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
 
             <div>
-              <label htmlFor="nl-init-status" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#e9d5ff', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-init-status" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#6d28d9', marginBottom: '0.25rem' }}>
                 🚀 Etapa Inicial en el Túnel
               </label>
               <select
                 id="nl-init-status"
                 value={newLeadForm.initialStatus}
                 onChange={e => setNewLeadForm({ ...newLeadForm, initialStatus: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#c084fc', border: '1px solid rgba(192,132,252,0.35)', fontWeight: '700' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#6d28d9', border: '1px solid rgba(192,132,252,0.35)', fontWeight: '700' }}
               >
                 <option value="pendiente">1. Lead / Diagnóstico Inicial</option>
                 <option value="visita_demo">2. Demo Personalizado / Puente Junta</option>
@@ -4766,7 +4744,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
 
             <div>
-              <label htmlFor="nl-mrr" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#34d399', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-mrr" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#065f46', marginBottom: '0.25rem' }}>
                 💰 MRR Estimado ($ USD/mes)
               </label>
               <input
@@ -4777,14 +4755,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="Ej. 45"
                 value={newLeadForm.estimatedMonthlyFeeUsd}
                 onChange={e => setNewLeadForm({ ...newLeadForm, estimatedMonthlyFeeUsd: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#34d399', border: '1px solid rgba(16,185,129,0.35)', fontWeight: '700' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#065f46', border: '1px solid #a7f3d0', fontWeight: '700' }}
               />
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '0.75rem' }}>
             <div>
-              <label htmlFor="nl-client" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-client" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 Persona de Contacto *
               </label>
               <input
@@ -4794,12 +4772,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="Nombre y Apellido"
                 value={newLeadForm.clientName}
                 onChange={e => setNewLeadForm({ ...newLeadForm, clientName: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 Teléfono / WhatsApp *
               </label>
               <input
@@ -4810,12 +4788,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="Ej. +584141234567"
                 value={newLeadForm.clientPhone}
                 onChange={e => setNewLeadForm({ ...newLeadForm, clientPhone: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                 Correo Electrónico
               </label>
               <input
@@ -4824,14 +4802,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 placeholder="contacto@condominio.com"
                 value={newLeadForm.email}
                 onChange={e => setNewLeadForm({ ...newLeadForm, email: e.target.value })}
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
           </div>
 
-          <div className="panel-3col-grid" style={{ padding: '0.75rem', background: 'rgba(14, 165, 233, 0.1)', borderRadius: '10px', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
+          <div className="panel-3col-grid" style={{ padding: '0.75rem', background: '#ecfdf5', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
             <div>
-              <label htmlFor="nl-date" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#38bdf8', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-date" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#0f766e', marginBottom: '0.25rem' }}>
                 📅 Fecha para Llamar / Contactar
               </label>
               <input
@@ -4839,12 +4817,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 type="date"
                 value={newLeadForm.contactDate}
                 onChange={e => setNewLeadForm({ ...newLeadForm, contactDate: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-time" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#38bdf8', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-time" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#0f766e', marginBottom: '0.25rem' }}>
                 ⏰ Hora del Contacto
               </label>
               <input
@@ -4852,19 +4830,19 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 type="time"
                 value={newLeadForm.contactTime}
                 onChange={e => setNewLeadForm({ ...newLeadForm, contactTime: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               />
             </div>
 
             <div>
-              <label htmlFor="nl-channel" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#38bdf8', marginBottom: '0.25rem' }}>
+              <label htmlFor="nl-channel" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#0f766e', marginBottom: '0.25rem' }}>
                 📱 Vía de Contacto Concertada
               </label>
               <select
                 id="nl-channel"
                 value={newLeadForm.contactChannel}
                 onChange={e => setNewLeadForm({ ...newLeadForm, contactChannel: e.target.value })}
-                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
               >
                 <option value="llamada">📞 Llamada Telefónica</option>
                 <option value="whatsapp">💬 Mensaje de WhatsApp</option>
@@ -4873,7 +4851,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
           </div>
 
           <div>
-            <label htmlFor="nl-notes" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+            <label htmlFor="nl-notes" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
               Notas o Requerimientos del Condominio
             </label>
             <textarea
@@ -4882,7 +4860,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               placeholder="Ej. Junta de condominio interesada en automatizar recibos y conciliación bancaria..."
               value={newLeadForm.notes}
               onChange={e => setNewLeadForm({ ...newLeadForm, notes: e.target.value })}
-              style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+              style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
             />
           </div>
 
@@ -4890,13 +4868,13 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             <button
               type="button"
               onClick={() => newLeadDialogRef.current?.close()}
-              style={{ padding: '0.7rem 1.2rem', borderRadius: '8px', background: 'rgba(148,163,184,0.15)', color: '#cbd5e1', border: 'none', fontWeight: '700', cursor: 'pointer' }}
+              style={{ padding: '0.7rem 1.2rem', borderRadius: '8px', background: '#f1f5f3', color: '#334155', border: 'none', fontWeight: '700', cursor: 'pointer' }}
             >
               Cancelar
             </button>
             <button
               type="submit"
-              style={{ padding: '0.7rem 1.4rem', borderRadius: '8px', background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)', color: '#fff', border: 'none', fontWeight: '800', cursor: 'pointer' }}
+              style={{ padding: '0.7rem 1.4rem', borderRadius: '8px', background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)', color: '#fff', border: 'none', fontWeight: '800', cursor: 'pointer' }}
             >
               🚀 Crear Lead, Asignar por Zona y Enviar Alerta al Celular
             </button>
@@ -4911,12 +4889,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
       <dialog ref={outcomeDialogRef} aria-labelledby="outcome-dialog-title">
         {activeOutcomeCall && (
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', marginBottom: '1rem', borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', marginBottom: '1rem', borderBottom: '1px solid #d5e2dd', paddingBottom: '0.75rem' }}>
               <div>
-                <h2 id="outcome-dialog-title" style={{ margin: 0, fontSize: '1.18rem', fontWeight: '800', color: '#38bdf8' }}>
+                <h2 id="outcome-dialog-title" style={{ margin: 0, fontSize: '1.18rem', fontWeight: '800', color: '#0f766e' }}>
                   📞 Contacto Comercial, Transcripción IA y Resultado — {activeOutcomeCall.condoName || 'Condominio'}
                 </h2>
-                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.82rem', color: '#334155', marginTop: '0.25rem' }}>
                   👤 Contacto: <strong>{activeOutcomeCall.clientName || 'Interesado'}</strong> • 📱 Teléfono: <strong>+{String(activeOutcomeCall.clientPhone || activeOutcomeCall.phone || '').replace(/[^0-9]/g, '')}</strong> • 🏘️ {activeOutcomeCall.units || 'Por confirmar'} unid.
                 </div>
               </div>
@@ -4929,7 +4907,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   }
                   outcomeDialogRef.current?.close();
                 }}
-                style={{ background: 'rgba(239,68,68,0.15)', color: '#fca5a5', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '8px', padding: '0.35rem 0.7rem', cursor: 'pointer', fontWeight: '700' }}
+                style={{ background: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.35rem 0.7rem', cursor: 'pointer', fontWeight: '700' }}
               >
                 ✕ Cerrar
               </button>
@@ -4939,12 +4917,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             <div style={{
               padding: '1rem',
               borderRadius: '12px',
-              background: 'rgba(88, 28, 135, 0.18)',
+              background: '#f5f3ff',
               border: '1px solid rgba(192, 132, 252, 0.4)',
               marginBottom: '1.1rem'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.6rem' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#e9d5ff' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#6d28d9' }}>
                   🎙️ PASO 6: TRANSCRIPCIÓN DE LA LLAMADA Y EXTRACCIÓN DE RESUMEN CON IA (GEMINI FLASH)
                 </div>
                 <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -4968,9 +4946,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   <label style={{
                     padding: '0.45rem 0.85rem',
                     borderRadius: '8px',
-                    background: 'rgba(56, 189, 248, 0.2)',
-                    border: '1px solid rgba(56, 189, 248, 0.45)',
-                    color: '#38bdf8',
+                    background: '#ecfdf5',
+                    border: '1px solid #a7f3d0',
+                    color: '#0f766e',
                     fontWeight: '700',
                     fontSize: '0.76rem',
                     cursor: 'pointer'
@@ -4993,7 +4971,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       borderRadius: '8px',
                       border: '1px solid rgba(74, 222, 128, 0.5)',
                       background: 'rgba(22, 163, 74, 0.25)',
-                      color: '#4ade80',
+                      color: '#065f46',
                       fontWeight: '800',
                       fontSize: '0.78rem',
                       cursor: 'pointer'
@@ -5006,7 +4984,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
               <div className="panel-2col-grid">
                 <div>
-                  <label htmlFor="oc-transcript" style={{ display: 'block', fontSize: '0.75rem', fontWeight: '700', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-transcript" style={{ display: 'block', fontSize: '0.75rem', fontWeight: '700', color: '#334155', marginBottom: '0.25rem' }}>
                     Transcripción completa de la conversación (o dicta / pega aquí):
                   </label>
                   <textarea
@@ -5015,12 +4993,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     placeholder="Pulsa 'Iniciar Transcripción por Micrófono' durante la llamada en altavoz o escribe aquí lo conversado con el cliente..."
                     value={outcomeForm.rawTranscript}
                     onChange={e => setOutcomeForm({ ...outcomeForm, rawTranscript: e.target.value })}
-                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)', fontSize: '0.78rem' }}
+                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd', fontSize: '0.78rem' }}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="oc-aisummary" style={{ display: 'block', fontSize: '0.75rem', fontWeight: '700', color: '#e9d5ff', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-aisummary" style={{ display: 'block', fontSize: '0.75rem', fontWeight: '700', color: '#6d28d9', marginBottom: '0.25rem' }}>
                     🧠 Resumen Ejecutivo extraído por IA (Acuerdos, Dudas y Compromisos):
                   </label>
                   <textarea
@@ -5029,7 +5007,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     placeholder="Al pulsar 'Extraer Resumen Ejecutivo con IA', Gemini Flash resumirá aquí todos los puntos clave de la llamada..."
                     value={outcomeForm.aiSummary}
                     onChange={e => setOutcomeForm({ ...outcomeForm, aiSummary: e.target.value })}
-                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#f3e8ff', border: '1px solid rgba(192,132,252,0.4)', fontSize: '0.78rem' }}
+                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#f3e8ff', border: '1px solid rgba(192,132,252,0.4)', fontSize: '0.78rem' }}
                   />
                 </div>
               </div>
@@ -5039,14 +5017,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             <form onSubmit={handleSubmitContactOutcome} style={{ display: 'grid', gap: '0.85rem' }}>
               <div className="panel-1-2-grid">
                 <div>
-                  <label htmlFor="oc-method" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-method" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#334155', marginBottom: '0.25rem' }}>
                     Vía del Contacto Realizado
                   </label>
                   <select
                     id="oc-method"
                     value={outcomeForm.contactMethod}
                     onChange={e => setOutcomeForm({ ...outcomeForm, contactMethod: e.target.value })}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                   >
                     <option value="llamada">📞 Llamada Telefónica</option>
                     <option value="whatsapp">💬 Conversación por WhatsApp</option>
@@ -5055,14 +5033,14 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 </div>
 
                 <div>
-                  <label htmlFor="oc-outcome" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '800', color: '#4ade80', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-outcome" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '800', color: '#065f46', marginBottom: '0.25rem' }}>
                     ¿Cuál fue el Resultado de este Contacto? (Paso 5 y Actualización del Túnel Paso 7) *
                   </label>
                   <select
                     id="oc-outcome"
                     value={outcomeForm.outcome}
                     onChange={e => setOutcomeForm({ ...outcomeForm, outcome: e.target.value })}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#060d18', color: '#4ade80', border: '1px solid rgba(74, 222, 128, 0.45)', fontWeight: '700' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', background: '#f8faf9', color: '#065f46', border: '1px solid rgba(74, 222, 128, 0.45)', fontWeight: '700' }}
                   >
                     {CONTACT_OUTCOME_OPTIONS.map(opt => (
                       <option key={opt.id} value={opt.id}>{opt.label}</option>
@@ -5075,15 +5053,15 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               <div style={{
                 padding: '0.85rem',
                 borderRadius: '10px',
-                background: 'rgba(245, 158, 11, 0.12)',
-                border: '1px solid rgba(245, 158, 11, 0.4)'
+                background: '#fffbeb',
+                border: '1px solid #fde68a'
               }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: '800', color: '#fbbf24', marginBottom: '0.45rem' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: '800', color: '#b45309', marginBottom: '0.45rem' }}>
                   📅 ¿Requiere volver a contactar o agendar el Demo / Seguimiento? (Genera alarma .ics y notificación al celular):
                 </div>
                 <div className="panel-3col-grid">
                   <div>
-                    <label htmlFor="oc-nextdate" style={{ display: 'block', fontSize: '0.75rem', color: '#cbd5e1', marginBottom: '0.2rem' }}>
+                    <label htmlFor="oc-nextdate" style={{ display: 'block', fontSize: '0.75rem', color: '#334155', marginBottom: '0.2rem' }}>
                       Fecha del Próximo Contacto
                     </label>
                     <input
@@ -5091,12 +5069,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       type="date"
                       value={outcomeForm.nextContactDate}
                       onChange={e => setOutcomeForm({ ...outcomeForm, nextContactDate: e.target.value })}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="oc-nexttime" style={{ display: 'block', fontSize: '0.75rem', color: '#cbd5e1', marginBottom: '0.2rem' }}>
+                    <label htmlFor="oc-nexttime" style={{ display: 'block', fontSize: '0.75rem', color: '#334155', marginBottom: '0.2rem' }}>
                       Hora del Próximo Contacto
                     </label>
                     <input
@@ -5104,19 +5082,19 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                       type="time"
                       value={outcomeForm.nextContactTime}
                       onChange={e => setOutcomeForm({ ...outcomeForm, nextContactTime: e.target.value })}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="oc-nextchan" style={{ display: 'block', fontSize: '0.75rem', color: '#cbd5e1', marginBottom: '0.2rem' }}>
+                    <label htmlFor="oc-nextchan" style={{ display: 'block', fontSize: '0.75rem', color: '#334155', marginBottom: '0.2rem' }}>
                       Medio para el Próximo Contacto
                     </label>
                     <select
                       id="oc-nextchan"
                       value={outcomeForm.nextContactChannel}
                       onChange={e => setOutcomeForm({ ...outcomeForm, nextContactChannel: e.target.value })}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                     >
                       <option value="llamada">📞 Llamar por Teléfono</option>
                       <option value="whatsapp">💬 Escribir por WhatsApp</option>
@@ -5127,7 +5105,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
               <div className="panel-2col-grid">
                 <div>
-                  <label htmlFor="oc-notes" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-notes" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                     Observaciones adicionales del Agente Comercial
                   </label>
                   <input
@@ -5136,12 +5114,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     placeholder="Ej. Solicitaron propuesta formal para presentar el jueves..."
                     value={outcomeForm.notes}
                     onChange={e => setOutcomeForm({ ...outcomeForm, notes: e.target.value })}
-                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="oc-nexttask" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#cbd5e1', marginBottom: '0.25rem' }}>
+                  <label htmlFor="oc-nexttask" style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#334155', marginBottom: '0.25rem' }}>
                     Próxima Tarea Obligatoria (Se actualiza automáticamente o personalízala)
                   </label>
                   <input
@@ -5150,7 +5128,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                     placeholder="Se generará automáticamente según el resultado si lo dejas en blanco"
                     value={outcomeForm.nextTask}
                     onChange={e => setOutcomeForm({ ...outcomeForm, nextTask: e.target.value })}
-                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#060d18', color: '#fff', border: '1px solid rgba(148,163,184,0.3)' }}
+                    style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', background: '#f8faf9', color: '#0f172a', border: '1px solid #d5e2dd' }}
                   />
                 </div>
               </div>
@@ -5159,7 +5137,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 <button
                   type="button"
                   onClick={() => outcomeDialogRef.current?.close()}
-                  style={{ padding: '0.7rem 1.2rem', borderRadius: '8px', background: 'rgba(148,163,184,0.15)', color: '#cbd5e1', border: 'none', fontWeight: '700', cursor: 'pointer' }}
+                  style={{ padding: '0.7rem 1.2rem', borderRadius: '8px', background: '#f1f5f3', color: '#334155', border: 'none', fontWeight: '700', cursor: 'pointer' }}
                 >
                   Cancelar
                 </button>
@@ -5182,7 +5160,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            background: 'rgba(2, 6, 23, 0.78)',
+            background: '#ffffff',
             backdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
@@ -5195,12 +5173,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             style={{
               width: '100%',
               maxWidth: '460px',
-              background: '#0f172a',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
+              background: '#ffffff',
+              border: '1px solid #a7f3d0',
               borderRadius: '18px',
               padding: '1.35rem',
-              color: '#f8fafc',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.6)'
+              color: '#0f172a',
+              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.22)'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
@@ -5209,9 +5187,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 type="button"
                 onClick={() => setShowWaReconnectModal(false)}
                 style={{
-                  background: 'rgba(148,163,184,0.15)',
+                  background: '#f1f5f3',
                   border: 'none',
-                  color: '#cbd5e1',
+                  color: '#334155',
                   borderRadius: '8px',
                   padding: '0.3rem 0.6rem',
                   cursor: 'pointer',
@@ -5226,8 +5204,8 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
               style={{
                 padding: '0.85rem 1rem',
                 borderRadius: '12px',
-                background: waStatus?.whatsapp_status === 'connected' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.12)',
-                border: `1px solid ${waStatus?.whatsapp_status === 'connected' ? 'rgba(16, 185, 129, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+                background: waStatus?.whatsapp_status === 'connected' ? '#ecfdf5' : '#fffbeb',
+                border: `1px solid ${waStatus?.whatsapp_status === 'connected' ? '#a7f3d0' : '#fde68a'}`,
                 marginBottom: '1rem',
                 fontSize: '0.86rem'
               }}
@@ -5241,12 +5219,12 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   : '⏳ Sincronizando / Desconectado'}
               </div>
               {waStatus?.whatsapp_connected_user && waStatus?.whatsapp_status === 'connected' && (
-                <div style={{ fontSize: '0.8rem', color: '#a7f3d0' }}>
+                <div style={{ fontSize: '0.8rem', color: '#065f46' }}>
                   Línea activa: <strong>{waStatus.whatsapp_connected_user}</strong>
                 </div>
               )}
               {waStatus?.error && (
-                <div style={{ fontSize: '0.78rem', color: '#fca5a5', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.78rem', color: '#b91c1c', marginTop: '0.25rem' }}>
                   Detalle: {waStatus.error}
                 </div>
               )}
@@ -5254,7 +5232,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
 
             {waStatus?.whatsapp_status !== 'connected' && waStatus?.whatsapp_qr_data_url ? (
               <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginBottom: '0.6rem' }}>
+                <div style={{ fontSize: '0.82rem', color: '#334155', marginBottom: '0.6rem' }}>
                   Abre WhatsApp en el teléfono principal → <strong>Dispositivos vinculados</strong> → <strong>Vincular un dispositivo</strong> y escanea este QR:
                 </div>
                 <img
@@ -5271,7 +5249,7 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                 />
               </div>
             ) : waStatus?.whatsapp_status !== 'connected' ? (
-              <div style={{ textAlign: 'center', padding: '1rem', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.6)', border: '1px dashed rgba(148,163,184,0.3)', marginBottom: '1rem', fontSize: '0.82rem', color: '#94a3b8' }}>
+              <div style={{ textAlign: 'center', padding: '1rem', borderRadius: '12px', background: '#ffffff', border: '1px dashed #d5e2dd', marginBottom: '1rem', fontSize: '0.82rem', color: '#52616b' }}>
                 Si el código QR no aparece automáticamente en unos segundos, presiona <strong>⚡ Generar Nuevo QR / Reconectar</strong>.
               </div>
             ) : null}
@@ -5284,9 +5262,9 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
                   flex: '1 1 140px',
                   padding: '0.65rem 0.9rem',
                   borderRadius: '10px',
-                  border: '1px solid rgba(148,163,184,0.35)',
+                  border: '1px solid #d5e2dd',
                   background: 'transparent',
-                  color: '#e2e8f0',
+                  color: '#0f172a',
                   fontWeight: 700,
                   fontSize: '0.82rem',
                   cursor: 'pointer'

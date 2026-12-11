@@ -144,23 +144,23 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.92)',
-          border: '1px solid rgba(56, 189, 248, 0.3)',
+          background: '#ffffff',
+          border: '1px solid #a7f3d0',
           borderRadius: '16px',
           padding: '1.25rem'
         }}
       >
-        <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc' }}>
+        <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
           🎥 Subir Nuevo Video Tutorial (Nativo para WhatsApp)
         </h3>
-        <p style={{ margin: '0 0 1rem 0', fontSize: '0.84rem', color: '#94a3b8' }}>
+        <p style={{ margin: '0 0 1rem 0', fontSize: '0.84rem', color: '#52616b' }}>
           Sube archivos <strong>.mp4</strong> (hasta 25 MB, se reproducen directo dentro de WhatsApp) o pega una URL. Indica cuándo debe usarlo la IA y los agentes lo enviarán automáticamente cuando corresponda.
         </p>
 
         <form onSubmit={handleCreate} style={{ display: 'grid', gap: '0.85rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
                 Título del Tutorial *
               </label>
               <input
@@ -174,15 +174,15 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   boxSizing: 'border-box',
                   padding: '0.6rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(148,163,184,0.3)',
-                  background: '#060d18',
-                  color: '#fff'
+                  border: '1px solid #d5e2dd',
+                  background: '#f8faf9',
+                  color: '#0f172a'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
                 Audiencia / Quién lo recibe *
               </label>
               <select
@@ -193,9 +193,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   boxSizing: 'border-box',
                   padding: '0.6rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(148,163,184,0.3)',
-                  background: '#060d18',
-                  color: '#fff'
+                  border: '1px solid #d5e2dd',
+                  background: '#f8faf9',
+                  color: '#0f172a'
                 }}
               >
                 <option value="garita">🛡️ Garitas / Vigilantes (se envía también al dar bienvenida)</option>
@@ -207,7 +207,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
               Cuándo deben enviarlo los agentes (instrucción para la IA) *
             </label>
             <textarea
@@ -221,16 +221,16 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                 boxSizing: 'border-box',
                 padding: '0.6rem 0.75rem',
                 borderRadius: '8px',
-                border: '1px solid rgba(148,163,184,0.3)',
-                background: '#060d18',
-                color: '#fff'
+                border: '1px solid #d5e2dd',
+                background: '#f8faf9',
+                color: '#0f172a'
               }}
             />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
                 Subir archivo MP4 (máx. 25 MB)
               </label>
               <input
@@ -242,16 +242,16 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   boxSizing: 'border-box',
                   padding: '0.5rem',
                   borderRadius: '8px',
-                  border: '1px dashed rgba(56,189,248,0.4)',
-                  background: '#060d18',
-                  color: '#cbd5e1',
+                  border: '1px dashed #a7f3d0',
+                  background: '#f8faf9',
+                  color: '#334155',
                   fontSize: '0.8rem'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
                 O pegar URL externa (.mp4 / YouTube)
               </label>
               <input
@@ -265,9 +265,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   boxSizing: 'border-box',
                   padding: '0.6rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(148,163,184,0.3)',
-                  background: '#060d18',
-                  color: '#fff',
+                  border: '1px solid #d5e2dd',
+                  background: '#f8faf9',
+                  color: '#0f172a',
                   opacity: videoFile ? 0.55 : 1
                 }}
               />
@@ -275,7 +275,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '0.3rem' }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
               Texto de acompañamiento en WhatsApp (opcional)
             </label>
             <input
@@ -288,9 +288,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                 boxSizing: 'border-box',
                 padding: '0.6rem 0.75rem',
                 borderRadius: '8px',
-                border: '1px solid rgba(148,163,184,0.3)',
-                background: '#060d18',
-                color: '#fff'
+                border: '1px solid #d5e2dd',
+                background: '#f8faf9',
+                color: '#0f172a'
               }}
             />
           </div>
@@ -303,7 +303,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                 padding: '0.7rem 1.35rem',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #0ea5e9, #2563eb)',
+                background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)',
                 color: '#fff',
                 fontWeight: 800,
                 cursor: submitting ? 'not-allowed' : 'pointer',
@@ -318,20 +318,20 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
 
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.92)',
-          border: '1px solid rgba(148, 163, 184, 0.25)',
+          background: '#ffffff',
+          border: '1px solid #d5e2dd',
           borderRadius: '16px',
           padding: '1.25rem'
         }}
       >
-        <strong style={{ fontSize: '1rem', color: '#f8fafc', display: 'block', marginBottom: '0.85rem' }}>
+        <strong style={{ fontSize: '1rem', color: '#0f172a', display: 'block', marginBottom: '0.85rem' }}>
           📚 Biblioteca de Tutoriales ({tutorials.length})
         </strong>
 
         {loading ? (
-          <div style={{ color: '#94a3b8', padding: '1rem' }}>Cargando tutoriales...</div>
+          <div style={{ color: '#52616b', padding: '1rem' }}>Cargando tutoriales...</div>
         ) : tutorials.length === 0 ? (
-          <div style={{ color: '#94a3b8', padding: '1rem' }}>
+          <div style={{ color: '#52616b', padding: '1rem' }}>
             Aún no has subido ningún video tutorial. Sube tu primer video arriba para que los agentes comiencen a enviarlo.
           </div>
         ) : (
@@ -342,18 +342,18 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                 style={{
                   padding: '1rem',
                   borderRadius: '12px',
-                  border: `1px solid ${t.active !== false ? 'rgba(16, 185, 129, 0.35)' : 'rgba(148,163,184,0.2)'}`,
-                  background: '#060d18',
+                  border: `1px solid ${t.active !== false ? '#a7f3d0' : '#d5e2dd'}`,
+                  background: '#f8faf9',
                   display: 'grid',
                   gap: '0.75rem'
                 }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem' }}>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#f8fafc' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#0f172a' }}>
                       🎬 {t.title}
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#38bdf8', marginTop: '0.2rem', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.78rem', color: '#0f766e', marginTop: '0.2rem', fontWeight: 700 }}>
                       {AUDIENCE_LABELS[t.audience] || AUDIENCE_LABELS.todos}
                       {t.fileSizeBytes ? ` • ${(t.fileSizeBytes / (1024 * 1024)).toFixed(1)} MB` : ''}
                     </div>
@@ -365,9 +365,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                       style={{
                         padding: '0.35rem 0.7rem',
                         borderRadius: '8px',
-                        border: 'none',
-                        background: t.active !== false ? 'rgba(16,185,129,0.2)' : 'rgba(148,163,184,0.2)',
-                        color: t.active !== false ? '#34d399' : '#94a3b8',
+                        border: t.active !== false ? '1px solid #a7f3d0' : '1px solid #d5e2dd',
+                        background: t.active !== false ? '#ecfdf5' : '#f1f5f3',
+                        color: t.active !== false ? '#065f46' : '#52616b',
                         fontWeight: 700,
                         fontSize: '0.75rem',
                         cursor: 'pointer'
@@ -381,9 +381,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                       style={{
                         padding: '0.35rem 0.65rem',
                         borderRadius: '8px',
-                        border: '1px solid rgba(239,68,68,0.4)',
+                        border: '1px solid #fecaca',
                         background: 'transparent',
-                        color: '#fca5a5',
+                        color: '#b91c1c',
                         fontWeight: 700,
                         fontSize: '0.75rem',
                         cursor: 'pointer'
@@ -395,7 +395,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                 </div>
 
                 {t.whenToUse && (
-                  <div style={{ fontSize: '0.82rem', color: '#cbd5e1', background: 'rgba(15,23,42,0.8)', padding: '0.55rem 0.75rem', borderRadius: '8px' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#334155', background: '#ffffff', padding: '0.55rem 0.75rem', borderRadius: '8px' }}>
                     <strong>Cuándo enviarlo:</strong> {t.whenToUse}
                   </div>
                 )}
@@ -408,7 +408,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                     style={{ width: '100%', maxHeight: '280px', borderRadius: '10px', background: '#000' }}
                   />
                 ) : t.videoUrl ? (
-                  <a href={t.videoUrl} target="_blank" rel="noreferrer" style={{ color: '#38bdf8', fontSize: '0.82rem' }}>
+                  <a href={t.videoUrl} target="_blank" rel="noreferrer" style={{ color: '#0f766e', fontSize: '0.82rem' }}>
                     🔗 {t.videoUrl}
                   </a>
                 ) : null}
@@ -423,9 +423,9 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                       flex: '1 1 200px',
                       padding: '0.45rem 0.7rem',
                       borderRadius: '8px',
-                      border: '1px solid rgba(148,163,184,0.3)',
-                      background: '#0f172a',
-                      color: '#fff',
+                      border: '1px solid #d5e2dd',
+                      background: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.8rem'
                     }}
                   />

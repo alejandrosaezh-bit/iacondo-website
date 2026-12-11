@@ -1,0 +1,783 @@
+/* ==========================================================================
+   IA CONDO — PANEL CORPORATIVO UNIFICADO (Estética Editorial Limpia & Esmeralda)
+   Coherente con IA Condo Studio (panel.iacondo.com)
+   ========================================================================== */
+
+.ia-panel-login-page {
+  --panel-bg: #f6f8f7;
+  --panel-surface: #ffffff;
+  --panel-surface-muted: #f8faf9;
+  --panel-border: #e3ebe8;
+  --panel-border-strong: #c8dcd5;
+  --panel-ink: #0f172a;
+  --panel-ink-muted: #52616b;
+  --panel-ink-soft: #7b8a94;
+  --panel-emerald: #0f766e;
+  --panel-emerald-dark: #0d5f59;
+  --panel-emerald-soft: #ecfdf5;
+  --panel-emerald-ink: #065f46;
+
+  min-height: 100dvh;
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+    var(--panel-bg);
+  color: var(--panel-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ia-panel-login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 22px;
+  padding: 2.2rem 2rem;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.ia-panel-login-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.78rem;
+  border-radius: 999px;
+  background: var(--panel-emerald-soft);
+  color: var(--panel-emerald-ink);
+  border: 1px solid #bbf7d0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ia-panel-login-input {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: 11px;
+  border: 1px solid #d5e2dd;
+  background: var(--panel-surface-muted);
+  color: var(--panel-ink);
+  font-size: 0.92rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ia-panel-login-input:focus {
+  border-color: var(--panel-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.ia-panel-login-btn {
+  width: 100%;
+  padding: 0.88rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #0b5d40 0%, #0f766e 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(11, 93, 64, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.ia-panel-login-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(11, 93, 64, 0.28);
+}
+
+.ia-panel-login-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   SHELL PRINCIPAL DEL PANEL (2 COLUMNAS COMO IA CONDO STUDIO)
+   ========================================================================== */
+.ia-panel-shell {
+  --panel-bg: #f6f8f7;
+  --panel-surface: #ffffff;
+  --panel-surface-muted: #f8faf9;
+  --panel-border: #e3ebe8;
+  --panel-border-strong: #c8dcd5;
+  --panel-ink: #0f172a;
+  --panel-ink-muted: #52616b;
+  --panel-ink-soft: #7b8a94;
+  --panel-emerald: #0f766e;
+  --panel-emerald-dark: #0d5f59;
+  --panel-emerald-soft: #ecfdf5;
+  --panel-emerald-ink: #065f46;
+  --panel-amber-soft: #fffbeb;
+  --panel-amber-ink: #b45309;
+
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.ia-panel-shell * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* SIDEBAR IZQUIERDO */
+.ia-panel-sidebar {
+  background: var(--panel-surface);
+  border-right: 1px solid var(--panel-border);
+  padding: 1.05rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 40;
+}
+
+.ia-panel-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0 0.2rem;
+}
+
+.ia-panel-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ia-panel-brand-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--panel-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.ia-panel-brand-sub {
+  font-size: 0.7rem;
+  color: var(--panel-ink-soft);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.ia-panel-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  background: var(--panel-emerald-soft);
+  color: var(--panel-emerald-ink);
+  border: 1px solid #bbf7d0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.ia-panel-status-pill:hover {
+  background: #d1fae5;
+}
+
+.ia-panel-status-pill.is-warn {
+  background: var(--panel-amber-soft);
+  color: var(--panel-amber-ink);
+  border-color: #fde68a;
+}
+
+.ia-panel-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.ia-panel-status-pill.is-warn .ia-panel-status-dot {
+  background: #f59e0b;
+}
+
+/* TARJETA SELECTOR DE VISTA / EQUIPO */
+.ia-panel-switcher-card {
+  background: var(--panel-surface-muted);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 0.65rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ia-panel-eyebrow {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panel-ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ia-panel-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  background: #edf3f0;
+  padding: 0.2rem;
+  border-radius: 10px;
+}
+
+.ia-panel-mode-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.34rem 0.4rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: var(--panel-ink-muted);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ia-panel-mode-btn.is-active {
+  background: #ffffff;
+  color: var(--panel-emerald-ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-weight: 800;
+}
+
+.ia-panel-select {
+  width: 100%;
+  border: 1px solid #d5e2dd;
+  background: #ffffff;
+  color: var(--panel-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 0.44rem 0.55rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.ia-panel-select:focus {
+  border-color: var(--panel-emerald);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.ia-panel-new-lead-btn {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px dashed var(--panel-border-strong);
+  background: #ffffff;
+  color: var(--panel-emerald);
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+}
+
+.ia-panel-new-lead-btn:hover {
+  background: var(--panel-emerald-soft);
+  border-color: var(--panel-emerald);
+}
+
+/* NAVEGACIÓN LATERAL VERTICAL */
+.ia-panel-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.ia-panel-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.56rem 0.72rem;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ia-panel-nav-item:hover {
+  background: #f1f6f4;
+  color: var(--panel-ink);
+}
+
+.ia-panel-nav-item.is-active {
+  background: var(--panel-emerald-soft);
+  color: var(--panel-emerald-ink);
+  font-weight: 700;
+  border-color: #d1fae5;
+}
+
+.ia-panel-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ia-panel-nav-icon {
+  font-size: 0.92rem;
+  width: 1.15rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ia-panel-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ia-panel-nav-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.1rem 0.44rem;
+  border-radius: 999px;
+  background: #eef3f1;
+  color: var(--panel-ink-muted);
+  flex-shrink: 0;
+}
+
+.ia-panel-nav-item.is-active .ia-panel-nav-badge {
+  background: #ffffff;
+  color: var(--panel-emerald-ink);
+  border: 1px solid #bbf7d0;
+}
+
+.ia-panel-nav-badge.is-alert {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* PIE DEL SIDEBAR */
+.ia-panel-sidebar-footer {
+  border-top: 1px solid var(--panel-border);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ia-panel-util-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+}
+
+.ia-panel-util-btn {
+  padding: 0.42rem 0.6rem;
+  border-radius: 9px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-surface-muted);
+  color: var(--panel-ink-muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: all 0.15s ease;
+}
+
+.ia-panel-util-btn:hover {
+  background: var(--panel-emerald-soft);
+  color: var(--panel-emerald-ink);
+  border-color: #bbf7d0;
+}
+
+.ia-panel-user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.62rem;
+  border-radius: 11px;
+  background: var(--panel-surface-muted);
+  border: 1px solid var(--panel-border);
+}
+
+.ia-panel-user-name {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--panel-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ia-panel-user-role {
+  font-size: 0.66rem;
+  color: var(--panel-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ia-panel-logout-btn {
+  padding: 0.26rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ia-panel-logout-btn:hover {
+  background: #fee2e2;
+}
+
+/* ==========================================================================
+   ÁREA PRINCIPAL DE CONTENIDO
+   ========================================================================== */
+.ia-panel-main-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  background: var(--panel-bg);
+}
+
+.ia-panel-mobile-topbar {
+  display: none;
+}
+
+.ia-panel-content {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 1.35rem 1.65rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* HERO BANNER ESMERALDA / BOSQUE (IDENTIDAD STUDIO) */
+.ia-panel-hero {
+  background: linear-gradient(135deg, #0b5d40 0%, #093d35 55%, #072227 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 1.4rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: 0 12px 30px rgba(7, 34, 39, 0.16);
+}
+
+.ia-panel-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ia-panel-hero-title {
+  margin: 0;
+  font-size: clamp(1.18rem, 1rem + 0.6vw, 1.48rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.ia-panel-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  margin-top: 0.4rem;
+}
+
+.ia-panel-hero-desc {
+  margin: 0.42rem 0 0 0;
+  font-size: 0.84rem;
+  color: rgba(236, 253, 245, 0.86);
+  line-height: 1.48;
+  max-width: 780px;
+}
+
+.ia-panel-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.ia-panel-btn-white {
+  padding: 0.55rem 1.05rem;
+  border-radius: 10px;
+  border: none;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.ia-panel-btn-white:hover {
+  background: #f0fdf4;
+  transform: translateY(-1px);
+}
+
+.ia-panel-btn-glass {
+  padding: 0.54rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  transition: background 0.14s ease;
+}
+
+.ia-panel-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* TARJETAS KPI ESTILO STUDIO */
+.ia-panel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ia-panel-kpi-card {
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ia-panel-kpi-card:hover {
+  border-color: var(--panel-border-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.ia-panel-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ia-panel-kpi-label {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--panel-ink-soft);
+}
+
+.ia-panel-kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ia-panel-kpi-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--panel-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.ia-panel-kpi-unit {
+  font-size: 0.78rem;
+  color: var(--panel-ink-muted);
+  font-weight: 500;
+}
+
+.ia-panel-kpi-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--panel-emerald);
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ia-panel-kpi-link:hover {
+  text-decoration: underline;
+}
+
+.ia-panel-kpi-link.is-amber {
+  color: #c2410c;
+}
+
+/* INTEGRACIÓN SIN COSTURAS DE AGENT STUDIO DENTRO DEL PANEL CLARO */
+.ia-panel-content .ia-studio-shell {
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  border-radius: 18px;
+}
+
+/* CONTROLES DE FORMULARIO LIMPIOS DENTRO DEL PANEL */
+.ia-panel-shell input:not([type='checkbox']):not([type='radio']),
+.ia-panel-shell select,
+.ia-panel-shell textarea {
+  font-family: inherit;
+}
+
+.ia-panel-shell input:not([type='checkbox']):not([type='radio']):focus,
+.ia-panel-shell select:focus,
+.ia-panel-shell textarea:focus {
+  outline: none;
+  border-color: #0f766e !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* MODALES <dialog> EN ESTÉTICA CLARA STUDIO */
+.ia-panel-shell dialog {
+  margin: auto;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e3ebe8;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  max-width: min(640px, calc(100vw - 1.5rem));
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.ia-panel-shell dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* PIE DE PÁGINA FISCAL DEL PANEL */
+.ia-panel-footer {
+  margin-top: 2rem;
+  padding: 1.15rem 1rem 0.5rem;
+  border-top: 1px solid var(--panel-border);
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--panel-ink-soft);
+  line-height: 1.55;
+}
+
+/* RESPONSIVE TABLET Y MÓVIL */
+@media (max-width: 1120px) {
+  .ia-panel-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ia-panel-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ia-panel-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+    padding: 0.8rem 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .ia-panel-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+
+  .ia-panel-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ia-panel-nav-item {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0.46rem 0.7rem;
+    font-size: 0.77rem;
+  }
+
+  .ia-panel-content {
+    padding: 1rem 0.9rem 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ia-panel-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ia-panel-hero {
+    padding: 1.1rem 1.05rem;
+  }
+}

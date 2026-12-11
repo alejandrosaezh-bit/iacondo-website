@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
 const B2B_PLANS = [
-  { id: 'free', label: '🌱 Comunidad Gratis ($0/mes)', defaultMonthlyUSD: 0, color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.16)' },
-  { id: 'basic', label: '🏘️ Residencial Básico ($19/mes)', defaultMonthlyUSD: 19, color: '#7dd3fc', bg: 'rgba(56, 189, 248, 0.16)' },
-  { id: 'pro', label: '⭐ Condominio Pro IA ($39/mes)', defaultMonthlyUSD: 39, color: '#fde68a', bg: 'rgba(251, 191, 36, 0.18)' },
-  { id: 'enterprise', label: '🏢 Gran Conjunto / Admin ($79+/mes)', defaultMonthlyUSD: 79, color: '#e9d5ff', bg: 'rgba(168, 85, 247, 0.18)' }
+  { id: 'free', label: '🌱 Comunidad Gratis ($0/mes)', defaultMonthlyUSD: 0, color: '#1d4ed8', bg: '#eff6ff' },
+  { id: 'basic', label: '🏘️ Residencial Básico ($19/mes)', defaultMonthlyUSD: 19, color: '#0f766e', bg: '#f0f9ff' },
+  { id: 'pro', label: '⭐ Condominio Pro IA ($39/mes)', defaultMonthlyUSD: 39, color: '#b45309', bg: '#fffbeb' },
+  { id: 'enterprise', label: '🏢 Gran Conjunto / Admin ($79+/mes)', defaultMonthlyUSD: 79, color: '#6d28d9', bg: '#f5f3ff' }
 ];
 
 const SUB_STATUSES = [
-  { id: 'trial', label: '🎁 Prueba 30 Días IA Gratis', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.18)' },
-  { id: 'active', label: '💎 Suscripción B2B Activa', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)' },
-  { id: 'free', label: '🌱 Plan Gratis Activo', color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.16)' },
-  { id: 'past_due', label: '⚠️ Pago Pendiente', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.18)' },
-  { id: 'cancelled', label: '⏸️ Pausado / Cancelado', color: '#fca5a5', bg: 'rgba(239, 68, 68, 0.16)' }
+  { id: 'trial', label: '🎁 Prueba 30 Días IA Gratis', color: '#6d28d9', bg: '#f5f3ff' },
+  { id: 'active', label: '💎 Suscripción B2B Activa', color: '#065f46', bg: '#ecfdf5' },
+  { id: 'free', label: '🌱 Plan Gratis Activo', color: '#1d4ed8', bg: '#eff6ff' },
+  { id: 'past_due', label: '⚠️ Pago Pendiente', color: '#b45309', bg: '#fffbeb' },
+  { id: 'cancelled', label: '⏸️ Pausado / Cancelado', color: '#b91c1c', bg: '#fef2f2' }
 ];
 
 function formatDate(val) {
@@ -299,8 +299,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
       {/* HEADER + SUBTABS */}
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.92)',
-          border: '1px solid rgba(56, 189, 248, 0.35)',
+          background: '#ffffff',
+          border: '1px solid #a7f3d0',
           borderRadius: '16px',
           padding: '1.15rem 1.25rem',
           display: 'flex',
@@ -310,10 +310,10 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '900', color: '#fff' }}>
+            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '900', color: '#0f172a' }}>
               🏢 Condominios Reales, Suscripciones B2B y Teléfonos Verificados (B2C / Garitas)
             </h2>
-            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#52616b' }}>
               Supervisa los condominios creados desde el onboarding progresivo, aprueba planes B2B y sigue el estado de los 30 días gratis de IA por teléfono.
             </p>
           </div>
@@ -342,9 +342,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               style={{
                 padding: '0.52rem 0.85rem',
                 borderRadius: '9px',
-                border: '1px solid rgba(16, 185, 129, 0.45)',
-                background: 'rgba(16, 185, 129, 0.14)',
-                color: '#6ee7b7',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
                 fontWeight: '800',
                 fontSize: '0.78rem',
                 cursor: 'pointer'
@@ -358,9 +358,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               style={{
                 padding: '0.52rem 0.9rem',
                 borderRadius: '9px',
-                border: '1px solid rgba(56, 189, 248, 0.4)',
-                background: 'rgba(14, 165, 233, 0.16)',
-                color: '#7dd3fc',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#0f766e',
                 fontWeight: '800',
                 fontSize: '0.8rem',
                 cursor: 'pointer'
@@ -374,14 +374,14 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
         {/* KPIs rápidos */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '0.65rem' }}>
           {[
-            { label: 'Condominios Reales', value: condominiums.length, color: '#38bdf8' },
-            { label: 'En Prueba 30d IA', value: trialCondosCount, color: '#c084fc' },
-            { label: 'Suscripciones B2B Pagas', value: activePaidCount, color: '#34d399' },
-            { label: 'Con Garita Conectada', value: garitasLinkedCount, color: '#fbbf24' },
-            { label: 'Teléfonos OTP Verificados', value: phoneIdentities.length, color: '#6ee7b7' }
+            { label: 'Condominios Reales', value: condominiums.length, color: '#0f766e' },
+            { label: 'En Prueba 30d IA', value: trialCondosCount, color: '#6d28d9' },
+            { label: 'Suscripciones B2B Pagas', value: activePaidCount, color: '#065f46' },
+            { label: 'Con Garita Conectada', value: garitasLinkedCount, color: '#b45309' },
+            { label: 'Teléfonos OTP Verificados', value: phoneIdentities.length, color: '#065f46' }
           ].map((k, i) => (
-            <div key={i} style={{ background: 'rgba(6, 13, 24, 0.72)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '11px', padding: '0.72rem 0.85rem' }}>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase' }}>{k.label}</div>
+            <div key={i} style={{ background: '#f8faf9', border: '1px solid #d5e2dd', borderRadius: '11px', padding: '0.72rem 0.85rem' }}>
+              <div style={{ fontSize: '0.7rem', color: '#52616b', fontWeight: '700', textTransform: 'uppercase' }}>{k.label}</div>
               <div style={{ fontSize: '1.35rem', fontWeight: '900', color: k.color, marginTop: '0.15rem' }}>{k.value}</div>
             </div>
           ))}
@@ -396,9 +396,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               style={{
                 padding: '0.5rem 0.9rem',
                 borderRadius: '9px',
-                border: subView === 'condominiums' ? '1px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.25)',
-                background: subView === 'condominiums' ? 'rgba(14, 165, 233, 0.22)' : 'rgba(6, 13, 24, 0.6)',
-                color: subView === 'condominiums' ? '#fff' : '#94a3b8',
+                border: subView === 'condominiums' ? '1px solid #38bdf8' : '1px solid #d5e2dd',
+                background: subView === 'condominiums' ? '#ecfdf5' : '#ffffff',
+                color: subView === 'condominiums' ? '#065f46' : '#52616b',
                 fontWeight: '800',
                 fontSize: '0.8rem',
                 cursor: 'pointer'
@@ -412,9 +412,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               style={{
                 padding: '0.5rem 0.9rem',
                 borderRadius: '9px',
-                border: subView === 'phones' ? '1px solid #10b981' : '1px solid rgba(148, 163, 184, 0.25)',
-                background: subView === 'phones' ? 'rgba(16, 185, 129, 0.22)' : 'rgba(6, 13, 24, 0.6)',
-                color: subView === 'phones' ? '#fff' : '#94a3b8',
+                border: subView === 'phones' ? '1px solid #10b981' : '1px solid #d5e2dd',
+                background: subView === 'phones' ? '#ecfdf5' : '#ffffff',
+                color: subView === 'phones' ? '#065f46' : '#52616b',
                 fontWeight: '800',
                 fontSize: '0.8rem',
                 cursor: 'pointer'
@@ -433,9 +433,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               style={{
                 padding: '0.5rem 0.8rem',
                 borderRadius: '9px',
-                border: '1px solid rgba(148, 163, 184, 0.25)',
-                background: '#0b1120',
-                color: '#fff',
+                border: '1px solid #d5e2dd',
+                background: '#f8faf9',
+                color: '#0f172a',
                 fontSize: '0.8rem',
                 flex: '1 1 200px',
                 maxWidth: '320px'
@@ -445,7 +445,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               <select
                 value={planFilter}
                 onChange={(e) => setPlanFilter(e.target.value)}
-                style={{ padding: '0.5rem 0.7rem', borderRadius: '9px', border: '1px solid rgba(148, 163, 184, 0.25)', background: '#0b1120', color: '#fff', fontSize: '0.8rem' }}
+                style={{ padding: '0.5rem 0.7rem', borderRadius: '9px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a', fontSize: '0.8rem' }}
               >
                 <option value="todos">Todos los planes</option>
                 <option value="trial">🎁 En Prueba 30d</option>
@@ -458,7 +458,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                style={{ padding: '0.5rem 0.7rem', borderRadius: '9px', border: '1px solid rgba(148, 163, 184, 0.25)', background: '#0b1120', color: '#fff', fontSize: '0.8rem' }}
+                style={{ padding: '0.5rem 0.7rem', borderRadius: '9px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a', fontSize: '0.8rem' }}
               >
                 <option value="todos">Todos los perfiles</option>
                 <option value="usuario">🏡 Usuario / Vecino (B2C)</option>
@@ -477,8 +477,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
             padding: '0.78rem 1rem',
             borderRadius: '10px',
             border: `1px solid ${feedback.type === 'error' ? 'rgba(239, 68, 68, 0.5)' : 'rgba(16, 185, 129, 0.5)'}`,
-            background: feedback.type === 'error' ? 'rgba(239, 68, 68, 0.14)' : 'rgba(16, 185, 129, 0.14)',
-            color: feedback.type === 'error' ? '#fca5a5' : '#6ee7b7',
+            background: feedback.type === 'error' ? '#fef2f2' : '#ecfdf5',
+            color: feedback.type === 'error' ? '#b91c1c' : '#065f46',
             fontSize: '0.82rem',
             fontWeight: '700',
             display: 'flex',
@@ -493,14 +493,14 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
 
       {/* CONTENIDO PRINCIPAL */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '14px' }}>
+        <div style={{ textAlign: 'center', padding: '2.5rem', color: '#52616b', background: '#ffffff', borderRadius: '14px' }}>
           ⏳ Cargando datos reales de IA Condo...
         </div>
       ) : subView === 'condominiums' ? (
         filteredCondos.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '14px', border: '1px dashed rgba(148, 163, 184, 0.25)' }}>
+          <div style={{ textAlign: 'center', padding: '2.5rem', color: '#52616b', background: '#ffffff', borderRadius: '14px', border: '1px dashed #d5e2dd' }}>
             <div style={{ fontSize: '2rem', marginBottom: '0.4rem' }}>🏢</div>
-            <div style={{ fontWeight: '800', color: '#e2e8f0' }}>No se encontraron condominios con este filtro.</div>
+            <div style={{ fontWeight: '800', color: '#0f172a' }}>No se encontraron condominios con este filtro.</div>
             <div style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
               Los condominios creados desde el onboarding progresivo en <strong>iacondo.com</strong> aparecerán automáticamente aquí.
             </div>
@@ -522,8 +522,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                 <div
                   key={cid}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.92)',
-                    border: '1px solid rgba(56, 189, 248, 0.28)',
+                    background: '#ffffff',
+                    border: '1px solid #a7f3d0',
                     borderRadius: '14px',
                     padding: '1.1rem',
                     display: 'flex',
@@ -535,15 +535,15 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.45rem' }}>
                       <div>
-                        <div style={{ fontWeight: '900', fontSize: '1rem', color: '#fff' }}>🏢 {c.name || 'Condominio sin nombre'}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+                        <div style={{ fontWeight: '900', fontSize: '1rem', color: '#0f172a' }}>🏢 {c.name || 'Condominio sin nombre'}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#52616b', marginTop: '0.15rem' }}>
                           {c.unitsCount || c.totalUnits || '—'} viviendas
                           {c.city || c.serviceZone ? ` · 📍 ${c.city || c.serviceZone}` : ''}
                           {c.createdAt ? ` · Alta: ${formatDate(c.createdAt)}` : ''}
                         </div>
                       </div>
                       {c.hasDemoData && (
-                        <span style={{ fontSize: '0.65rem', fontWeight: '900', padding: '0.16rem 0.48rem', borderRadius: '999px', background: 'rgba(245, 158, 11, 0.18)', color: '#fde68a', border: '1px solid rgba(245, 158, 11, 0.4)' }}>
+                        <span style={{ fontSize: '0.65rem', fontWeight: '900', padding: '0.16rem 0.48rem', borderRadius: '999px', background: '#fffbeb', color: '#b45309', border: '1px solid #fde68a' }}>
                           CON DEMO
                         </span>
                       )}
@@ -558,11 +558,11 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                       </span>
                     </div>
 
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.68rem 0.78rem', fontSize: '0.77rem', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.68rem 0.78rem', fontSize: '0.77rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                       <div>
                         🎁 <strong>Prueba 30 Días:</strong>{' '}
                         {trialDaysLeft !== null ? (
-                          <span style={{ color: trialDaysLeft <= 5 ? '#fca5a5' : '#6ee7b7', fontWeight: '800' }}>
+                          <span style={{ color: trialDaysLeft <= 5 ? '#b91c1c' : '#065f46', fontWeight: '800' }}>
                             {trialDaysLeft > 0 ? `Quedan ${trialDaysLeft} días (vence ${formatDate(sub.trialEndsAt || c.trialEndsAt)})` : `Vencida el ${formatDate(sub.trialEndsAt || c.trialEndsAt)}`}
                           </span>
                         ) : (
@@ -581,7 +581,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', paddingTop: '0.45rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', paddingTop: '0.45rem', borderTop: '1px solid #d5e2dd' }}>
                     <button
                       type="button"
                       onClick={() => openSubscriptionModal(c)}
@@ -590,7 +590,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                         padding: '0.52rem 0.78rem',
                         borderRadius: '8px',
                         border: 'none',
-                        background: 'linear-gradient(135deg, #0ea5e9, #10b981)',
+                        background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)',
                         color: '#fff',
                         fontWeight: '800',
                         fontSize: '0.76rem',
@@ -610,9 +610,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                         style={{
                           padding: '0.52rem 0.78rem',
                           borderRadius: '8px',
-                          background: 'rgba(37, 211, 102, 0.2)',
+                          background: '#ecfdf5',
                           border: '1px solid rgba(37, 211, 102, 0.45)',
-                          color: '#6ee7b7',
+                          color: '#065f46',
                           fontWeight: '800',
                           fontSize: '0.76rem',
                           textDecoration: 'none'
@@ -632,7 +632,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
           {/* BARRA DE AUDITORÍA Y REVOCACIÓN DE SEGURIDAD POR TELÉFONO */}
           <div
             style={{
-              background: 'rgba(15, 23, 42, 0.92)',
+              background: '#ffffff',
               border: '1px solid rgba(248, 113, 113, 0.35)',
               borderRadius: '14px',
               padding: '0.95rem 1.1rem',
@@ -644,10 +644,10 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
             }}
           >
             <div>
-              <div style={{ fontWeight: '900', color: '#fff', fontSize: '0.92rem' }}>
+              <div style={{ fontWeight: '900', color: '#0f172a', fontSize: '0.92rem' }}>
                 🛡️ Auditoría y Revocación de Seguridad por Teléfono
               </div>
-              <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+              <div style={{ fontSize: '0.76rem', color: '#52616b', marginTop: '0.15rem' }}>
                 Consulta en vivo todas las vinculaciones de cualquier número (condominios, juntas, garitas, portones GSM, panel y sesiones IA) o revócalo en cascada.
               </div>
             </div>
@@ -666,9 +666,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                 style={{
                   padding: '0.52rem 0.8rem',
                   borderRadius: '9px',
-                  border: '1px solid rgba(148, 163, 184, 0.3)',
-                  background: '#0b1120',
-                  color: '#fff',
+                  border: '1px solid #d5e2dd',
+                  background: '#f8faf9',
+                  color: '#0f172a',
                   fontSize: '0.8rem',
                   minWidth: '230px'
                 }}
@@ -679,9 +679,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                 style={{
                   padding: '0.52rem 0.9rem',
                   borderRadius: '9px',
-                  border: '1px solid rgba(56, 189, 248, 0.5)',
-                  background: 'rgba(14, 165, 233, 0.2)',
-                  color: '#7dd3fc',
+                  border: '1px solid #a7f3d0',
+                  background: '#ecfdf5',
+                  color: '#0f766e',
                   fontWeight: '800',
                   fontSize: '0.78rem',
                   cursor: auditInput.trim() ? 'pointer' : 'not-allowed'
@@ -693,9 +693,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
           </div>
 
           {filteredPhones.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '14px', border: '1px dashed rgba(148, 163, 184, 0.25)' }}>
+            <div style={{ textAlign: 'center', padding: '2.5rem', color: '#52616b', background: '#ffffff', borderRadius: '14px', border: '1px dashed #d5e2dd' }}>
               <div style={{ fontSize: '2rem', marginBottom: '0.4rem' }}>📲</div>
-              <div style={{ fontWeight: '800', color: '#e2e8f0' }}>Aún no hay teléfonos verificados en este filtro.</div>
+              <div style={{ fontWeight: '800', color: '#0f172a' }}>Aún no hay teléfonos verificados en este filtro.</div>
               <div style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
                 Cada Vecino, Miembro de Junta o Garita que valide su OTP de 6 dígitos aparecerá aquí para seguimiento de Sofía IA.
               </div>
@@ -709,10 +709,10 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                 const isGarita = roleRaw.includes('garita') || roleRaw.includes('guard') || (Array.isArray(p.garitas) && p.garitas.length > 0);
                 const isBoard = roleRaw.includes('board') || roleRaw.includes('junta') || roleRaw.includes('admin');
                 const roleBadge = isGarita
-                  ? { label: '🛡️ Garita', color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.18)' }
+                  ? { label: '🛡️ Garita', color: '#6d28d9', bg: 'rgba(167, 139, 250, 0.18)' }
                   : isBoard
-                  ? { label: '🏛️ Junta', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)' }
-                  : { label: '🏡 Usuario B2C', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)' };
+                  ? { label: '🏛️ Junta', color: '#0f766e', bg: 'rgba(56, 189, 248, 0.18)' }
+                  : { label: '🏡 Usuario B2C', color: '#065f46', bg: '#ecfdf5' };
 
                 const trialEnd = p.userSubscription?.trialEndsAt || p.aiTrialEndsAt || p.trialEndsAt || p.b2cSubscription?.trialEndsAt;
                 const daysLeft = getDaysLeft(trialEnd);
@@ -723,8 +723,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   <div
                     key={p._id || p.id || `${phone}_${idx}`}
                     style={{
-                      background: 'rgba(15, 23, 42, 0.92)',
-                      border: '1px solid rgba(148, 163, 184, 0.22)',
+                      background: '#ffffff',
+                      border: '1px solid #d5e2dd',
                       borderRadius: '14px',
                       padding: '1rem',
                       display: 'flex',
@@ -735,23 +735,23 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   >
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
-                        <strong style={{ color: '#fff', fontSize: '0.95rem' }}>{p.fullName || p.name || 'Teléfono Verificado'}</strong>
+                        <strong style={{ color: '#0f172a', fontSize: '0.95rem' }}>{p.fullName || p.name || 'Teléfono Verificado'}</strong>
                         <span style={{ fontSize: '0.68rem', fontWeight: '900', padding: '0.18rem 0.5rem', borderRadius: '999px', background: roleBadge.bg, color: roleBadge.color }}>
                           {roleBadge.label}
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#7dd3fc', marginBottom: '0.4rem' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: '800', color: '#0f766e', marginBottom: '0.4rem' }}>
                         📲 {phone}
                       </div>
-                      <div style={{ background: 'rgba(6, 13, 24, 0.72)', borderRadius: '9px', padding: '0.6rem 0.72rem', fontSize: '0.75rem', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                      <div style={{ background: '#f8faf9', borderRadius: '9px', padding: '0.6rem 0.72rem', fontSize: '0.75rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                         <div>
                           🎁 <strong>30 Días Gratis IA:</strong>{' '}
                           {daysLeft !== null ? (
-                            <span style={{ color: daysLeft <= 5 ? '#fca5a5' : '#6ee7b7', fontWeight: '800' }}>
+                            <span style={{ color: daysLeft <= 5 ? '#b91c1c' : '#065f46', fontWeight: '800' }}>
                               {daysLeft > 0 ? `${daysLeft}d restantes (vence ${formatDate(trialEnd)})` : `Vencido (${formatDate(trialEnd)})`}
                             </span>
                           ) : (
-                            <span style={{ color: '#fde68a' }}>{p.trialStatus || p.b2cSubscription?.status || 'Activo / Verificado'}</span>
+                            <span style={{ color: '#b45309' }}>{p.trialStatus || p.b2cSubscription?.status || 'Activo / Verificado'}</span>
                           )}
                         </div>
                         <div>
@@ -770,9 +770,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                             flex: 1,
                             padding: '0.46rem 0.6rem',
                             borderRadius: '8px',
-                            border: '1px solid rgba(56, 189, 248, 0.45)',
-                            background: 'rgba(14, 165, 233, 0.16)',
-                            color: '#7dd3fc',
+                            border: '1px solid #a7f3d0',
+                            background: '#ecfdf5',
+                            color: '#0f766e',
                             fontWeight: '800',
                             fontSize: '0.74rem',
                             cursor: 'pointer'
@@ -788,9 +788,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                             flex: 1,
                             padding: '0.46rem 0.6rem',
                             borderRadius: '8px',
-                            border: '1px solid rgba(239, 68, 68, 0.48)',
-                            background: 'rgba(239, 68, 68, 0.16)',
-                            color: '#fca5a5',
+                            border: '1px solid #fecaca',
+                            background: '#fef2f2',
+                            color: '#b91c1c',
                             fontWeight: '800',
                             fontSize: '0.74rem',
                             cursor: 'pointer'
@@ -811,9 +811,9 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                           textAlign: 'center',
                           padding: '0.48rem',
                           borderRadius: '8px',
-                          background: 'rgba(37, 211, 102, 0.18)',
+                          background: '#ecfdf5',
                           border: '1px solid rgba(37, 211, 102, 0.45)',
-                          color: '#6ee7b7',
+                          color: '#065f46',
                           fontWeight: '800',
                           fontSize: '0.75rem',
                           textDecoration: 'none'
@@ -837,7 +837,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(2, 6, 23, 0.86)',
+            background: '#ffffff',
             backdropFilter: 'blur(6px)',
             zIndex: 10000,
             display: 'flex',
@@ -853,7 +853,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               maxWidth: '680px',
               maxHeight: '88vh',
               overflowY: 'auto',
-              background: '#0f172a',
+              background: '#ffffff',
               border: '1.5px solid rgba(56, 189, 248, 0.45)',
               borderRadius: '16px',
               padding: '1.35rem',
@@ -865,52 +865,52 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: '900', color: '#fff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: '900', color: '#0f172a' }}>
                   🛡️ Auditoría en Vivo — {auditModal.phone}
                 </h3>
-                <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+                <div style={{ fontSize: '0.76rem', color: '#52616b', marginTop: '0.15rem' }}>
                   Todas las vinculaciones activas detectadas en la base de datos y agentes IA.
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setAuditModal(null)}
-                style={{ background: 'transparent', border: '1px solid rgba(148, 163, 184, 0.3)', color: '#cbd5e1', borderRadius: '8px', padding: '0.25rem 0.6rem', cursor: 'pointer', fontWeight: '800' }}
+                style={{ background: 'transparent', border: '1px solid #d5e2dd', color: '#334155', borderRadius: '8px', padding: '0.25rem 0.6rem', cursor: 'pointer', fontWeight: '800' }}
               >
                 ✕
               </button>
             </div>
 
             {auditModal.loading ? (
-              <div style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>⏳ Auditando vínculos en MongoDB...</div>
+              <div style={{ textAlign: 'center', padding: '2rem', color: '#52616b' }}>⏳ Auditando vínculos en MongoDB...</div>
             ) : auditModal.error ? (
-              <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.45)', color: '#fca5a5', fontSize: '0.84rem', fontWeight: '700' }}>
+              <div style={{ padding: '0.9rem', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.84rem', fontWeight: '700' }}>
                 ⚠️ {auditModal.error}
               </div>
             ) : auditModal.data ? (
               <>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))', gap: '0.5rem' }}>
                   {[
-                    { label: 'Usuarios App', value: auditModal.data.summary?.users || 0, color: '#38bdf8' },
-                    { label: 'Inmuebles', value: auditModal.data.summary?.apartments || 0, color: '#34d399' },
-                    { label: 'Condominios/Junta', value: auditModal.data.summary?.condominiums || 0, color: '#fbbf24' },
-                    { label: 'Garitas', value: auditModal.data.summary?.garitas || 0, color: '#a78bfa' },
-                    { label: 'Portón GSM', value: auditModal.data.summary?.gateAccesses || 0, color: '#f472b6' },
-                    { label: 'Panel Corp.', value: auditModal.data.summary?.panelUsers || 0, color: '#fb923c' },
-                    { label: 'Sesiones IA', value: auditModal.data.summary?.agentSessions || 0, color: '#f87171' },
-                    { label: 'PhoneIdentity', value: auditModal.data.summary?.hasPhoneIdentity ? 'Sí' : 'No', color: '#6ee7b7' }
+                    { label: 'Usuarios App', value: auditModal.data.summary?.users || 0, color: '#0f766e' },
+                    { label: 'Inmuebles', value: auditModal.data.summary?.apartments || 0, color: '#065f46' },
+                    { label: 'Condominios/Junta', value: auditModal.data.summary?.condominiums || 0, color: '#b45309' },
+                    { label: 'Garitas', value: auditModal.data.summary?.garitas || 0, color: '#6d28d9' },
+                    { label: 'Portón GSM', value: auditModal.data.summary?.gateAccesses || 0, color: '#be185d' },
+                    { label: 'Panel Corp.', value: auditModal.data.summary?.panelUsers || 0, color: '#c2410c' },
+                    { label: 'Sesiones IA', value: auditModal.data.summary?.agentSessions || 0, color: '#b91c1c' },
+                    { label: 'PhoneIdentity', value: auditModal.data.summary?.hasPhoneIdentity ? 'Sí' : 'No', color: '#065f46' }
                   ].map((item, idx) => (
-                    <div key={idx} style={{ background: 'rgba(6, 13, 24, 0.78)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '10px', padding: '0.55rem 0.65rem' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase' }}>{item.label}</div>
+                    <div key={idx} style={{ background: '#f8faf9', border: '1px solid #d5e2dd', borderRadius: '10px', padding: '0.55rem 0.65rem' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#52616b', fontWeight: '700', textTransform: 'uppercase' }}>{item.label}</div>
                       <div style={{ fontSize: '1.1rem', fontWeight: '900', color: item.color }}>{item.value}</div>
                     </div>
                   ))}
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.78rem', color: '#e2e8f0' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.78rem', color: '#0f172a' }}>
                   {(auditModal.data.details?.users || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#38bdf8', marginBottom: '0.3rem' }}>👤 Usuarios App vinculados:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#0f766e', marginBottom: '0.3rem' }}>👤 Usuarios App vinculados:</div>
                       {auditModal.data.details.users.map((u) => (
                         <div key={u._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{u.name || 'Sin nombre'}</strong> ({u.role}) — {u.condominiumId?.name || 'Sin condominio'} {u.apartmentNumber ? `· Unidad ${u.apartmentNumber}` : ''}
@@ -920,8 +920,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.apartments || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#34d399', marginBottom: '0.3rem' }}>🏠 Inmuebles vinculados:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#065f46', marginBottom: '0.3rem' }}>🏠 Inmuebles vinculados:</div>
                       {auditModal.data.details.apartments.map((a) => (
                         <div key={a._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{a.number}</strong> ({a.condominiumId?.name || 'Condominio'}) {a.isBoardMember ? '· 🏛️ Junta' : ''} {a.pendingName ? `· ${a.pendingName}` : ''}
@@ -931,8 +931,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.condominiums || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#fbbf24', marginBottom: '0.3rem' }}>🏢 Condominios / Junta Directiva:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#b45309', marginBottom: '0.3rem' }}>🏢 Condominios / Junta Directiva:</div>
                       {auditModal.data.details.condominiums.map((c) => (
                         <div key={c._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{c.name}</strong> {c.matchedBoardMembers?.length ? `· Junta (${c.matchedBoardMembers.map((m) => m.name || m.role).join(', ')})` : ''}
@@ -942,8 +942,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.garitas || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#a78bfa', marginBottom: '0.3rem' }}>🛡️ Garitas vinculadas:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#6d28d9', marginBottom: '0.3rem' }}>🛡️ Garitas vinculadas:</div>
                       {auditModal.data.details.garitas.map((g) => (
                         <div key={g._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{g.name}</strong> ({g.status || 'activa'}) {g.isGuard ? '· Vigilante' : ''} {g.isLinkedNeighbor ? '· Vecino vinculado' : ''}
@@ -953,8 +953,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.gateAccesses || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#f472b6', marginBottom: '0.3rem' }}>🚪 Accesos al Portón GSM:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#be185d', marginBottom: '0.3rem' }}>🚪 Accesos al Portón GSM:</div>
                       {auditModal.data.details.gateAccesses.map((ga) => (
                         <div key={ga._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{ga.alias || ga.phoneNumber}</strong> — {ga.condominiumId?.name || 'Condominio'} {ga.apartmentId?.number ? `· Unidad ${ga.apartmentId.number}` : ''} {ga.slotNumber ? `· Slot #${ga.slotNumber}` : ''}
@@ -964,8 +964,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.panelUsers || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#fb923c', marginBottom: '0.3rem' }}>💼 Usuarios del Panel Corporativo:</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#c2410c', marginBottom: '0.3rem' }}>💼 Usuarios del Panel Corporativo:</div>
                       {auditModal.data.details.panelUsers.map((pu) => (
                         <div key={pu.id || pu._id} style={{ padding: '0.18rem 0' }}>
                           • <strong>{pu.name}</strong> ({pu.email}) · Rol: {pu.role} · {pu.active ? 'Activo' : 'Inactivo'}
@@ -975,8 +975,8 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   )}
 
                   {(auditModal.data.details?.agentSessions || []).length > 0 && (
-                    <div style={{ background: 'rgba(6, 13, 24, 0.7)', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
-                      <div style={{ fontWeight: '800', color: '#f87171', marginBottom: '0.3rem' }}>🤖 Sesiones activas en Agentes IA (Sofía / Carlos):</div>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                      <div style={{ fontWeight: '800', color: '#b91c1c', marginBottom: '0.3rem' }}>🤖 Sesiones activas en Agentes IA (Sofía / Carlos):</div>
                       {auditModal.data.details.agentSessions.map((s) => (
                         <div key={s._id} style={{ padding: '0.18rem 0' }}>
                           • JID: <code>{s._id}</code> · Junta: {s.isBoardAdmin ? 'Sí' : 'No'} · Condominio: {s.boardMemberProfile?.condoName || s.residentContext?.condoName || 'Sin vínculo'}
@@ -993,14 +993,14 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     (auditModal.data.summary?.panelUsers || 0) === 0 &&
                     (auditModal.data.summary?.agentSessions || 0) === 0 &&
                     !auditModal.data.summary?.hasPhoneIdentity && (
-                      <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(16, 185, 129, 0.4)', color: '#6ee7b7', fontWeight: '800', textAlign: 'center' }}>
+                      <div style={{ padding: '0.9rem', borderRadius: '10px', background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', fontWeight: '800', textAlign: 'center' }}>
                         ✅ Este número está 100% limpio: no tiene vinculaciones en condominios, garitas, portones, panel ni sesiones IA.
                       </div>
                     )}
                 </div>
 
-                <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.2)', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                <div style={{ borderTop: '1px solid #d5e2dd', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#334155', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={purgePanelUserOpt}
@@ -1012,7 +1012,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     <button
                       type="button"
                       onClick={() => handleAuditPhone(auditModal.phone)}
-                      style={{ padding: '0.55rem 0.9rem', borderRadius: '8px', border: '1px solid rgba(56, 189, 248, 0.4)', background: 'rgba(14, 165, 233, 0.14)', color: '#7dd3fc', fontWeight: '800', fontSize: '0.78rem', cursor: 'pointer' }}
+                      style={{ padding: '0.55rem 0.9rem', borderRadius: '8px', border: '1px solid #a7f3d0', background: '#ecfdf5', color: '#0f766e', fontWeight: '800', fontSize: '0.78rem', cursor: 'pointer' }}
                     >
                       🔄 Re-Auditar
                     </button>
@@ -1039,7 +1039,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(2, 6, 23, 0.85)',
+            background: '#ffffff',
             backdropFilter: 'blur(6px)',
             zIndex: 9999,
             display: 'flex',
@@ -1053,7 +1053,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
             style={{
               width: '100%',
               maxWidth: '540px',
-              background: '#0f172a',
+              background: '#ffffff',
               border: '1.5px solid rgba(56, 189, 248, 0.45)',
               borderRadius: '16px',
               padding: '1.35rem',
@@ -1061,15 +1061,15 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
-              <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: '900', color: '#fff' }}>
+              <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: '900', color: '#0f172a' }}>
                 💎 Suscripción B2B — {editingCondo.name}
               </h3>
-              <button type="button" onClick={() => setEditingCondo(null)} style={{ background: 'transparent', border: '1px solid rgba(148, 163, 184, 0.3)', color: '#cbd5e1', borderRadius: '8px', padding: '0.25rem 0.55rem', cursor: 'pointer', fontWeight: '800' }}>✕</button>
+              <button type="button" onClick={() => setEditingCondo(null)} style={{ background: 'transparent', border: '1px solid #d5e2dd', color: '#334155', borderRadius: '8px', padding: '0.25rem 0.55rem', cursor: 'pointer', fontWeight: '800' }}>✕</button>
             </div>
 
             <form onSubmit={handleSaveSubscription} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Plan B2B Oficial</label>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Plan B2B Oficial</label>
                 <select
                   value={subForm.plan}
                   onChange={(e) => {
@@ -1081,7 +1081,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                       monthlyPriceUSD: meta ? String(meta.defaultMonthlyUSD) : prev.monthlyPriceUSD
                     }));
                   }}
-                  style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff' }}
+                  style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a' }}
                 >
                   {B2B_PLANS.map((p) => (
                     <option key={p.id} value={p.id}>{p.label}</option>
@@ -1091,11 +1091,11 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
 
               <div className="panel-2col-grid">
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Estado de Suscripción</label>
+                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Estado de Suscripción</label>
                   <select
                     value={subForm.status}
                     onChange={(e) => setSubForm((prev) => ({ ...prev, status: e.target.value }))}
-                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff' }}
+                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a' }}
                   >
                     {SUB_STATUSES.map((s) => (
                       <option key={s.id} value={s.id}>{s.label}</option>
@@ -1103,11 +1103,11 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Ciclo de Facturación</label>
+                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Ciclo de Facturación</label>
                   <select
                     value={subForm.billingCycle}
                     onChange={(e) => setSubForm((prev) => ({ ...prev, billingCycle: e.target.value }))}
-                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff' }}
+                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a' }}
                   >
                     <option value="monthly">Mensual</option>
                     <option value="annual">Anual (2 meses gratis)</option>
@@ -1117,18 +1117,18 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
 
               <div className="panel-2col-grid">
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Tarifa Mensual ($ USD)</label>
+                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Tarifa Mensual ($ USD)</label>
                   <input
                     type="number"
                     min="0"
                     step="0.01"
                     value={subForm.monthlyPriceUSD}
                     onChange={(e) => setSubForm((prev) => ({ ...prev, monthlyPriceUSD: e.target.value }))}
-                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff' }}
+                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Extender Prueba (Días, opcional)</label>
+                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Extender Prueba (Días, opcional)</label>
                   <input
                     type="number"
                     min="0"
@@ -1136,19 +1136,19 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     placeholder="Ej. 30"
                     value={subForm.trialDaysExtend}
                     onChange={(e) => setSubForm((prev) => ({ ...prev, trialDaysExtend: e.target.value }))}
-                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff' }}
+                    style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#94a3b8', marginBottom: '0.28rem' }}>Notas Internas / Comprobante</label>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#52616b', marginBottom: '0.28rem' }}>Notas Internas / Comprobante</label>
                 <textarea
                   rows={2}
                   value={subForm.notes}
                   onChange={(e) => setSubForm((prev) => ({ ...prev, notes: e.target.value }))}
                   placeholder="Ej. Aprobado pago Zelle / Renovación trimestral..."
-                  style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: '#0b1120', color: '#fff', fontFamily: 'inherit' }}
+                  style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: '#f8faf9', color: '#0f172a', fontFamily: 'inherit' }}
                 />
               </div>
 
@@ -1156,7 +1156,7 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                 <button
                   type="button"
                   onClick={() => setEditingCondo(null)}
-                  style={{ padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', background: 'transparent', color: '#cbd5e1', fontWeight: '700', cursor: 'pointer' }}
+                  style={{ padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #d5e2dd', background: 'transparent', color: '#334155', fontWeight: '700', cursor: 'pointer' }}
                 >
                   Cancelar
                 </button>
