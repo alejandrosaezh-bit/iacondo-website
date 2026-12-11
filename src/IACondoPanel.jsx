@@ -3,6 +3,7 @@ import './IACondoPanel.css';
 import PanelGaritasTab from './PanelGaritasTab';
 import PanelCondominiumsTab from './components/PanelCondominiumsTab';
 import PanelTutorialsTab from './components/PanelTutorialsTab';
+import PanelGrowthFunnels from './components/PanelGrowthFunnels';
 import AgentStudioWorkspace, { getDefaultStudioConfig } from './components/AgentStudioWorkspace';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').replace(/\/+$/, '').replace(/\/api$/, '');
@@ -274,6 +275,8 @@ export default function IACondoPanel() {
   const [aiAgents, setAiAgents] = useState([]);
   const [panelGaritasCount, setPanelGaritasCount] = useState(null);
   const [panelCondosCount, setPanelCondosCount] = useState(null);
+  const [growthFunnels, setGrowthFunnels] = useState(null);
+  const [growthFunnelsLoading, setGrowthFunnelsLoading] = useState(false);
 
   const DEFAULT_CARLOS_GLOBAL_CONFIG = {
     globalPersonalityAndTone: `1. COMPRENSIÓN HUMANA E INTELIGENTE (CERO ROBOT):
@@ -721,20 +724,46 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
     return () => clearInterval(timer);
   }, [showWaReconnectModal, refreshWaStatus]);
 
+  const refreshGrowthFunnels = useCallback(async () => {
+    setGrowthFunnelsLoading(true);
+    try {
+      const res = await panelFetch(`${API_BASE}/api/panel/growth-funnels`);
+      if (res && res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data && data.ok) {
+          setGrowthFunnels(data);
+          if (typeof data.summary?.totalCondominiums === 'number') {
+            setPanelCondosCount(data.summary.totalCondominiums);
+          }
+          if (typeof data.summary?.totalGaritas === 'number') {
+            setPanelGaritasCount(data.summary.totalGaritas);
+          }
+        }
+      }
+    } catch (e) {
+      console.error('Error actualizando túneles de crecimiento:', e);
+    } finally {
+      setGrowthFunnelsLoading(false);
+    }
+  }, [panelFetch]);
+
   const fetchDashboard = useCallback(async (options = {}) => {
     const isBackground = Boolean(options && options.background);
     const forceRefreshPlaybook = Boolean(options && options.forceRefreshPlaybook);
     if (!isBackground) {
       setLoading(true);
+      setGrowthFunnelsLoading(true);
     }
     try {
-      const [dashRes, statusRes] = await Promise.all([
+      const [dashRes, statusRes, funnelsRes] = await Promise.all([
         panelFetch(`${API_BASE}/api/iacondo-panel/dashboard`),
-        panelFetch(`${API_BASE}/api/sofia-whatsapp/status`)
+        panelFetch(`${API_BASE}/api/sofia-whatsapp/status`),
+        panelFetch(`${API_BASE}/api/panel/growth-funnels`).catch(() => null)
       ]);
       if (dashRes.status === 401) return;
       const dashData = await dashRes.json().catch(() => ({}));
       const statusData = statusRes.ok ? await statusRes.json().catch(() => null) : null;
+      const funnelsData = funnelsRes && funnelsRes.ok ? await funnelsRes.json().catch(() => null) : null;
 
       if (dashData.ok) {
         setUsers(dashData.users || []);
@@ -798,11 +827,21 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
       if (statusData) {
         setWaStatus(statusData);
       }
+      if (funnelsData && funnelsData.ok) {
+        setGrowthFunnels(funnelsData);
+        if (typeof funnelsData.summary?.totalCondominiums === 'number') {
+          setPanelCondosCount(funnelsData.summary.totalCondominiums);
+        }
+        if (typeof funnelsData.summary?.totalGaritas === 'number') {
+          setPanelGaritasCount(funnelsData.summary.totalGaritas);
+        }
+      }
     } catch (e) {
       console.error('Error cargando panel IA Condo:', e);
     } finally {
       if (!isBackground) {
         setLoading(false);
+        setGrowthFunnelsLoading(false);
       }
     }
   }, [panelFetch]);
@@ -2545,62 +2584,76 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             </div>
           )}
 
-          {/* 4 TARJETAS KPI ESTILO IA CONDO STUDIO EN VISTA CEO PRINCIPAL */}
+          {/* 4 TARJETAS KPI ESTILO IA CONDO STUDIO CON MÉTRICAS EN VIVO DE LOS 3 TÚNELES */}
           {!isAgentAppMode && activeTab === 'agenda' && (
             <div className="ia-panel-kpi-grid">
               <div className="ia-panel-kpi-card">
                 <div className="ia-panel-kpi-head">
-                  <span className="ia-panel-kpi-label">CONVERSACIONES</span>
-                  <span>💬</span>
+                  <span className="ia-panel-kpi-label">JUNTAS Y CONDOMINIOS</span>
+                  <span>🏛️</span>
                 </div>
                 <div className="ia-panel-kpi-value-row">
-                  <span className="ia-panel-kpi-num">{sessions.length}</span>
-                  <span className="ia-panel-kpi-unit">en WhatsApp</span>
-                </div>
-                <button type="button" onClick={() => setActiveTab('chats')} className="ia-panel-kpi-link">
-                  Abrir bandeja →
-                </button>
-              </div>
-
-              <div className="ia-panel-kpi-card">
-                <div className="ia-panel-kpi-head">
-                  <span className="ia-panel-kpi-label">LEADS Y AGENDA CRM</span>
-                  <span>📅</span>
-                </div>
-                <div className="ia-panel-kpi-value-row">
-                  <span className="ia-panel-kpi-num">{salesCalls.length}</span>
-                  <span className="ia-panel-kpi-unit">prospectos activos</span>
-                </div>
-                <button type="button" onClick={() => newLeadDialogRef.current?.showModal()} className="ia-panel-kpi-link">
-                  Registrar lead →
-                </button>
-              </div>
-
-              <div className="ia-panel-kpi-card">
-                <div className="ia-panel-kpi-head">
-                  <span className="ia-panel-kpi-label">PENDIENTES Y SOPORTE</span>
-                  <span>⚠️</span>
-                </div>
-                <div className="ia-panel-kpi-value-row">
-                  <span className="ia-panel-kpi-num">{urgentPendingLeads.length + supportTickets.filter(t => t.status !== 'resuelto').length}</span>
-                  <span className="ia-panel-kpi-unit">por atender</span>
-                </div>
-                <button type="button" onClick={() => setActiveTab('soporte')} className="ia-panel-kpi-link is-amber">
-                  Atender ahora →
-                </button>
-              </div>
-
-              <div className="ia-panel-kpi-card">
-                <div className="ia-panel-kpi-head">
-                  <span className="ia-panel-kpi-label">CONDOMINIOS Y GARITAS</span>
-                  <span>🏢</span>
-                </div>
-                <div className="ia-panel-kpi-value-row">
-                  <span className="ia-panel-kpi-num">{panelCondosCount ?? '—'}</span>
-                  <span className="ia-panel-kpi-unit">{panelGaritasCount !== null ? `· ${panelGaritasCount} garitas` : 'comunidades'}</span>
+                  <span className="ia-panel-kpi-num">{growthFunnels?.summary?.totalCondominiums ?? panelCondosCount ?? '—'}</span>
+                  <span className="ia-panel-kpi-unit">
+                    {growthFunnels?.summary
+                      ? `· ${growthFunnels.summary.paidBoards} pagando${growthFunnels.summary.inactiveBoards > 0 ? ` · ${growthFunnels.summary.inactiveBoards} inactivas` : ''}`
+                      : 'comunidades'}
+                  </span>
                 </div>
                 <button type="button" onClick={() => setActiveTab('condominios')} className="ia-panel-kpi-link">
                   Gestionar comunidades →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">GARITAS Y QR ACTIVO</span>
+                  <span>🛡️</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{growthFunnels?.summary?.totalGaritas ?? panelGaritasCount ?? '—'}</span>
+                  <span className="ia-panel-kpi-unit">
+                    {growthFunnels?.summary
+                      ? `· ${growthFunnels.summary.activeQrGaritas} QR activo · ${growthFunnels.summary.pendingGaritas} por activar`
+                      : 'garitas'}
+                  </span>
+                </div>
+                <button type="button" onClick={() => setActiveTab('garitas')} className="ia-panel-kpi-link">
+                  Gestionar garitas →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">VECINOS (B2C)</span>
+                  <span>🏠</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">{growthFunnels?.summary?.registeredNeighbors ?? '—'}</span>
+                  <span className="ia-panel-kpi-unit">
+                    {growthFunnels?.summary
+                      ? `altas · ${growthFunnels.summary.paidNeighbors} pagando · ${sessions.length} chats`
+                      : 'dados de alta'}
+                  </span>
+                </div>
+                <button type="button" onClick={() => setActiveTab('chats')} className="ia-panel-kpi-link">
+                  Abrir bandeja WhatsApp →
+                </button>
+              </div>
+
+              <div className="ia-panel-kpi-card">
+                <div className="ia-panel-kpi-head">
+                  <span className="ia-panel-kpi-label">MRR Y ALERTAS</span>
+                  <span>💎</span>
+                </div>
+                <div className="ia-panel-kpi-value-row">
+                  <span className="ia-panel-kpi-num">${growthFunnels?.summary?.mrrTotalUSD ?? 0}</span>
+                  <span className="ia-panel-kpi-unit">
+                    /mes · {(growthFunnels?.summary?.inactiveBoards ?? 0) + (growthFunnels?.summary?.pendingGaritas ?? 0) + urgentPendingLeads.length} alertas
+                  </span>
+                </div>
+                <button type="button" onClick={() => newLeadDialogRef.current?.showModal()} className="ia-panel-kpi-link is-amber">
+                  Registrar lead →
                 </button>
               </div>
             </div>
@@ -2611,7 +2664,23 @@ Rol Principal: Especialista en Atención Inicial, Captación de Comunidades (Lea
             =================================================================== */}
         {(activeTab === 'agenda' || isAgentAppMode) && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxInlineSize: '100%', minInlineSize: 0 }}>
-            {/* 1. FICHA DE ACCIÓN INMEDIATA (SE MUESTRA ARRIBA DEL TODO AL ABRIR UN LEAD O ENTRAR DESDE WHATSAPP) */}
+            {/* 0. TÚNELES EN VIVO: JUNTAS, GARITAS Y VECINOS (MONGODB REAL) */}
+            <PanelGrowthFunnels
+              data={growthFunnels}
+              loading={growthFunnelsLoading}
+              isAgentView={isAgentAppMode}
+              onRefresh={refreshGrowthFunnels}
+              onOpenTab={(tabId) => setActiveTab(tabId)}
+              onCopyText={(text, toastMsg) => {
+                if (navigator?.clipboard?.writeText) {
+                  navigator.clipboard.writeText(text).then(() => showToast(toastMsg || '📋 Copiado al portapapeles')).catch(() => showToast(text));
+                } else {
+                  showToast(toastMsg || text);
+                }
+              }}
+            />
+
+            {/* 1. FICHA DE ACCIÓN INMEDIATA (SE MUESTRA AL ABRIR UN LEAD O ENTRAR DESDE WHATSAPP) */}
             <div ref={selectedLeadSectionRef} style={{ maxInlineSize: '100%', minInlineSize: 0 }}>
               {selectedLead && (() => {
                 const call = selectedLead;
