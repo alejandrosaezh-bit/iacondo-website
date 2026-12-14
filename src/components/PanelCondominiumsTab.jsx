@@ -26,6 +26,23 @@ function formatDate(val) {
   }
 }
 
+function formatDateTime(val) {
+  if (!val) return 'Sin registro';
+  try {
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return 'Sin registro';
+    return d.toLocaleString('es-VE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return 'Sin registro';
+  }
+}
+
 function getDaysLeft(endDate) {
   if (!endDate) return null;
   const ms = new Date(endDate).getTime() - Date.now();
@@ -560,6 +577,14 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
               const trialDaysLeft = getDaysLeft(sub.trialEndsAt || c.trialEndsAt);
               const garitasList = Array.isArray(c.garitas) ? c.garitas : [];
               const garitaCount = c.garitasCount ?? garitasList.length ?? (c.garitaPhone ? 1 : 0);
+              const totalUnits = Number(c.realUnitsCount ?? c.unitsCount ?? c.totalUnits ?? 0);
+              const activeUnits = Number(c.activeUnitsCount ?? 0);
+              const ownersCount = Number(c.linkedContacts?.ownersCount ?? 0);
+              const authorizedCount = Number(c.linkedContacts?.authorizedCount ?? 0);
+              const totalLinkedContacts = Number(c.linkedContacts?.total ?? (ownersCount + authorizedCount));
+              const lastSessionAt = c.lastBoardSessionAt || c.lastAnySessionAt || null;
+              const lastSessionBy = c.lastBoardSessionAt ? (c.lastBoardSessionBy || 'Junta') : (c.lastAnySessionBy ? `${c.lastAnySessionBy} (Vecino)` : '');
+              const hasPhone = Boolean(c.adminPhone || c.ownerPhone || c.contactPhone);
 
               return (
                 <div
@@ -568,40 +593,76 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     background: '#ffffff',
                     border: '1px solid #a7f3d0',
                     borderRadius: '14px',
-                    padding: '1.1rem',
+                    padding: '1.05rem',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    gap: '0.75rem'
+                    gap: '0.68rem'
                   }}
                 >
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.45rem' }}>
-                      <div>
-                        <div style={{ fontWeight: '900', fontSize: '1rem', color: '#0f172a' }}>🏢 {c.name || 'Condominio sin nombre'}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#52616b', marginTop: '0.15rem' }}>
-                          {c.unitsCount || c.totalUnits || '—'} viviendas
-                          {c.city || c.serviceZone ? ` · 📍 ${c.city || c.serviceZone}` : ''}
-                          {c.createdAt ? ` · Alta: ${formatDate(c.createdAt)}` : ''}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.6rem', marginBottom: '0.45rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0, flex: 1 }}>
+                        {c.logoUrl ? (
+                          <img
+                            src={c.logoUrl}
+                            alt={c.name || 'Logo condominio'}
+                            style={{
+                              width: '40px',
+                              height: '40px',
+                              borderRadius: '10px',
+                              objectFit: 'cover',
+                              border: '1px solid #d5e2dd',
+                              flexShrink: 0,
+                              background: '#f8fafc'
+                            }}
+                          />
+                        ) : (
+                          <div
+                            style={{
+                              width: '40px',
+                              height: '40px',
+                              borderRadius: '10px',
+                              background: '#f1f5f9',
+                              border: '1px solid #e2e8f0',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: '1.15rem',
+                              flexShrink: 0
+                            }}
+                          >
+                            🏢
+                          </div>
+                        )}
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontWeight: '900', fontSize: '0.98rem', color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {c.name || 'Condominio sin nombre'}
+                          </div>
+                          <div style={{ fontSize: '0.73rem', color: '#52616b', marginTop: '0.12rem' }}>
+                            {totalUnits > 0 ? `${totalUnits} viviendas` : '— viviendas'}
+                            {c.city || c.serviceZone ? ` · 📍 ${c.city || c.serviceZone}` : ''}
+                            {c.createdAt ? ` · Alta: ${formatDate(c.createdAt)}` : ''}
+                          </div>
                         </div>
                       </div>
                       {c.hasDemoData && (
-                        <span style={{ fontSize: '0.65rem', fontWeight: '900', padding: '0.16rem 0.48rem', borderRadius: '999px', background: '#fffbeb', color: '#b45309', border: '1px solid #fde68a' }}>
+                        <span style={{ fontSize: '0.64rem', fontWeight: '900', padding: '0.16rem 0.48rem', borderRadius: '999px', background: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', flexShrink: 0 }}>
                           CON DEMO
                         </span>
                       )}
                     </div>
 
-                    <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.65rem' }}>
-                      <span style={{ fontSize: '0.7rem', fontWeight: '800', padding: '0.2rem 0.55rem', borderRadius: '999px', background: planMeta.bg, color: planMeta.color }}>
+                    <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.58rem' }}>
+                      <span style={{ fontSize: '0.7rem', fontWeight: '800', padding: '0.18rem 0.52rem', borderRadius: '999px', background: planMeta.bg, color: planMeta.color }}>
                         {planMeta.label}
                       </span>
-                      <span style={{ fontSize: '0.7rem', fontWeight: '800', padding: '0.2rem 0.55rem', borderRadius: '999px', background: statusMeta.bg, color: statusMeta.color }}>
+                      <span style={{ fontSize: '0.7rem', fontWeight: '800', padding: '0.18rem 0.52rem', borderRadius: '999px', background: statusMeta.bg, color: statusMeta.color }}>
                         {statusMeta.label}
                       </span>
                     </div>
 
-                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.68rem 0.78rem', fontSize: '0.77rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    <div style={{ background: '#f8faf9', borderRadius: '10px', padding: '0.62rem 0.74rem', fontSize: '0.76rem', color: '#334155', display: 'flex', flexDirection: 'column', gap: '0.24rem' }}>
                       <div>
                         🎁 <strong>Prueba 30 Días:</strong>{' '}
                         {trialDaysLeft !== null ? (
@@ -613,10 +674,27 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                         )}
                       </div>
                       <div>
+                        🏠 <strong>Inmuebles activos:</strong> {activeUnits} / {totalUnits}
+                        {Number(c.demoUnitsCount || 0) > 0 ? ` (+${c.demoUnitsCount} demo)` : ''}
+                      </div>
+                      <div>
+                        👥 <strong>Contactos vinculados:</strong> {totalLinkedContacts}{' '}
+                        <span style={{ color: '#475569' }}>
+                          ({ownersCount} prop. · {authorizedCount} aut.)
+                        </span>
+                      </div>
+                      <div>
+                        🕒 <strong>Última sesión {c.lastBoardSessionAt ? 'Junta' : 'sistema'}:</strong>{' '}
+                        <span style={{ color: lastSessionAt ? '#0f172a' : '#94a3b8', fontWeight: lastSessionAt ? '700' : '500' }}>
+                          {formatDateTime(lastSessionAt)}
+                        </span>
+                        {lastSessionBy ? ` (${lastSessionBy})` : ''}
+                      </div>
+                      <div>
                         🛡️ <strong>Garitas vinculadas:</strong> {garitaCount}
                         {c.garitaPhone ? ` (${c.garitaPhone})` : ''}
                       </div>
-                      {(c.adminPhone || c.ownerPhone || c.contactPhone) && (
+                      {hasPhone && (
                         <div>
                           📞 <strong>Contacto Junta:</strong> {c.adminName || c.ownerName || 'Responsable'} ({c.adminPhone || c.ownerPhone || c.contactPhone})
                         </div>
@@ -624,25 +702,45 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', paddingTop: '0.45rem', borderTop: '1px solid #d5e2dd' }}>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                      gap: '0.4rem',
+                      paddingTop: '0.45rem',
+                      borderTop: '1px solid #d5e2dd'
+                    }}
+                  >
                     <button
                       type="button"
                       onClick={() => openSubscriptionModal(c)}
+                      title="Aprobar / Cambiar Plan B2B"
                       style={{
-                        flex: 1,
-                        padding: '0.52rem 0.78rem',
+                        width: '100%',
+                        minWidth: 0,
+                        padding: '0.44rem 0.5rem',
                         borderRadius: '8px',
                         border: 'none',
                         background: 'linear-gradient(135deg, #0b5d40 0%, #0f766e 100%)',
                         color: '#fff',
                         fontWeight: '800',
-                        fontSize: '0.76rem',
-                        cursor: 'pointer'
+                        fontSize: '0.74rem',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.28rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        boxSizing: 'border-box'
                       }}
                     >
-                      💎 Aprobar / Cambiar Plan B2B
+                      <span>💎</span>
+                      <span>Plan B2B</span>
                     </button>
-                    {(c.adminPhone || c.ownerPhone || c.contactPhone) && (
+
+                    {hasPhone ? (
                       <a
                         href={buildWaUrl(
                           c.adminPhone || c.ownerPhone || c.contactPhone,
@@ -651,52 +749,110 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
-                          padding: '0.52rem 0.78rem',
+                          width: '100%',
+                          minWidth: 0,
+                          padding: '0.44rem 0.5rem',
                           borderRadius: '8px',
                           background: '#ecfdf5',
                           border: '1px solid rgba(37, 211, 102, 0.45)',
                           color: '#065f46',
                           fontWeight: '800',
-                          fontSize: '0.76rem',
-                          textDecoration: 'none'
+                          fontSize: '0.74rem',
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.28rem',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          boxSizing: 'border-box'
                         }}
                       >
-                      💬 WhatsApp
+                        <span>💬</span>
+                        <span>WhatsApp</span>
                       </a>
+                    ) : (
+                      <span
+                        style={{
+                          width: '100%',
+                          minWidth: 0,
+                          padding: '0.44rem 0.5rem',
+                          borderRadius: '8px',
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
+                          color: '#94a3b8',
+                          fontWeight: '700',
+                          fontSize: '0.74rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.28rem',
+                          whiteSpace: 'nowrap',
+                          boxSizing: 'border-box'
+                        }}
+                      >
+                        <span>💬</span>
+                        <span>Sin Tel.</span>
+                      </span>
                     )}
+
                     <button
                       type="button"
                       onClick={() => handleImpersonateCondo(c)}
                       title="Abrir app.iacondo.com como Administrador de este condominio"
                       style={{
-                        padding: '0.52rem 0.78rem',
+                        width: '100%',
+                        minWidth: 0,
+                        padding: '0.44rem 0.5rem',
                         borderRadius: '8px',
-                        background: 'rgba(56, 189, 248, 0.16)',
+                        background: 'rgba(56, 189, 248, 0.14)',
                         border: '1px solid rgba(56, 189, 248, 0.45)',
-                        color: '#38bdf8',
+                        color: '#0284c7',
                         fontWeight: '800',
-                        fontSize: '0.76rem',
-                        cursor: 'pointer'
+                        fontSize: '0.74rem',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.28rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        boxSizing: 'border-box'
                       }}
                     >
-                      👁️ Entrar Admin
+                      <span>👁️</span>
+                      <span>Entrar Admin</span>
                     </button>
+
                     <button
                       type="button"
                       onClick={() => handleDeleteCondo(c)}
                       title="Eliminar condominio de prueba"
                       style={{
-                        padding: '0.52rem 0.72rem',
+                        width: '100%',
+                        minWidth: 0,
+                        padding: '0.44rem 0.5rem',
                         borderRadius: '8px',
-                        background: 'rgba(239, 68, 68, 0.14)',
-                        border: '1px solid rgba(239, 68, 68, 0.45)',
-                        color: '#f87171',
+                        background: 'rgba(239, 68, 68, 0.12)',
+                        border: '1px solid rgba(239, 68, 68, 0.42)',
+                        color: '#dc2626',
                         fontWeight: '800',
-                        fontSize: '0.76rem',
-                        cursor: 'pointer'
+                        fontSize: '0.74rem',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.28rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        boxSizing: 'border-box'
                       }}
                     >
-                      🗑️ Eliminar
+                      <span>🗑️</span>
+                      <span>Eliminar</span>
                     </button>
                   </div>
                 </div>
