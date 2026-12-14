@@ -396,190 +396,70 @@ function App() {
         </div>
       </section>
 
-      {/* SECCIÓN ESTRELLA: NUESTROS AGENTES DE IA CREAN TODOS TUS DATOS EN SEGUNDOS */}
+      {/* PILARES CLAVE: 4 TARJETAS EJECUTIVAS Y LIMPIAS */}
       <section
-        id="migracion-ia"
+        id="soluciones"
         style={{
-          padding: 'clamp(3.5rem, 7vw, 5.5rem) 5%',
-          background: 'linear-gradient(180deg, #030914 0%, #071326 50%, var(--bg-main) 100%)',
-          borderTop: '1px solid rgba(56, 189, 248, 0.18)',
-          borderBottom: '1px solid rgba(16, 185, 129, 0.18)',
+          padding: 'clamp(3rem, 6vw, 4.5rem) 5%',
+          background: 'linear-gradient(180deg, #040a16 0%, var(--bg-main) 100%)',
+          borderTop: '1px solid rgba(56, 189, 248, 0.14)',
           width: '100%',
           overflowX: 'clip'
         }}
       >
-        <div style={{ maxWidth: '1180px', width: '100%', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.4rem' }}>
-            <span style={{
-              display: 'inline-block',
-              padding: '0.38rem 1rem',
-              borderRadius: '999px',
-              background: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.45)',
-              color: '#34d399',
-              fontSize: '0.78rem',
-              fontWeight: '900',
-              letterSpacing: '0.5px',
-              marginBottom: '0.85rem'
-            }}>
-              🤖 CERO COMPLICACIONES • NUESTROS AGENTES DE IA HACEN EL TRABAJO POR TI
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.65rem, 1.25rem + 2.1vw, 2.65rem)', fontWeight: '900', color: '#ffffff', maxWidth: '920px', margin: '0 auto 0.9rem auto', lineHeight: 1.18 }}>
-              No transcribas nada a mano: <span className="text-gradient">sube tus archivos</span> y nuestros Agentes de IA arman tu condominio en segundos.
+        <div style={{ maxWidth: '1160px', width: '100%', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <h2 style={{ fontSize: 'clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem)', fontWeight: '900', color: '#ffffff', margin: '0 0 0.55rem 0', lineHeight: 1.2 }}>
+              Todo tu condominio en <span className="text-gradient">una sola plataforma</span>
             </h2>
-            <p style={{ color: '#cbd5e1', fontSize: 'clamp(0.96rem, 0.9rem + 0.3vw, 1.12rem)', maxWidth: '790px', margin: '0 auto', lineHeight: 1.65 }}>
-              Cambiar a una gestión moderna ya no es una tarea pesada. Entréganos tus cuadros de Excel, estados de cuenta bancarios, recibos anteriores o facturas sin ordenarlos: nuestros Agentes de IA extraen toda la información y dejan tu condominio listo para operar de inmediato.
+            <p style={{ color: '#94a3b8', fontSize: 'clamp(0.9rem, 0.85rem + 0.25vw, 1.02rem)', maxWidth: '640px', margin: '0 auto', lineHeight: 1.55 }}>
+              Sin hojas de cálculo sueltas ni chats desordenados. Automatiza finanzas, vigilancia y atención al vecino.
             </p>
           </div>
 
-          {/* 3 Pasos Visuales de la Carga Masiva IA */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '1.35rem', marginBottom: '2rem' }}>
-            <div className="glass-panel" style={{ borderColor: 'rgba(56, 189, 248, 0.35)', background: 'rgba(15, 23, 42, 0.65)' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(56, 189, 248, 0.16)', color: '#38bdf8', padding: '0.28rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '900', marginBottom: '0.85rem' }}>
-                1 • ENTREGA TUS ARCHIVOS
-              </div>
-              <h3 style={{ fontSize: '1.2rem', color: '#ffffff', fontWeight: '800', marginBottom: '0.55rem' }}>
-                📥 Sube todo tal como lo tengas
-              </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.58, margin: 0 }}>
-                Arrastra de una sola vez tus hojas de Excel de vecinos o deudas, extractos bancarios en PDF/CSV, recibos antiguos y fotos de facturas.
-              </p>
-            </div>
-
-            <div className="glass-panel" style={{ borderColor: 'rgba(16, 185, 129, 0.4)', background: 'rgba(15, 23, 42, 0.65)' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(16, 185, 129, 0.18)', color: '#34d399', padding: '0.28rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '900', marginBottom: '0.85rem' }}>
-                2 • LOS AGENTES IA TRABAJAN POR TI
-              </div>
-              <h3 style={{ fontSize: '1.2rem', color: '#ffffff', fontWeight: '800', marginBottom: '0.55rem' }}>
-                🧠 Crean Propietarios, Cuentas e Historial
-              </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.58, margin: 0 }}>
-                Nuestros Agentes de IA ordenan cada documento, crean todas las viviendas, registran saldos e históricos y te avisan si algún número requiere revisión.
-              </p>
-            </div>
-
-            <div className="glass-panel" style={{ borderColor: 'rgba(168, 85, 247, 0.4)', background: 'rgba(15, 23, 42, 0.65)' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(168, 85, 247, 0.18)', color: '#d8b4fe', padding: '0.28rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '900', marginBottom: '0.85rem' }}>
-                3 • GESTIONA CON IA HOY MISMO
-              </div>
-              <h3 style={{ fontSize: '1.2rem', color: '#ffffff', fontWeight: '800', marginBottom: '0.55rem' }}>
-                ✨ Tu Comunidad Lista en Segundos
-              </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.58, margin: 0 }}>
-                Comienzas de inmediato con tu plataforma gratuita activa y disfrutas además de 30 días de regalo con todas las automatizaciones Premium de IA.
-              </p>
-            </div>
-          </div>
-
-          {/* Caja de Acción: Hazlo tú mismo en segundos con IA o envíalos por WhatsApp */}
-          <div
-            className="glass-panel"
-            style={{
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(14, 165, 233, 0.16) 100%)',
-              border: '1.5px solid rgba(52, 211, 153, 0.45)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1.25rem',
-              padding: 'clamp(1.35rem, 3.5vw, 2rem)'
-            }}
-          >
-            <div style={{ maxWidth: '620px' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.6rem' }}>
-                {['📊 Excel (.xlsx / .csv)', '🏦 Extractos Bancarios PDF', '🧾 Facturas y Recibos', '🏘️ Históricos Completos'].map((tag, i) => (
-                  <span key={i} style={{ fontSize: '0.73rem', fontWeight: '800', padding: '0.2rem 0.6rem', borderRadius: '999px', background: 'rgba(6, 13, 24, 0.7)', color: '#7dd3fc', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h3 style={{ fontSize: 'clamp(1.15rem, 1rem + 0.9vw, 1.45rem)', color: '#ffffff', marginBottom: '0.35rem', fontWeight: '900' }}>
-                Deja que nuestros Agentes de IA carguen todo por ti ahora mismo
-              </h3>
-              <p style={{ color: '#e2e8f0', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>
-                Sube tus archivos directamente al asistente inteligente en segundos o envíanoslos por WhatsApp para entregarte tu condominio completamente configurado.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', minWidth: 'min(100%, 300px)' }}>
-              <button
-                type="button"
-                onClick={() => openOnboarding('ai_files')}
-                className="btn btn-primary"
-                style={{
-                  background: 'linear-gradient(135deg, #10b981, #059669)',
-                  border: 'none',
-                  padding: '0.9rem 1.4rem',
-                  fontWeight: '900',
-                  fontSize: '0.95rem',
-                  borderRadius: '12px',
-                  boxShadow: '0 8px 24px rgba(16, 185, 129, 0.38)',
-                  whiteSpace: 'normal',
-                  textAlign: 'center'
-                }}
-              >
-                🤖 Que la IA arme mi Condominio ahora →
-              </button>
-              <a
-                href={whatsappFilesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                style={{
-                  background: 'rgba(6, 13, 24, 0.75)',
-                  borderColor: 'rgba(37, 211, 102, 0.6)',
-                  color: '#6ee7b7',
-                  padding: '0.78rem 1.25rem',
-                  fontWeight: '800',
-                  fontSize: '0.88rem',
-                  borderRadius: '12px',
-                  whiteSpace: 'normal',
-                  textAlign: 'center'
-                }}
-              >
-                💬 Enviar Archivos por WhatsApp a Nuestro Equipo
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES SECTION: TODAS LAS BONDADES Y FUNCIONALIDADES DE IACONDO */}
-      <section id="features" style={{ padding: 'clamp(4rem, 8vw, 6.5rem) 5%', background: 'var(--bg-main)', width: '100%', overflowX: 'clip' }}>
-        <div style={{ maxWidth: '1240px', width: '100%', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }} className="fade-in-up delay-1">
-            <span style={{
-              display: 'inline-block',
-              padding: '0.35rem 0.9rem',
-              borderRadius: '999px',
-              background: 'rgba(14, 165, 233, 0.12)',
-              border: '1px solid rgba(14, 165, 233, 0.3)',
-              color: '#38bdf8',
-              fontSize: '0.78rem',
-              fontWeight: '800',
-              letterSpacing: '0.5px',
-              marginBottom: '0.85rem'
-            }}>
-              ⚡ ECOSISTEMA COMPLETO DE GESTIÓN Y CONVIVENCIA
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 1.3rem + 2.2vw, 2.75rem)', fontWeight: '800', color: '#ffffff' }}>
-              Convierte la administración de tu comunidad en una <span className="text-gradient">Experiencia Inteligente</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(0.98rem, 0.92rem + 0.35vw, 1.15rem)', maxWidth: '760px', margin: '0.9rem auto 0 auto', lineHeight: 1.65 }}>
-              Desde llevar las cuentas y avisar a la garita sin costo, hasta conectar con cientos de profesionales para cualquier reparación o delegar el trabajo operativo en tu propio Agente de IA.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'clamp(1.25rem, 3vw, 1.85rem)', width: '100%' }}>
-            {WEBSITE_FEATURES.map((feat, idx) => (
-              <FeatureCard
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.1rem' }}>
+            {[
+              {
+                icon: '🤖',
+                title: 'Migración IA en Segundos',
+                desc: 'Sube tus archivos Excel, extractos o facturas y nuestros Agentes de IA cargan tu condominio por ti.'
+              },
+              {
+                icon: '🛡️',
+                title: 'Garita, QR y Portón GSM',
+                desc: 'Pases QR por WhatsApp, lectura de placas con IA, notificaciones en vivo y control de portón.'
+              },
+              {
+                icon: '💳',
+                title: 'Finanzas USD / BCV',
+                desc: 'Cobros, recibos digitales, conciliación bancaria asistida por IA y 19 KPIs en tiempo real.'
+              },
+              {
+                icon: '💬',
+                title: 'Agente IA 24/7 WhatsApp',
+                desc: 'Atiende dudas de vecinos, recibe comprobantes de pago y envía tutoriales automáticamente.'
+              }
+            ].map((item, idx) => (
+              <div
                 key={idx}
-                icon={feat.icon}
-                badge={feat.badge}
-                title={feat.title}
-                desc={feat.desc}
-                highlights={feat.highlights}
-              />
+                className="glass-panel"
+                style={{
+                  padding: '1.35rem 1.2rem',
+                  background: 'rgba(15, 23, 42, 0.68)',
+                  borderColor: 'rgba(148, 163, 184, 0.18)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.5rem'
+                }}
+              >
+                <div style={{ fontSize: '1.75rem', lineHeight: 1 }}>{item.icon}</div>
+                <h3 style={{ fontSize: '1.02rem', fontWeight: '800', color: '#ffffff', margin: 0 }}>
+                  {item.title}
+                </h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.5, margin: 0 }}>
+                  {item.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -1208,107 +1088,6 @@ function App() {
                 </button>
               </div>
             </div>
-          </div>
-
-          {/* PAQUETES RECARGABLES POR OPERACIÓN (PAY-AS-YOU-GO / INCLUSO PARA PLAN GRATIS) */}
-          <div
-            className="glass-panel"
-            style={{
-              background: 'rgba(15, 23, 42, 0.82)',
-              border: '1px solid rgba(148, 163, 184, 0.25)',
-              padding: 'clamp(1.2rem, 3vw, 1.75rem)'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.1rem' }}>
-              <div>
-                <span style={{ fontSize: '0.72rem', fontWeight: '900', color: '#fde68a', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  ⚡ RECARGAS PUNTUALES POR USO (SIN MENSUALIDAD FIJA)
-                </span>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: '900', color: '#ffffff', margin: '0.2rem 0 0 0' }}>
-                  ¿Estás en el Plan Gratis o necesitas más capacidad un mes puntual? Activa paquetes por operación:
-                </h3>
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
-              {[
-                {
-                  icon: '⚡',
-                  title: 'Paquete "Cierre de Mes con IA"',
-                  price: '$5 USD (Pago único)',
-                  desc: 'Incluye 60 lecturas de IA para escanear las facturas del mes, conciliar el extracto bancario en segundos y conservar los soportes por 30 días.'
-                },
-                {
-                  icon: '🗳️',
-                  title: 'Paquete "Carta Consulta LPH Blindada"',
-                  price: '$7 USD (Por consulta)',
-                  desc: 'Habilita presupuestos en PDF con fotos, votación vinculante por alícuota y generación del Acta Oficial auditable con 3 años de respaldo.'
-                },
-                {
-                  icon: '💬',
-                  title: 'Recarga "+500 Chats IA + 2 GB Bóveda"',
-                  price: '$9 USD (Recarga flexible)',
-                  desc: 'Suma 500 respuestas adicionales del Agente IA en WhatsApp y 2 GB de almacenamiento histórico extra que no vencen a fin de mes.'
-                }
-              ].map((addon, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    background: 'rgba(6, 13, 24, 0.7)',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
-                    borderRadius: '12px',
-                    padding: '1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.4rem'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontWeight: '800', color: '#ffffff', fontSize: '0.94rem' }}>
-                      {addon.icon} {addon.title}
-                    </span>
-                    <span style={{ fontSize: '0.78rem', fontWeight: '900', color: '#34d399', background: 'rgba(16, 185, 129, 0.16)', padding: '0.2rem 0.55rem', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-                      {addon.price}
-                    </span>
-                  </div>
-                  <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.45 }}>
-                    {addon.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS SECTION */}
-      <section style={{ padding: 'clamp(3.5rem, 8vw, 6rem) 5%', background: 'linear-gradient(to bottom, var(--bg-main), #0a1120)', width: '100%', overflowX: 'clip' }}>
-        <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(1.25rem, 4vw, 3rem)' }}>
-          
-          <div className="glass-panel fade-in-up delay-2">
-            <h3 style={{ fontSize: 'clamp(1.25rem, 1.05rem + 1vw, 1.75rem)', color: 'white', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--accent-primary)' }}>🛡️</span> Para la Junta Directiva y Administración
-            </h3>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <BenefitItem text="Nuestros Agentes de IA crean tu condominio e historial desde tus archivos en segundos." />
-              <BenefitItem text="Conciliación inteligente que identifica pagos por vivienda y escanea facturas con IA." />
-              <BenefitItem text="Conecta en minutos con cientos de profesionales para resolver cualquier reparación." />
-              <BenefitItem text="Control multimoneda en Dólares ($ USD) y Bolívares a tasa BCV automática." />
-              <BenefitItem text="19 indicadores gerenciales (KPIs) para presentar cuentas impecables a la comunidad." />
-            </ul>
-          </div>
-
-          <div className="glass-panel fade-in-up delay-3">
-            <h3 style={{ fontSize: 'clamp(1.25rem, 1.05rem + 1vw, 1.75rem)', color: 'white', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <span style={{ color: '#10b981' }}>🏘️</span> Para los Propietarios y Vecinos
-            </h3>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <BenefitItem text="Anuncia visitas a garita gratis o recibe alertas en vivo cuando lleguen tus invitados." />
-              <BenefitItem text="Gestiona los teléfonos autorizados del portón viendo qué familiar registró cada número." />
-              <BenefitItem text="Reporta pagos y averías desde el celular con total claridad y seguimiento." />
-              <BenefitItem text="Reserva áreas comunes (Salón, Caney, Piscina, Canchas) sin choques de horarios." />
-              <BenefitItem text="Participa en presupuestos y decisiones de tu comunidad con Cartas Consulta LPH." />
-            </ul>
           </div>
 
         </div>
