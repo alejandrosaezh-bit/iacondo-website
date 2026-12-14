@@ -1,16 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/demo",
-      "destination": "https://app.iacondo.com/demo",
-      "permanent": false
-    },
-    {
-      "source": "/demo/(.*)",
-      "destination": "https://app.iacondo.com/demo/$1",
-      "permanent": false
-    },
-    {
       "source": "/garita",
       "destination": "https://app.iacondo.com/garita",
       "permanent": false
@@ -50,6 +40,14 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
+    },
+    {
+      "source": "/demo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo/(.*)",
+      "destination": "/index.html"
     },
     {
       "source": "/info",
