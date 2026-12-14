@@ -6,6 +6,7 @@ const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.iacondo.com').rep
 function resolveInitialSiteView() {
   if (typeof window === 'undefined') return 'info';
   const p = window.location.pathname.toLowerCase();
+  if (p === '/demo' || p.startsWith('/demo/')) return 'demo';
   if (p === '/planes' || p.startsWith('/planes/')) return 'planes';
   if (p === '/tutoriales' || p.startsWith('/tutoriales/')) return 'info';
   if (p === '/info' || p.startsWith('/info/')) return 'info';
@@ -131,7 +132,7 @@ function App() {
   const navigateSiteView = (nextView) => {
     setSiteView(nextView);
     if (typeof window !== 'undefined') {
-      const targetPath = nextView === 'planes' ? '/planes' : nextView === 'info' ? '/info' : '/';
+      const targetPath = nextView === 'demo' ? '/demo' : nextView === 'planes' ? '/planes' : '/';
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ siteView: nextView }, '', targetPath);
       }
@@ -178,47 +179,34 @@ function App() {
   const LIVE_APP_DEMO_URL =
     (import.meta.env.VITE_APP_DEMO_URL || 'https://app.iacondo.com/demo').replace(/\/+$/, '');
 
-  useEffect(() => {
-    if (siteView === 'live_app' && typeof window !== 'undefined') {
-      const qs = window.location.search || '';
-      window.location.replace(`${LIVE_APP_DEMO_URL}${qs}`);
-    }
-  }, [siteView, LIVE_APP_DEMO_URL]);
-
-  if (siteView === 'live_app') {
+  if (siteView === 'demo') {
+    const qs = typeof window !== 'undefined' ? (window.location.search || '') : '';
     return (
       <div
         style={{
-          minHeight: '100vh',
+          position: 'fixed',
+          inset: 0,
+          width: '100vw',
+          height: '100dvh',
+          background: '#070b14',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1rem',
-          background: '#0b1120',
-          color: '#f8fafc',
-          padding: '1.5rem',
-          textAlign: 'center',
-          fontFamily: 'system-ui, -apple-system, sans-serif'
+          overflow: 'hidden'
         }}
       >
-        <div style={{ fontSize: '1.25rem', fontWeight: '800' }}>Abriendo IA Condo...</div>
-        <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '380px', margin: 0 }}>
-          Cargando tu espacio en IA Condo...
-        </p>
-        <a
-          href={LIVE_APP_DEMO_URL}
+        <iframe
+          title="Demo Interactiva IA Condo"
+          src={`${LIVE_APP_DEMO_URL}${qs}`}
           style={{
-            padding: '0.75rem 1.4rem',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, #0284c7, #2563eb)',
-            color: '#fff',
-            fontWeight: '800',
-            textDecoration: 'none'
+            width: '100%',
+            height: '100%',
+            border: 'none',
+            flex: 1,
+            display: 'block',
+            background: '#070b14'
           }}
-        >
-          Entrar ahora a IA Condo
-        </a>
+          allow="clipboard-read; clipboard-write; camera"
+        />
       </div>
     );
   }
@@ -259,7 +247,7 @@ function App() {
           <a href="#planes" className="btn btn-secondary site-nav-btn hide-on-mobile">💎 Precios</a>
           <a href="#contacto" className="btn btn-secondary site-nav-btn hide-on-mobile">💬 Contacto</a>
           <a
-            href="https://app.iacondo.com/demo"
+            href="/demo"
             className="btn btn-primary site-nav-btn"
             style={{ background: 'linear-gradient(135deg, #0284c7, #2563eb)', border: 'none', color: '#ffffff' }}
           >
@@ -328,7 +316,7 @@ function App() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.58rem', alignItems: 'center', width: '100%' }}>
             <a
-              href="https://app.iacondo.com/demo"
+              href="/demo"
               className="btn btn-primary"
               style={{
                 width: '100%',
@@ -684,7 +672,7 @@ function App() {
                       : 'No hay videos en esta categoría todavía. Selecciona "Todos" para ver los tutoriales disponibles.'}
                   </p>
                   <a
-                    href="https://app.iacondo.com/demo"
+                    href="/demo"
                     className="btn btn-primary"
                     style={{ textDecoration: 'none', background: 'linear-gradient(135deg, #0284c7, #2563eb)', border: 'none' }}
                   >
@@ -1391,7 +1379,7 @@ function App() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', fontSize: '0.9rem', flexWrap: 'wrap' }}>
           <a href="mailto:hola@iacondo.com" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>📧 hola@iacondo.com</a>
           <a href="mailto:soporte@iacondo.com" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>🛠️ soporte@iacondo.com</a>
-          <a href="https://app.iacondo.com/demo" style={{ color: '#7dd3fc', fontWeight: '800', textDecoration: 'none' }}>👀 Ver Demo</a>
+          <a href="/demo" style={{ color: '#7dd3fc', fontWeight: '800', textDecoration: 'none' }}>👀 Ver Demo</a>
           <a href="https://app.iacondo.com/login" style={{ color: '#e2e8f0', fontWeight: '700', textDecoration: 'none' }}>🔐 Iniciar Sesión</a>
           <a href="#tutoriales" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>🎥 Tutoriales</a>
           <a href="#planes" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>💎 Precios</a>

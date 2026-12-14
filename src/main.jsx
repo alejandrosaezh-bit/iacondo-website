@@ -11,9 +11,7 @@ const path = typeof window !== 'undefined' ? window.location.pathname.toLowerCas
 
 if (
   typeof window !== 'undefined' &&
-  (path === '/demo' ||
-    path.startsWith('/demo/') ||
-    path === '/garita' ||
+  (path === '/garita' ||
     path.startsWith('/garita/') ||
     path === '/vigilancia' ||
     path.startsWith('/vigilancia/') ||
