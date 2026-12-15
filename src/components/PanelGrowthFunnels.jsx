@@ -786,6 +786,21 @@ export default function PanelGrowthFunnels({
                             ? `💎 Plan ${String(item.subscription.planId || '').toUpperCase()} ($${item.subscription.monthlyUSD}/mes)`
                             : `Plan ${String(item.subscription?.planId || 'trial').toUpperCase()} · ${item.subscription?.status === 'trial' ? `${item.subscription.trialDaysRemaining}d prueba` : item.subscription?.status}`}
                         </span>
+                        {(item.communityOrigin === 'neighbor_pioneer' || item.isClaimedByBoard === false) && (
+                          <span
+                            style={{
+                              padding: '0.16rem 0.58rem',
+                              borderRadius: '999px',
+                              fontSize: '0.71rem',
+                              fontWeight: 800,
+                              background: item.isClaimedByBoard === false ? '#fff7ed' : '#ecfdf5',
+                              color: item.isClaimedByBoard === false ? '#c2410c' : '#047857',
+                              border: `1px solid ${item.isClaimedByBoard === false ? '#fdba74' : '#6ee7b7'}`,
+                            }}
+                          >
+                            🔥 {Number(item.metrics?.pioneerNeighborsCount || item.metrics?.ownersCount || 1)} vecinos activos · {Number(item.metrics?.totalPassesGenerated || item.metrics?.totalInvitations || 0)} pases en garita · {Number(item.metrics?.boardActivationRequests || 0)} solicitudes a la Junta
+                          </span>
+                        )}
                       </div>
 
                       <div style={{ fontSize: '0.77rem', color: '#52616b', marginBlockEnd: '0.45rem' }}>

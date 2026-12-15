@@ -365,6 +365,25 @@ function App() {
             >
               🚀 Activar mi Condominio Gratis con IA
             </button>
+            <a
+              href="https://app.iacondo.com/vecino"
+              className="btn btn-secondary"
+              style={{
+                width: '100%',
+                padding: 'clamp(0.64rem, 1.5vw, 0.78rem) 1rem',
+                fontSize: 'clamp(0.78rem, 0.74rem + 0.22vw, 0.9rem)',
+                fontWeight: '800',
+                background: 'rgba(16, 185, 129, 0.14)',
+                borderColor: 'rgba(52, 211, 153, 0.52)',
+                color: '#6ee7b7',
+                textAlign: 'center',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                whiteSpace: 'normal'
+              }}
+            >
+              🙋‍♂️ Soy Vecino: Usar Accesos y Pases Gratis en mi Comunidad
+            </a>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '0.5rem', width: '100%' }}>
               <a
                 href="https://app.iacondo.com/login"

@@ -653,6 +653,30 @@ export default function PanelCondominiumsTab({ apiBase, authFetch, onCountChange
                       )}
                     </div>
 
+                    {(c.communityOrigin === 'neighbor_pioneer' || c.isClaimedByBoard === false) && (
+                      <div
+                        style={{
+                          background: c.isClaimedByBoard === false ? 'linear-gradient(135deg, #fff7ed, #fef3c7)' : '#ecfdf5',
+                          border: `1px solid ${c.isClaimedByBoard === false ? '#fdba74' : '#6ee7b7'}`,
+                          borderRadius: '10px',
+                          padding: '0.48rem 0.65rem',
+                          marginBottom: '0.5rem',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '0.2rem',
+                        }}
+                      >
+                        <div style={{ fontSize: '0.7rem', fontWeight: '900', color: c.isClaimedByBoard === false ? '#c2410c' : '#047857' }}>
+                          {c.isClaimedByBoard === false
+                            ? '🌱 INICIADO POR VECINOS · PENDIENTE RECLAMAR POR JUNTA'
+                            : '🌱 INICIADO POR VECINOS · ✅ YA RECLAMADO POR JUNTA'}
+                        </div>
+                        <div style={{ fontSize: '0.73rem', fontWeight: '800', color: '#0f172a' }}>
+                          🔥 {Number(c.pioneerNeighborsCount || ownersCount || 1)} vecinos activos · {Number(c.totalPassesGenerated || 0)} pases en garita · {Number(c.boardActivationRequests || 0)} solicitudes a la Junta
+                        </div>
+                      </div>
+                    )}
+
                     <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.58rem' }}>
                       <span style={{ fontSize: '0.7rem', fontWeight: '800', padding: '0.18rem 0.52rem', borderRadius: '999px', background: planMeta.bg, color: planMeta.color }}>
                         {planMeta.label}
