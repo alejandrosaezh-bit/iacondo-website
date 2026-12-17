@@ -149,6 +149,92 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
     }
   };
 
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({ title: '', audience: 'todos', whenToUse: '', caption: '', hdVideoUrl: '' });
+  const [savingEdit, setSavingEdit] = useState(false);
+
+  const TUTORIAL_PRESETS = [
+    {
+      label: '🛡️ Garita / Escáner QR y Placas',
+      title: 'Guía rápida para Oficiales de Garita (QR, Cédula y Placas)',
+      audience: 'garita',
+      whenToUse: 'Enviar cuando un oficial de garita ingrese por primera vez, pregunte cómo usar la app de vigilancia, cómo escanear códigos QR, leer cédulas/placas o registrar llegadas de visitas y deliverys.',
+      caption: '🛡️ Aquí tienes esta guía rápida para validar visitas, pases QR y placas en segundos desde la garita.'
+    },
+    {
+      label: '🏠 Cómo invitar visitas y deliverys',
+      title: 'Cómo crear un Pase QR para Visitas y Deliverys',
+      audience: 'vecino',
+      whenToUse: 'Enviar cuando un vecino pregunte cómo anunciar una visita, crear una invitación, enviar un pase QR por WhatsApp o avisar a la garita sobre un delivery o técnico.',
+      caption: '🎟️ Mira en menos de 1 minuto cómo enviar pases QR a tus visitas y recibir alerta en vivo cuando lleguen.'
+    },
+    {
+      label: '📲 Cómo registrarse / entrar sin clave',
+      title: 'Cómo ingresar a IA Condo con tu WhatsApp (código de 6 dígitos)',
+      audience: 'todos',
+      whenToUse: 'Enviar cuando un usuario nuevo pregunte cómo darse de alta, cómo iniciar sesión sin contraseña o cómo vincular su vivienda y garita.',
+      caption: '📲 Así de fácil entras a IA Condo con tu número de WhatsApp y código de 6 dígitos, sin contraseñas.'
+    },
+    {
+      label: '🏛️ Panel Administrativo y Finanzas IA',
+      title: 'Gestión de Junta: Finanzas USD/BCV, Conciliación y Migración IA',
+      audience: 'junta',
+      whenToUse: 'Enviar cuando un miembro de la Junta o administrador pregunte cómo cargar sus Excel/extractos con IA, llevar cuentas en USD/BCV, emitir recibos o revisar los KPIs del condominio.',
+      caption: '🏛️ Descubre cómo IA Condo arma tu condominio desde tus archivos y automatiza recibos y conciliación bancaria.'
+    }
+  ];
+
+  const applyPreset = (p) => {
+    setTitle(p.title);
+    setAudience(p.audience);
+    setWhenToUse(p.whenToUse);
+    setCaption(p.caption);
+  };
+
+  const startEdit = (tut) => {
+    setEditingId(tut._id);
+    setEditForm({
+      title: tut.title || '',
+      audience: tut.audience || 'todos',
+      whenToUse: tut.whenToUse || '',
+      caption: tut.caption || '',
+      hdVideoUrl: tut.hdVideoUrl || ''
+    });
+  };
+
+  const handleSaveEdit = async (tutId) => {
+    if (!editForm.title.trim()) {
+      showToast?.('⚠️ El título es obligatorio.');
+      return;
+    }
+    setSavingEdit(true);
+    try {
+      const res = await authFetch(`${apiBase}/api/iacondo-tutorials/${tutId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: editForm.title.trim(),
+          audience: editForm.audience,
+          whenToUse: editForm.whenToUse.trim(),
+          caption: editForm.caption.trim(),
+          hdVideoUrl: editForm.hdVideoUrl.trim()
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok) {
+        showToast?.('✅ Configuración del video actualizada.');
+        setEditingId(null);
+        await loadTutorials();
+      } else {
+        showToast?.(`⚠️ ${data?.error || 'No se pudo actualizar el video.'}`);
+      }
+    } catch (err) {
+      showToast?.(`⚠️ ${err.message}`);
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <div
@@ -160,11 +246,36 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
         }}
       >
         <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
-          🎥 Subir Nuevo Video Tutorial (Nativo para WhatsApp)
+          🎥 Subir Nuevo Video Tutorial (Pequeño WhatsApp + Grande HD)
         </h3>
-        <p style={{ margin: '0 0 1rem 0', fontSize: '0.84rem', color: '#52616b' }}>
-          Sube archivos <strong>.mp4</strong> (hasta 25 MB, se reproducen directo dentro de WhatsApp) o pega una URL. Indica cuándo debe usarlo la IA y los agentes lo enviarán automáticamente cuando corresponda.
+        <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.84rem', color: '#52616b' }}>
+          Sube archivos <strong>.mp4 hasta 100 MB</strong> (versión ligera para WhatsApp + versión HD para web/Drive) o pega una URL. Todos los videos activos se muestran también en <strong>iacondo.com/videos</strong>.
         </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.9rem' }}>
+          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0f766e', alignSelf: 'center' }}>
+            ✨ Plantillas rápidas:
+          </span>
+          {TUTORIAL_PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => applyPreset(p)}
+              style={{
+                padding: '0.3rem 0.62rem',
+                borderRadius: '999px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                fontSize: '0.73rem',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
 
         <form onSubmit={handleCreate} style={{ display: 'grid', gap: '0.85rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
@@ -408,10 +519,35 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                     </div>
                     <div style={{ fontSize: '0.78rem', color: '#0f766e', marginTop: '0.2rem', fontWeight: 700 }}>
                       {AUDIENCE_LABELS[t.audience] || AUDIENCE_LABELS.todos}
-                      {t.fileSizeBytes ? ` • ${(t.fileSizeBytes / (1024 * 1024)).toFixed(1)} MB` : ''}
+                      {t.fileSizeBytes ? ` • Pequeño: ${(t.fileSizeBytes / (1024 * 1024)).toFixed(1)} MB` : ''}
+                      {t.hdFileSizeBytes ? ` • HD: ${(t.hdFileSizeBytes / (1024 * 1024)).toFixed(1)} MB` : ''}
+                      {t.hdVideoUrl && t.hdVideoUrl !== t.videoUrl && (
+                        <>
+                          {' • '}
+                          <a href={t.hdVideoUrl} target="_blank" rel="noreferrer" style={{ color: '#0284c7', textDecoration: 'underline' }}>
+                            🎬 Ver HD
+                          </a>
+                        </>
+                      )}
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => (editingId === t._id ? setEditingId(null) : startEdit(t))}
+                      style={{
+                        padding: '0.35rem 0.7rem',
+                        borderRadius: '8px',
+                        border: '1px solid #bae6fd',
+                        background: editingId === t._id ? '#e0f2fe' : '#f0f9ff',
+                        color: '#0369a1',
+                        fontWeight: 700,
+                        fontSize: '0.75rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {editingId === t._id ? '✖ Cerrar' : '✏️ Editar'}
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleToggleActive(t)}
@@ -447,10 +583,72 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   </div>
                 </div>
 
-                {t.whenToUse && (
-                  <div style={{ fontSize: '0.82rem', color: '#334155', background: '#ffffff', padding: '0.55rem 0.75rem', borderRadius: '8px' }}>
-                    <strong>Cuándo enviarlo:</strong> {t.whenToUse}
+                {editingId === t._id ? (
+                  <div style={{ display: 'grid', gap: '0.6rem', background: '#ffffff', padding: '0.85rem', borderRadius: '10px', border: '1px solid #bae6fd' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.6rem' }}>
+                      <input
+                        type="text"
+                        value={editForm.title}
+                        onChange={(e) => setEditForm((p) => ({ ...p, title: e.target.value }))}
+                        placeholder="Título del tutorial"
+                        style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                      />
+                      <select
+                        value={editForm.audience}
+                        onChange={(e) => setEditForm((p) => ({ ...p, audience: e.target.value }))}
+                        style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                      >
+                        <option value="garita">🛡️ Garitas / Vigilantes</option>
+                        <option value="vecino">🏠 Vecinos / Propietarios</option>
+                        <option value="junta">🏛️ Junta / Administradores</option>
+                        <option value="todos">🌐 Todos los públicos</option>
+                      </select>
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={editForm.whenToUse}
+                      onChange={(e) => setEditForm((p) => ({ ...p, whenToUse: e.target.value }))}
+                      placeholder="Cuándo debe enviarlo la IA..."
+                      style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                    />
+                    <input
+                      type="text"
+                      value={editForm.caption}
+                      onChange={(e) => setEditForm((p) => ({ ...p, caption: e.target.value }))}
+                      placeholder="Texto de acompañamiento en WhatsApp"
+                      style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                    />
+                    <input
+                      type="url"
+                      value={editForm.hdVideoUrl}
+                      onChange={(e) => setEditForm((p) => ({ ...p, hdVideoUrl: e.target.value }))}
+                      placeholder="URL versión grande HD / Google Drive (opcional)"
+                      style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+                      <button
+                        type="button"
+                        onClick={() => setEditingId(null)}
+                        style={{ padding: '0.45rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fff', color: '#475569', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        disabled={savingEdit}
+                        onClick={() => handleSaveEdit(t._id)}
+                        style={{ padding: '0.45rem 0.95rem', borderRadius: '8px', border: 'none', background: '#0f766e', color: '#fff', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
+                      >
+                        {savingEdit ? 'Guardando...' : '💾 Guardar cambios'}
+                      </button>
+                    </div>
                   </div>
+                ) : (
+                  t.whenToUse && (
+                    <div style={{ fontSize: '0.82rem', color: '#334155', background: '#ffffff', padding: '0.55rem 0.75rem', borderRadius: '8px' }}>
+                      <strong>Cuándo enviarlo:</strong> {t.whenToUse}
+                    </div>
+                  )
                 )}
 
                 {t.videoUrl && (/\.mp4(?:\?|$)/i.test(t.videoUrl) || t.gridFsFileId) ? (
