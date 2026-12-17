@@ -151,36 +151,50 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
 
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState({ title: '', audience: 'todos', whenToUse: '', caption: '', hdVideoUrl: '' });
+  const [editVideoFile, setEditVideoFile] = useState(null);
+  const [editHdVideoFile, setEditHdVideoFile] = useState(null);
   const [savingEdit, setSavingEdit] = useState(false);
 
   const TUTORIAL_PRESETS = [
     {
-      label: '🛡️ Garita / Escáner QR y Placas',
-      title: 'Guía rápida para Oficiales de Garita (QR, Cédula y Placas)',
+      label: '🛡️ Video Garita 01 v3',
+      title: 'Guía Rápida para Oficiales de Garita (QR, Cédula y Placas)',
       audience: 'garita',
-      whenToUse: 'Enviar cuando un oficial de garita ingrese por primera vez, pregunte cómo usar la app de vigilancia, cómo escanear códigos QR, leer cédulas/placas o registrar llegadas de visitas y deliverys.',
-      caption: '🛡️ Aquí tienes esta guía rápida para validar visitas, pases QR y placas en segundos desde la garita.'
+      whenToUse: 'Enviar automáticamente cuando un oficial o vigilante de garita escriba por primera vez, pregunte cómo usar la app de vigilancia, cómo escanear pases QR, leer cédulas o placas vehiculares, o registrar entradas de visitantes y deliverys.',
+      caption: '🛡️ ¡Hola! Aquí tienes esta guía rápida de 1 minuto para validar visitas, pases QR, cédulas y placas desde la garita con IA Condo.',
+      driveHint: 'Drive: Redes y Video Garita → Pequeño WhatsApp + v3 (50 MB)'
     },
     {
-      label: '🏠 Cómo invitar visitas y deliverys',
-      title: 'Cómo crear un Pase QR para Visitas y Deliverys',
+      label: '📲 Comenzar a usarlo — Vecino',
+      title: 'Cómo Comenzar en IA Condo como Vecino (Alta y Garita)',
       audience: 'vecino',
-      whenToUse: 'Enviar cuando un vecino pregunte cómo anunciar una visita, crear una invitación, enviar un pase QR por WhatsApp o avisar a la garita sobre un delivery o técnico.',
-      caption: '🎟️ Mira en menos de 1 minuto cómo enviar pases QR a tus visitas y recibir alerta en vivo cuando lleguen.'
+      whenToUse: 'Enviar cuando un vecino nuevo pregunte cómo darse de alta, cómo entrar a la app sin contraseña (código WhatsApp de 6 dígitos), cómo registrar su casa o apartamento, o cómo vincular el número de su garita.',
+      caption: '📲 Así de fácil comienzas en IA Condo en menos de 2 minutos: entra con tu WhatsApp y vincula tu garita al instante.',
+      driveHint: 'Drive: Comenzar a usarlo Vecino → Pequeño WhatsApp + 4K (75 MB)'
     },
     {
-      label: '📲 Cómo registrarse / entrar sin clave',
-      title: 'Cómo ingresar a IA Condo con tu WhatsApp (código de 6 dígitos)',
+      label: '🎟️ Acceso Invitados (Pases QR)',
+      title: 'Cómo Invitar Visitas, Familiares y Deliverys con Pase QR',
+      audience: 'vecino',
+      whenToUse: 'Enviar cuando un residente pregunte cómo anunciar una visita, crear una nueva invitación, compartir un pase QR por WhatsApp, autorizar un delivery o técnico, o evitar llamadas a la garita.',
+      caption: '🎟️ Mira en menos de 1 minuto cómo enviar pases QR a tus visitas y deliverys y recibir alerta en vivo cuando lleguen a la garita.',
+      driveHint: 'Drive: Acceso Invitados → Pequeño WhatsApp + Grande HD 1080p'
+    },
+    {
+      label: '✨ Conoce IA Condo (Dinámica v2 Final)',
+      title: 'Conoce IA Condo: Tu Condominio Inteligente en 2 Minutos',
       audience: 'todos',
-      whenToUse: 'Enviar cuando un usuario nuevo pregunte cómo darse de alta, cómo iniciar sesión sin contraseña o cómo vincular su vivienda y garita.',
-      caption: '📲 Así de fácil entras a IA Condo con tu número de WhatsApp y código de 6 dígitos, sin contraseñas.'
+      whenToUse: 'Enviar cuando un prospecto, vecino o administrador pregunte qué es IA Condo, cómo funciona el sistema completo, pida un video corto para conocer la plataforma o quiera compartir una presentación dinámica con otros vecinos.',
+      caption: '✨ Descubre en 2 minutos cómo IA Condo transforma la seguridad en garita, los pagos y la comunicación de tu comunidad.',
+      driveHint: 'Drive: Conoce IACondo - Ventajas Completas → Version Dinamica v2 Final (Pequeño + Grande HD 1080p)'
     },
     {
-      label: '🏛️ Panel Administrativo y Finanzas IA',
-      title: 'Gestión de Junta: Finanzas USD/BCV, Conciliación y Migración IA',
+      label: '🏛️ Ventajas Completas (Subtitulado · Junta)',
+      title: 'Ventajas Completas de IA Condo para Juntas y Administradores',
       audience: 'junta',
-      whenToUse: 'Enviar cuando un miembro de la Junta o administrador pregunte cómo cargar sus Excel/extractos con IA, llevar cuentas en USD/BCV, emitir recibos o revisar los KPIs del condominio.',
-      caption: '🏛️ Descubre cómo IA Condo arma tu condominio desde tus archivos y automatiza recibos y conciliación bancaria.'
+      whenToUse: 'Enviar cuando un miembro de la Junta Directiva, administrador o comité pregunte por todas las ventajas del sistema, finanzas en USD/BCV con IA, conciliación bancaria, migración automática desde Excel/PDF, o pida un video completo subtitulado para reenviar al grupo de la Junta.',
+      caption: '🏛️ Aquí tienes la presentación completa (con subtítulos) de todas las ventajas de IA Condo para Juntas, Administración y Vecinos.',
+      driveHint: 'Drive: Conoce IACondo - Ventajas Completas → Ventajas Completas - Subtitulado (Pequeño + Grande HD 1080p)'
     }
   ];
 
@@ -189,10 +203,25 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
     setAudience(p.audience);
     setWhenToUse(p.whenToUse);
     setCaption(p.caption);
+    if (p.driveHint) {
+      showToast?.(`✨ Plantilla aplicada. ${p.driveHint}`);
+    }
+  };
+
+  const applyPresetToEdit = (p) => {
+    setEditForm((prev) => ({
+      ...prev,
+      title: p.title,
+      audience: p.audience,
+      whenToUse: p.whenToUse,
+      caption: p.caption
+    }));
   };
 
   const startEdit = (tut) => {
     setEditingId(tut._id);
+    setEditVideoFile(null);
+    setEditHdVideoFile(null);
     setEditForm({
       title: tut.title || '',
       audience: tut.audience || 'todos',
@@ -209,21 +238,43 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
     }
     setSavingEdit(true);
     try {
-      const res = await authFetch(`${apiBase}/api/iacondo-tutorials/${tutId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: editForm.title.trim(),
-          audience: editForm.audience,
-          whenToUse: editForm.whenToUse.trim(),
-          caption: editForm.caption.trim(),
-          hdVideoUrl: editForm.hdVideoUrl.trim()
-        })
-      });
+      let res;
+      if (editVideoFile || editHdVideoFile) {
+        const token = localStorage.getItem('iacondo_panel_token') || '';
+        const fd = new FormData();
+        fd.append('title', editForm.title.trim());
+        fd.append('audience', editForm.audience);
+        fd.append('whenToUse', editForm.whenToUse.trim());
+        fd.append('caption', editForm.caption.trim());
+        if (!editHdVideoFile && editForm.hdVideoUrl.trim()) {
+          fd.append('hdVideoUrl', editForm.hdVideoUrl.trim());
+        }
+        if (editVideoFile) fd.append('videoFile', editVideoFile);
+        if (editHdVideoFile) fd.append('hdVideoFile', editHdVideoFile);
+        res = await fetch(`${apiBase}/api/iacondo-tutorials/${tutId}`, {
+          method: 'PATCH',
+          headers: { Authorization: `Bearer ${token}` },
+          body: fd
+        });
+      } else {
+        res = await authFetch(`${apiBase}/api/iacondo-tutorials/${tutId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: editForm.title.trim(),
+            audience: editForm.audience,
+            whenToUse: editForm.whenToUse.trim(),
+            caption: editForm.caption.trim(),
+            hdVideoUrl: editForm.hdVideoUrl.trim()
+          })
+        });
+      }
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
-        showToast?.('✅ Configuración del video actualizada.');
+        showToast?.('✅ Configuración y videos actualizados.');
         setEditingId(null);
+        setEditVideoFile(null);
+        setEditHdVideoFile(null);
         await loadTutorials();
       } else {
         showToast?.(`⚠️ ${data?.error || 'No se pudo actualizar el video.'}`);
@@ -585,6 +636,28 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
 
                 {editingId === t._id ? (
                   <div style={{ display: 'grid', gap: '0.6rem', background: '#ffffff', padding: '0.85rem', borderRadius: '10px', border: '1px solid #bae6fd' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0369a1' }}>✨ Aplicar plantilla mejorada:</span>
+                      {TUTORIAL_PRESETS.map((p) => (
+                        <button
+                          key={p.label}
+                          type="button"
+                          onClick={() => applyPresetToEdit(p)}
+                          style={{
+                            padding: '0.24rem 0.55rem',
+                            borderRadius: '999px',
+                            border: '1px solid #bae6fd',
+                            background: '#f0f9ff',
+                            color: '#0369a1',
+                            fontSize: '0.7rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.6rem' }}>
                       <input
                         type="text"
@@ -618,17 +691,38 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                       placeholder="Texto de acompañamiento en WhatsApp"
                       style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
                     />
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.6rem' }}>
+                      <label style={{ display: 'grid', gap: '0.22rem', fontSize: '0.73rem', fontWeight: 700, color: '#334155' }}>
+                        <span>📱 Reemplazar Pequeño WhatsApp (.mp4)</span>
+                        <input
+                          type="file"
+                          accept="video/mp4,video/*"
+                          onChange={(e) => setEditVideoFile(e.target.files?.[0] || null)}
+                          style={{ padding: '0.38rem', borderRadius: '8px', border: '1px dashed #a7f3d0', background: '#f8faf9', fontSize: '0.75rem' }}
+                        />
+                      </label>
+                      <label style={{ display: 'grid', gap: '0.22rem', fontSize: '0.73rem', fontWeight: 700, color: '#334155' }}>
+                        <span>🎬 Subir / Reemplazar Grande HD (.mp4)</span>
+                        <input
+                          type="file"
+                          accept="video/mp4,video/*"
+                          onChange={(e) => setEditHdVideoFile(e.target.files?.[0] || null)}
+                          style={{ padding: '0.38rem', borderRadius: '8px', border: '1px dashed #93c5fd', background: '#f8fafc', fontSize: '0.75rem' }}
+                        />
+                      </label>
+                    </div>
                     <input
                       type="url"
+                      disabled={Boolean(editHdVideoFile)}
                       value={editForm.hdVideoUrl}
                       onChange={(e) => setEditForm((p) => ({ ...p, hdVideoUrl: e.target.value }))}
-                      placeholder="URL versión grande HD / Google Drive (opcional)"
-                      style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                      placeholder={editHdVideoFile ? 'Archivo MP4 HD seleccionado' : 'URL versión grande HD / Google Drive (opcional)'}
+                      style={{ padding: '0.52rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem', opacity: editHdVideoFile ? 0.55 : 1 }}
                     />
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
                       <button
                         type="button"
-                        onClick={() => setEditingId(null)}
+                        onClick={() => { setEditingId(null); setEditVideoFile(null); setEditHdVideoFile(null); }}
                         style={{ padding: '0.45rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fff', color: '#475569', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
                       >
                         Cancelar
@@ -639,7 +733,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                         onClick={() => handleSaveEdit(t._id)}
                         style={{ padding: '0.45rem 0.95rem', borderRadius: '8px', border: 'none', background: '#0f766e', color: '#fff', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}
                       >
-                        {savingEdit ? 'Guardando...' : '💾 Guardar cambios'}
+                        {savingEdit ? '⏳ Guardando...' : '💾 Guardar cambios'}
                       </button>
                     </div>
                   </div>
