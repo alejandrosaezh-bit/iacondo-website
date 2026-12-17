@@ -384,22 +384,39 @@ function App() {
                       }}>
                         {audLabel}
                       </span>
-                      <a
-                        href={shareWaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          fontSize: '0.74rem',
-                          fontWeight: '800',
-                          color: '#34d399',
-                          textDecoration: 'none'
-                        }}
-                      >
-                        📲 Compartir
-                      </a>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                        {tut.hdVideoUrl && tut.hdVideoUrl !== tut.videoUrl && (
+                          <a
+                            href={tut.hdVideoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              fontSize: '0.73rem',
+                              fontWeight: '800',
+                              color: '#fde68a',
+                              textDecoration: 'none'
+                            }}
+                          >
+                            🎬 Ver HD
+                          </a>
+                        )}
+                        <a
+                          href={shareWaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            fontSize: '0.74rem',
+                            fontWeight: '800',
+                            color: '#34d399',
+                            textDecoration: 'none'
+                          }}
+                        >
+                          📲 Compartir
+                        </a>
+                      </div>
                     </div>
                     <video
-                      src={tut.videoUrl}
+                      src={(/\.mp4(?:\?|$)/i.test(String(tut.hdVideoUrl || '')) ? tut.hdVideoUrl : tut.videoUrl) || tut.hdVideoUrl}
                       controls
                       playsInline
                       preload="metadata"
