@@ -18,6 +18,8 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
   const [caption, setCaption] = useState('');
   const [videoUrl, setVideoUrl] = useState('');
   const [videoFile, setVideoFile] = useState(null);
+  const [hdVideoUrl, setHdVideoUrl] = useState('');
+  const [hdVideoFile, setHdVideoFile] = useState(null);
 
   const [testPhoneById, setTestPhoneById] = useState({});
   const [sendingTestId, setSendingTestId] = useState(null);
@@ -44,8 +46,8 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    if (!videoFile && !videoUrl.trim()) {
-      showToast?.('⚠️ Selecciona un archivo .mp4 o pega una URL de video.');
+    if (!videoFile && !videoUrl.trim() && !hdVideoFile && !hdVideoUrl.trim()) {
+      showToast?.('⚠️ Selecciona un archivo .mp4 (máx. 100 MB) o pega una URL de video.');
       return;
     }
     setSubmitting(true);
@@ -58,8 +60,13 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
       formData.append('caption', caption.trim());
       if (videoFile) {
         formData.append('videoFile', videoFile);
-      } else {
+      } else if (videoUrl.trim()) {
         formData.append('videoUrl', videoUrl.trim());
+      }
+      if (hdVideoFile) {
+        formData.append('hdVideoFile', hdVideoFile);
+      } else if (hdVideoUrl.trim()) {
+        formData.append('hdVideoUrl', hdVideoUrl.trim());
       }
 
       const res = await fetch(`${apiBase}/api/iacondo-tutorials`, {
@@ -74,12 +81,14 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
         showToast?.(`⚠️ ${data?.error || 'Error subiendo tutorial'}`);
         return;
       }
-      showToast?.('✅ Video tutorial guardado y disponible para los agentes.');
+      showToast?.('✅ Video tutorial guardado y disponible para los agentes y iacondo.com/videos.');
       setTitle('');
       setWhenToUse('');
       setCaption('');
       setVideoUrl('');
       setVideoFile(null);
+      setHdVideoUrl('');
+      setHdVideoFile(null);
       await loadTutorials();
     } catch (err) {
       showToast?.(`⚠️ ${err.message || 'Error subiendo video'}`);
@@ -231,7 +240,7 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
-                Subir archivo MP4 (máx. 25 MB)
+                📱 Versión Pequeña / WhatsApp (.mp4, máx. 100 MB · ideal ≤ 16 MB)
               </label>
               <input
                 type="file"
@@ -252,12 +261,12 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
 
             <div>
               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
-                O pegar URL externa (.mp4 / YouTube)
+                O URL versión pequeña (.mp4)
               </label>
               <input
                 type="url"
                 disabled={Boolean(videoFile)}
-                placeholder={videoFile ? 'Archivo MP4 seleccionado' : 'https://...'}
+                placeholder={videoFile ? 'Archivo MP4 pequeño seleccionado' : 'https://...'}
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
                 style={{
@@ -269,6 +278,50 @@ export default function PanelTutorialsTab({ apiBase, authFetch, showToast }) {
                   background: '#f8faf9',
                   color: '#0f172a',
                   opacity: videoFile ? 0.55 : 1
+                }}
+              />
+            </div>
+
+            <div>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
+                🎬 Versión Grande / HD (.mp4, máx. 100 MB · Web / Drive)
+              </label>
+              <input
+                type="file"
+                accept="video/mp4,video/*"
+                onChange={(e) => setHdVideoFile(e.target.files?.[0] || null)}
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  padding: '0.5rem',
+                  borderRadius: '8px',
+                  border: '1px dashed #93c5fd',
+                  background: '#f8fafc',
+                  color: '#334155',
+                  fontSize: '0.8rem'
+                }}
+              />
+            </div>
+
+            <div>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>
+                O URL versión grande / Google Drive
+              </label>
+              <input
+                type="url"
+                disabled={Boolean(hdVideoFile)}
+                placeholder={hdVideoFile ? 'Archivo MP4 HD seleccionado' : 'https://drive.google.com/...'}
+                value={hdVideoUrl}
+                onChange={(e) => setHdVideoUrl(e.target.value)}
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  padding: '0.6rem 0.75rem',
+                  borderRadius: '8px',
+                  border: '1px solid #d5e2dd',
+                  background: '#f8faf9',
+                  color: '#0f172a',
+                  opacity: hdVideoFile ? 0.55 : 1
                 }}
               />
             </div>
