@@ -66,6 +66,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/videos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/videos/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tutoriales",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tutoriales/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/panel",
       "destination": "/index.html"
     },

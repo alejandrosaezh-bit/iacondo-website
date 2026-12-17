@@ -7,8 +7,8 @@ function resolveInitialSiteView() {
   if (typeof window === 'undefined') return 'info';
   const p = window.location.pathname.toLowerCase();
   if (p === '/demo' || p.startsWith('/demo/')) return 'demo';
+  if (p === '/videos' || p.startsWith('/videos/') || p === '/tutoriales' || p.startsWith('/tutoriales/')) return 'videos';
   if (p === '/planes' || p.startsWith('/planes/')) return 'planes';
-  if (p === '/tutoriales' || p.startsWith('/tutoriales/')) return 'info';
   if (p === '/info' || p.startsWith('/info/')) return 'info';
   return 'info';
 }
@@ -132,7 +132,8 @@ function App() {
   const navigateSiteView = (nextView) => {
     setSiteView(nextView);
     if (typeof window !== 'undefined') {
-      const targetPath = nextView === 'demo' ? '/demo' : nextView === 'planes' ? '/planes' : '/';
+      const targetPath =
+        nextView === 'demo' ? '/demo' : nextView === 'videos' ? '/videos' : nextView === 'planes' ? '/planes' : '/';
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ siteView: nextView }, '', targetPath);
       }
@@ -207,6 +208,267 @@ function App() {
           }}
           allow="clipboard-read; clipboard-write; camera"
         />
+      </div>
+    );
+  }
+
+  if (siteView === 'videos') {
+    const filteredVideos = publicTutorials.filter((t) => {
+      if (tutorialAudienceFilter === 'all') return true;
+      const aud = String(t.audience || 'todos').toLowerCase();
+      return aud === tutorialAudienceFilter || aud === 'todos';
+    });
+
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-main)' }}>
+        <nav
+          className="site-navbar"
+          style={{
+            background: 'rgba(6, 13, 24, 0.94)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            borderBottom: '1px solid var(--border-light)'
+          }}
+        >
+          <div
+            className="site-brand"
+            onClick={() => navigateSiteView('info')}
+            style={{ cursor: 'pointer' }}
+            title="Volver a iacondo.com"
+          >
+            <img src="/logo-iacondo.png" alt="Logo IA Condo" className="site-brand-logo" />
+            <span>IACONDO<span style={{ color: 'var(--accent-primary)' }}>.COM</span></span>
+          </div>
+          <div className="site-nav-actions">
+            <button
+              type="button"
+              onClick={() => navigateSiteView('info')}
+              className="btn btn-secondary site-nav-btn hide-on-mobile"
+            >
+              ← Inicio
+            </button>
+            <a
+              href="/demo"
+              className="btn btn-primary site-nav-btn"
+              style={{ background: 'linear-gradient(135deg, #0284c7, #2563eb)', border: 'none', color: '#ffffff' }}
+            >
+              👀 <span className="hide-on-mobile">Ver Demo</span><span className="show-on-mobile-inline">Demo</span>
+            </a>
+            <a
+              href="https://app.iacondo.com/login"
+              className="btn btn-secondary site-nav-btn"
+              style={{ borderColor: 'rgba(148, 163, 184, 0.5)', color: '#f8fafc' }}
+            >
+              🔐 <span className="hide-on-mobile">Iniciar Sesión</span><span className="show-on-mobile-inline">Login</span>
+            </a>
+          </div>
+        </nav>
+
+        <main style={{ flex: 1, padding: 'clamp(5.5rem, 10vw, 7rem) 5% 4rem 5%', maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.2rem' }}>
+            <span style={{
+              display: 'inline-block',
+              padding: '0.38rem 1rem',
+              borderRadius: '999px',
+              background: 'rgba(56, 189, 248, 0.14)',
+              border: '1px solid rgba(56, 189, 248, 0.4)',
+              color: '#7dd3fc',
+              fontSize: '0.78rem',
+              fontWeight: '900',
+              letterSpacing: '0.5px',
+              marginBottom: '0.85rem'
+            }}>
+              🎥 CENTRO OFICIAL DE VIDEOS TUTORIALES
+            </span>
+            <h1 style={{ fontSize: 'clamp(1.75rem, 1.3rem + 2.2vw, 2.75rem)', fontWeight: '900', color: '#ffffff', margin: '0 auto 0.7rem auto', lineHeight: 1.16 }}>
+              Aprende <span className="text-gradient">IA Condo</span> en minutos
+            </h1>
+            <p style={{ color: '#cbd5e1', fontSize: 'clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.6 }}>
+              Guías prácticas para vigilantes de garita, vecinos y Juntas Directivas. Todos los videos se actualizan en tiempo real.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+            {[
+              { id: 'all', label: 'Todos' },
+              { id: 'garita', label: '🛡️ Garita / Vigilancia' },
+              { id: 'vecinos', label: '🏘️ Vecinos' },
+              { id: 'junta', label: '🏢 Junta / Admin' }
+            ].map((flt) => {
+              const active = tutorialAudienceFilter === flt.id;
+              return (
+                <button
+                  key={flt.id}
+                  type="button"
+                  onClick={() => setTutorialAudienceFilter(flt.id)}
+                  style={{
+                    padding: '0.48rem 1rem',
+                    borderRadius: '999px',
+                    border: active ? '1.5px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.3)',
+                    background: active ? 'rgba(56, 189, 248, 0.18)' : 'rgba(15, 23, 42, 0.65)',
+                    color: active ? '#7dd3fc' : '#cbd5e1',
+                    fontWeight: '700',
+                    fontSize: '0.85rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {flt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {loadingTutorials ? (
+            <div style={{ textAlign: 'center', color: '#94a3b8', padding: '3rem 0' }}>
+              Cargando videos tutoriales...
+            </div>
+          ) : filteredVideos.length === 0 ? (
+            <div className="glass-panel" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', maxWidth: '620px', margin: '0 auto' }}>
+              <p style={{ color: '#cbd5e1', marginBottom: '1.25rem', fontSize: '0.98rem' }}>
+                {publicTutorials.length === 0
+                  ? 'Aún estamos publicando los videos en esta biblioteca. Mientras tanto, prueba nuestra demo interactiva en vivo.'
+                  : 'No hay videos en esta categoría todavía. Selecciona "Todos" para ver los tutoriales disponibles.'}
+              </p>
+              <a
+                href="/demo"
+                className="btn btn-primary"
+                style={{ textDecoration: 'none', background: 'linear-gradient(135deg, #0284c7, #2563eb)', border: 'none' }}
+              >
+                👀 Probar Demo Interactiva
+              </a>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
+              {filteredVideos.map((tut) => {
+                const audLabel =
+                  tut.audience === 'garita' ? '🛡️ Garita / Vigilancia' :
+                  tut.audience === 'vecinos' ? '🏘️ Propietarios y Vecinos' :
+                  tut.audience === 'junta' ? '🏢 Junta Directiva' :
+                  '✨ Toda la Comunidad';
+                const shareWaUrl =
+                  'https://wa.me/?text=' +
+                  encodeURIComponent(`🎥 Mira este video tutorial de *IA Condo*: *${tut.title}*\n▶️ https://iacondo.com/videos`);
+                return (
+                  <div
+                    key={tut._id || tut.videoUrl}
+                    className="glass-panel"
+                    style={{
+                      padding: '1.05rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.8rem',
+                      background: 'rgba(15, 23, 42, 0.78)',
+                      borderColor: 'rgba(56, 189, 248, 0.3)'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <span style={{
+                        fontSize: '0.73rem',
+                        fontWeight: '800',
+                        color: '#7dd3fc',
+                        background: 'rgba(56, 189, 248, 0.14)',
+                        border: '1px solid rgba(56, 189, 248, 0.35)',
+                        padding: '0.2rem 0.62rem',
+                        borderRadius: '999px'
+                      }}>
+                        {audLabel}
+                      </span>
+                      <a
+                        href={shareWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontSize: '0.74rem',
+                          fontWeight: '800',
+                          color: '#34d399',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        📲 Compartir
+                      </a>
+                    </div>
+                    <video
+                      src={tut.videoUrl}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      style={{
+                        width: '100%',
+                        maxHeight: '280px',
+                        borderRadius: '10px',
+                        background: '#020617',
+                        objectFit: 'contain'
+                      }}
+                    />
+                    <div>
+                      <h2 style={{ fontSize: '1.08rem', fontWeight: '800', color: '#ffffff', margin: '0 0 0.32rem 0' }}>
+                        {tut.title}
+                      </h2>
+                      {tut.caption && (
+                        <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: 1.5, margin: 0 }}>
+                          {tut.caption}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div
+            className="glass-panel"
+            style={{
+              marginTop: '2.6rem',
+              padding: '1.6rem',
+              textAlign: 'center',
+              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.14))',
+              borderColor: 'rgba(52, 211, 153, 0.38)'
+            }}
+          >
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', margin: '0 0 0.45rem 0' }}>
+              ¿Listo para probarlo en tu comunidad?
+            </h2>
+            <p style={{ color: '#cbd5e1', fontSize: '0.92rem', margin: '0 auto 1.1rem auto', maxWidth: '560px' }}>
+              Explora la demo interactiva ahora mismo o activa tu cuenta gratis con 30 días de Inteligencia Artificial incluidos.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.7rem', flexWrap: 'wrap' }}>
+              <a
+                href="/demo"
+                className="btn btn-primary"
+                style={{ textDecoration: 'none', background: 'linear-gradient(135deg, #0284c7, #2563eb)', border: 'none' }}
+              >
+                👀 Ver Demo Interactiva
+              </a>
+              <button
+                type="button"
+                onClick={() => openOnboarding('wizard')}
+                className="btn btn-primary"
+                style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none' }}
+              >
+                🚀 Activar Gratis Ahora
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <footer style={{ background: '#030712', padding: '2.2rem 5%', borderTop: '1px solid rgba(255,255,255,0.05)', textAlign: 'center', color: 'var(--text-secondary)' }}>
+          <p style={{ marginBottom: '0.3rem', color: '#e2e8f0', fontWeight: '600', fontSize: '0.9rem' }}>
+            © {new Date().getFullYear()} SOLUCIONES DIGITALES CREAPPTIVAS C.A. — Todos los derechos reservados.
+          </p>
+          <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+            RIF: <strong style={{ color: '#cbd5e1' }}>J508901061</strong>
+          </p>
+        </footer>
+
+        <WhatsAppFloatingButton />
+
+        {showOnboardingModal && (
+          <WebsiteOnboardingModal
+            initialMode={onboardingInitialMode}
+            onClose={() => setShowOnboardingModal(false)}
+          />
+        )}
       </div>
     );
   }
