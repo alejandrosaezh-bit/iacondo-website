@@ -3,6 +3,7 @@ import './IACondoPanel.css';
 import PanelGaritasTab from './PanelGaritasTab';
 import PanelCondominiumsTab from './components/PanelCondominiumsTab';
 import PanelTutorialsTab from './components/PanelTutorialsTab';
+import PanelSmsGatewayTab from './components/PanelSmsGatewayTab';
 import PanelGrowthFunnels from './components/PanelGrowthFunnels';
 import AgentStudioWorkspace, { getDefaultStudioConfig } from './components/AgentStudioWorkspace';
 
@@ -2227,6 +2228,7 @@ Rol Principal: Asesora Consultiva y Motor Viral Bottom-Up (Vecino Pionero -> Inv
     { id: 'agenda', icon: '⊞', label: 'Resumen y CRM', count: salesCalls.length },
     { id: 'condominios', icon: '🏢', label: 'Condominios', count: panelCondosCount },
     { id: 'garitas', icon: '🛡️', label: 'Garitas', count: panelGaritasCount },
+    { id: 'sms_bridge', icon: '📡', label: 'Puente SMS' },
     { id: 'ia', icon: '🤖', label: 'Agentes IA', count: catalogAiAgents.length },
     { id: 'tutoriales', icon: '🎥', label: 'Tutoriales' },
     { id: 'chats', icon: '💬', label: 'Chats en Vivo', count: sessions.length },
@@ -2253,6 +2255,11 @@ Rol Principal: Asesora Consultiva y Motor Viral Bottom-Up (Vecino Pionero -> Inv
       title: 'Directorio Maestro de Garitas y Vínculos',
       pill: `${panelGaritasCount ?? '—'} garitas en el sistema`,
       desc: 'Configura garitas exclusivas o compartidas, enlaces de acceso en 1 toque y solicitudes de vinculación desde las comunidades.'
+    },
+    sms_bridge: {
+      title: 'Puente SMS Central Multi-Condominio (Portones GSM)',
+      pill: 'Android Dedicado · Enrutamiento Aislado',
+      desc: 'Administra el teléfono Android central de IA Condo, conecta los webhooks globales y supervisa los portones GSM de cada condominio sin mezclar respuestas.'
     },
     tutoriales: {
       title: 'Videos Tutoriales Nativos para WhatsApp e IA',
@@ -4626,6 +4633,14 @@ Rol Principal: Asesora Consultiva y Motor Viral Bottom-Up (Vecino Pionero -> Inv
             apiBase={API_BASE}
             authFetch={panelFetch}
             onCountChange={setPanelGaritasCount}
+          />
+        )}
+
+        {!isAgentAppMode && activeTab === 'sms_bridge' && (
+          <PanelSmsGatewayTab
+            apiBase={API_BASE}
+            authFetch={panelFetch}
+            showToast={showToast}
           />
         )}
 
