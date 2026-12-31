@@ -45,6 +45,7 @@ export default async function handler(req, res) {
     fromEmail,
     replyTo,
     customSmtp,
+    attachments,
   } = req.body || {};
 
   if (!to || !subject || (!html && !text)) {
@@ -66,6 +67,20 @@ export default async function handler(req, res) {
   const senderAddress = customSmtp?.user ? customSmtp.user : smtpUser;
   const replyToHeader = replyTo || fromEmail || 'soporte@iacondo.com';
 
+  const normalizedAttachments =
+    Array.isArray(attachments) && attachments.length > 0
+      ? attachments
+          .filter((att) => att && att.filename && att.content)
+          .map((att) => ({
+            filename: String(att.filename),
+            contentType: att.contentType || 'application/octet-stream',
+            content:
+              att.encoding === 'base64' || typeof att.content === 'string'
+                ? Buffer.from(String(att.content), 'base64')
+                : att.content,
+          }))
+      : undefined;
+
   try {
     const transporter = nodemailer.createTransport({
       host: smtpHost,
@@ -86,12 +101,15 @@ export default async function handler(req, res) {
       subject,
       html: html || undefined,
       text: text || undefined,
+      attachments: normalizedAttachments,
     });
 
     return res.status(200).json({
       ok: true,
       messageId: info.messageId,
       to,
+      sentFrom: senderAddress,
+      attachmentsCount: normalizedAttachments ? normalizedAttachments.length : 0,
     });
   } catch (error) {
     console.error('Error en /api/send-email:', error);
